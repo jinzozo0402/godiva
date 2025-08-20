@@ -26,6 +26,8 @@ interface MainBlogMediaElement extends HTMLElement {
   _mainBlogMediaCleanup?: Array<() => void>
 }
 
-export interface HTMLElementTagNameMap {
-  'main-blog-media': typeof MainBlogMedia
+declare global {
+  interface HTMLElementTagNameMap {
+    'main-blog-media': typeof MainBlogMedia
+  }
 }

@@ -74,23 +74,28 @@
     @apply tw-font-primary tw-text-display tw-font-medium tw-leading-display;
   }
 
-  .text-t1 {
+  .text-t1,
+  .wysiwyg h1 {
     @apply tw-font-primary tw-text-t1 tw-font-medium tw-leading-t1;
   }
 
-  .text-t2 {
+  .text-t2,
+  .wysiwyg h2 {
     @apply tw-font-primary tw-text-t2 tw-font-medium tw-leading-t2 tw-tracking-large;
   }
 
-  .text-t3 {
+  .text-t3,
+  .wysiwyg h3 {
     @apply tw-font-primary tw-text-t3 tw-font-medium tw-leading-t3;
   }
 
-  .text-t4 {
+  .text-t4,
+  .wysiwyg h4 {
     @apply tw-font-primary tw-text-t4 tw-font-medium tw-leading-t4;
   }
 
-  .text-t5 {
+  .text-t5,
+  .wysiwyg h5 {
     @apply tw-font-primary tw-text-t5 tw-font-medium tw-leading-t5;
   }
 
@@ -98,7 +103,8 @@
     @apply tw-font-primary tw-text-t6 tw-font-medium tw-leading-t6 tw-tracking-large;
   }
 
-  .text-body1 {
+  .text-body1,
+  .wysiwyg p {
     @apply tw-font-secondary tw-text-body1 tw-font-normal tw-leading-body1;
   }
 
@@ -126,7 +132,8 @@
     @apply tw-font-primary tw-text-quote1 tw-font-normal tw-italic tw-leading-quote1;
   }
 
-  .text-quote2 {
+  .text-quote2,
+  .wysiwyg blockquote > p:first-child {
     @apply tw-font-primary tw-text-quote2 tw-font-normal tw-italic tw-leading-quote2;
   }
 
@@ -182,7 +189,8 @@
     @apply tw-font-primary tw-text-subtitle1 tw-font-bold tw-leading-subtitle1;
   }
 
-  .text-subtitle2 {
+  .text-subtitle2,
+  .wysiwyg blockquote > p:last-child {
     @apply tw-font-secondary tw-text-subtitle2 tw-font-normal tw-leading-subtitle2;
   }
 

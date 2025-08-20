@@ -90,7 +90,8 @@
           @apply !tw-opacity-0;
         }
 
-        .product-card__image-primary {
+        .product-card__image-primary,
+        .product-card__image-primary-wrapper {
           @apply !tw-opacity-100;
         }
       }

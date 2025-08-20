@@ -17,18 +17,30 @@
   "
 >
   <div class="tw-container tw-mx-auto">
-    <div class="tw-flex tw-flex-col md:tw-flex-row tw-justify-between tw-items-center">
+    <div class="tw-flex tw-flex-col md:tw-flex-row tw-justify-between tw-items-center md:tw-gap-10">
       {% if title != blank %}
-        <h2 class="text-t2 tw-uppercase tw-mb-7 lg:tw-mb-0 tw-w-full md:tw-w-1/2">{{ title }}</h2>
+        <h2 class="text-t2 tw-uppercase tw-mb-7 tw-w-full md:tw-flex-grow lg:tw-mb-0 ">{{ title }}</h2>
       {% endif %}
-      <div class="tw-w-full md:tw-w-1/2 md:tw-flex md:tw-justify-end">
-        <div class="tw-w-full md:tw-w-auto tw-flex tw-flex-col lg:tw-flex-row tw-gap-3 lg:tw-gap-4">
+      <div class="tw-w-full md:tw-w-auto md:tw-flex-shrink-0 md:tw-flex md:tw-justify-end">
+        <div class="tw-w-full md:tw-w-auto tw-flex tw-justify-start tw-flex-col lg:tw-flex-row tw-gap-3 lg:tw-gap-4">
           {% if section.settings.button_1_text != blank %}
+            {%- liquid
+              assign button_1_class = 'tw-w-full lg:tw-w-auto'
+              assign button_2_class = 'tw-w-full lg:tw-w-auto'
+
+              if section.settings.button_1_style == 'link'
+                assign button_1_class = 'tw-w-full tw-justify-start lg:tw-w-auto'
+              endif
+
+              if section.settings.button_2_style == 'link'
+                assign button_2_class = 'tw-w-full tw-justify-start lg:tw-w-auto'
+              endif
+            -%}
             {% render 'button',
               content: section.settings.button_1_text,
               href: section.settings.button_1_link,
               button_style: section.settings.button_1_style,
-              class: 'tw-w-full lg:tw-w-auto'
+              class: button_1_class
             %}
           {% endif %}
           {% if section.settings.button_2_text != blank %}
@@ -36,7 +48,7 @@
               content: section.settings.button_2_text,
               href: section.settings.button_2_link,
               button_style: section.settings.button_2_style,
-              class: 'tw-w-full lg:tw-w-auto'
+              class: button_2_class
             %}
           {% endif %}
         </div>

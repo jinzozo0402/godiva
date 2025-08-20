@@ -2,7 +2,7 @@ import { buildComponent } from '#components/base'
 import Swiper from 'swiper'
 import { A11y, Autoplay, EffectFade } from 'swiper/modules'
 import { ContentChefProfilePropsSchema } from './content-chef-profile.schema'
-import { CONTTENT_CHEF_PROFILLE_SELECTORS } from './content-chef-profile.utils'
+import { CONTENT_CHEF_PROFILE_SELECTORS } from './content-chef-profile.utils'
 
 import 'swiper/css'
 import 'swiper/css/effect-fade'
@@ -16,7 +16,7 @@ export const ContentChefProfile = buildComponent({
       return
     }
     const { speed } = element.props
-    const swiperElement = element.querySelector<HTMLElement>(CONTTENT_CHEF_PROFILLE_SELECTORS.swiper)
+    const swiperElement = element.querySelector<HTMLElement>(CONTENT_CHEF_PROFILE_SELECTORS.swiper)
 
     if (!swiperElement) return
 

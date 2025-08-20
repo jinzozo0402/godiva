@@ -51,7 +51,12 @@
     {%- else -%}
       <div class="main-cart__form">
         <div class="main-cart__content">
-          <div class="main-cart__summary tw-bg-primary-white tw-px-5 tw-pt-8 tw-pb-12 lg:tw-px-8">
+          <form
+            action="{{ routes.cart_url }}"
+            method="post"
+            novalidate
+            class="main-cart__summary tw-bg-primary-white tw-px-5 tw-pt-8 tw-pb-12 lg:tw-px-8"
+          >
             <h3 class="main-cart__summary-title text-title1 tw-uppercase tw-mb-6">{{- cart_summary -}}</h3>
             {%- render 'free-shipping-bar' -%}
             <div class="main-cart__subtotal tw-flex tw-flex-row tw-justify-between tw-mt-6">
@@ -91,7 +96,7 @@
                 class: 'main-cart__checkout-as-guest-button tw-w-full'
               -%}
             </div>
-          </div>
+          </form>
           <div class="main-cart__items-wrapper">
             <div class="main-cart__heading-wrapper tw-hidden lg:tw-block tw-border-b tw-border-solid tw-border-neutral-8">
               <h2 class="main-cart__heading tw-uppercase text-t2 tw-mb-1">{{- cart_heading -}}</h2>

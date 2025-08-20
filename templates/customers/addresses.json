@@ -1,10 +1,15 @@
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "main_account_address": {
+      "type": "main-account-address",
+      "settings": {
+        "title": "Addresses",
+        "padding_top": 144,
+        "padding_top_mobile": 96,
+        "padding_bottom": 144,
+        "padding_bottom_mobile": 96
+      }
     }
   },
-  "order": [
-    "placeholder"
-  ]
+  "order": ["main_account_address"]
 }

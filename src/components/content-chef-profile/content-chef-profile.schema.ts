@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { CONTTENT_CHEF_PROFILLE_DEFAULTS } from './content-chef-profile.utils'
+import { CONTENT_CHEF_PROFILE_DEFAULTS } from './content-chef-profile.utils'
 
 export const ContentChefProfilePropsSchema = z.object({
   speed: z
     .number()
-    .min(CONTTENT_CHEF_PROFILLE_DEFAULTS.minSpeed)
-    .max(CONTTENT_CHEF_PROFILLE_DEFAULTS.maxSpeed)
-    .default(CONTTENT_CHEF_PROFILLE_DEFAULTS.speed)
+    .min(CONTENT_CHEF_PROFILE_DEFAULTS.minSpeed)
+    .max(CONTENT_CHEF_PROFILE_DEFAULTS.maxSpeed)
+    .default(CONTENT_CHEF_PROFILE_DEFAULTS.speed)
 })
 
 export type ContentChefProfileProps = z.infer<typeof ContentChefProfilePropsSchema>

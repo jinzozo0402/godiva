@@ -1,0 +1,74 @@
+{%- liquid
+  assign section_id = 'section-' | append: section.id
+  assign btn_text = '404.button' | t
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+<div id="{{ section_id }}" class="404 spacing-block-general tw-block">
+  <div class="404__container tw-container tw-mx-auto">
+    <div class="404__content tw-text-center">
+      <h1 class="404__title text-display tw-uppercase tw-text-center tw-mb-10">{{- '404.title' | t -}}</h1>
+      <p class="404__description text-body1 tw-text-center tw-mb-10">{{- '404.description' | t -}}</p>
+      {%- render 'button', content: btn_text, href: routes.root_url, class: '404__button' -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ]
+}
+{% endschema %}

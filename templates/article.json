@@ -1,10 +1,65 @@
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "hero_post": {
+      "type": "hero-post",
+      "name": "t:sections.hero_post.name",
+      "settings": {
+        "title": "{{ article.title }}",
+        "description": "{{ article.excerpt }}",
+        "tag": "Stories",
+        "image": "{{ article.image }}",
+        "social_icon": "{{ article.metafields.custom.social_icon.value }}",
+        "social_user": "{{ article.metafields.custom.social_info.value }}",
+        "show_social_icons": true,
+        "show_date": true,
+        "background_color": "#faf4eb",
+        "padding_top": 32,
+        "padding_top_mobile": 24,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "main_article_rzmee7": {
+      "type": "main-article",
+      "blocks": {
+        "contact_TtfXNT": {
+          "type": "contact",
+          "settings": {
+            "title": "Press Contacts",
+            "media_relations_title": "First Lastname",
+            "media_relations_description": "<p>firstlastname@GODIVA.com</p>",
+            "inquiries_title": "First Lastname",
+            "inquiries_description": "<p>pressinquiries@GODIVA.com</p>"
+          }
+        }
+      },
+      "block_order": ["contact_TtfXNT"],
+      "name": "t:sections.main_article.name",
+      "settings": {
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "related_stories_atd3yQ": {
+      "type": "related-stories",
+      "name": "t:sections.related_stories.name",
+      "settings": {
+        "background_color": "#faf4eb",
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "stories",
+        "limit": 3,
+        "title": "RELATED STORIES",
+        "cta_text": "ALL STORIES",
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/stories",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
     }
   },
-  "order": [
-    "placeholder"
-  ]
+  "order": ["hero_post", "main_article_rzmee7", "related_stories_atd3yQ"]
 }

@@ -222,6 +222,8 @@ interface MainBlogElement extends HTMLElement {
   _mainBlogCleanup?: Array<() => void>
 }
 
-export interface HTMLElementTagNameMap {
-  'main-blog': typeof MainBlog
+declare global {
+  interface HTMLElementTagNameMap {
+    'main-blog': typeof MainBlog
+  }
 }

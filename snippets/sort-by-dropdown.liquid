@@ -14,7 +14,7 @@
 {% enddoc %}
 
 {%- liquid
-  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign sort_by = collection.sort_by | default: 'created-desc'
   assign is_mobile = is_mobile | default: false
 
   # Parse custom sort options if provided

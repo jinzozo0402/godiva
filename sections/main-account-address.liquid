@@ -1,0 +1,428 @@
+{%- render '_entry', path: 'sections/main-account-address' -%}
+
+{%- liquid
+  assign section_id = 'section-' | append: section.id
+  assign btn_add_new_label = 'customer.addresses.add_new' | t
+  assign btn_text = 'customer.addresses.add' | t
+  assign first_name_label = 'customer.account_register.first_name' | t
+  assign last_name_label = 'customer.account_register.last_name' | t
+  assign company_label = 'customer.addresses.company' | t
+  assign address1_label = 'customer.addresses.address1' | t
+  assign address2_label = 'customer.addresses.address2' | t
+  assign city_label = 'customer.addresses.city' | t
+  assign country_label = 'customer.addresses.country' | t
+  assign province_label = 'customer.addresses.province' | t
+  assign zip_label = 'customer.addresses.zip' | t
+  assign phone_label = 'customer.addresses.phone' | t
+  assign set_default_label = 'customer.addresses.set_default' | t
+  assign update_label = 'customer.addresses.update' | t
+  assign delete_label = 'customer.addresses.delete' | t
+  assign return_label = 'customer.account.return' | t
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+{%- paginate customer.addresses by 5 -%}
+  <main-account-address id="{{ section_id }}" class="main-account-address spacing-block-general tw-block">
+    <div class="main-account-address__container tw-container tw-mx-auto">
+      <div class="tw-mb-16 lg:tw-mb-[72px]">
+        {%- if section.settings.title != blank -%}
+          <h1 class="main-account-address__title text-display tw-uppercase tw-text-center tw-mb-6">
+            {{ section.settings.title }}
+          </h1>
+        {%- endif -%}
+        {%- render 'button', content: return_label, href: routes.account_url, button_style: 'tertiary' -%}
+      </div>
+
+      <div class="main-account-address__content tw-space-y-10">
+        <div class="main-account-address__new">
+          <details>
+            <summary class="button button--outline">{{ btn_add_new_label }}</summary>
+            <div class="tw-mt-4">
+              {%- form 'customer_address',
+                customer.new_address,
+                class: 'tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-4'
+              -%}
+                {%- render 'input-field',
+                  name: 'address[first_name]',
+                  label: first_name_label,
+                  id: 'AddressFirstNameNew',
+                  value: form.first_name,
+                  input_attrs: 'autocomplete="given-name"'
+                -%}
+                {%- render 'input-field',
+                  name: 'address[last_name]',
+                  label: last_name_label,
+                  id: 'AddressLastNameNew',
+                  value: form.last_name,
+                  input_attrs: 'autocomplete="family-name"'
+                -%}
+                <div class="md:tw-col-span-2">
+                  {%- render 'input-field',
+                    name: 'address[company]',
+                    label: company_label,
+                    id: 'AddressCompanyNew',
+                    value: form.company,
+                    input_attrs: 'autocomplete="organization"'
+                  -%}
+                </div>
+                <div class="md:tw-col-span-2">
+                  {%- render 'input-field',
+                    name: 'address[address1]',
+                    label: address1_label,
+                    id: 'AddressAddress1New',
+                    value: form.address1,
+                    input_attrs: 'autocomplete="address-line1"'
+                  -%}
+                </div>
+                <div class="md:tw-col-span-2">
+                  {%- render 'input-field',
+                    name: 'address[address2]',
+                    label: address2_label,
+                    id: 'AddressAddress2New',
+                    value: form.address2,
+                    input_attrs: 'autocomplete="address-line2"'
+                  -%}
+                </div>
+                {%- render 'input-field',
+                  name: 'address[city]',
+                  label: city_label,
+                  id: 'AddressCityNew',
+                  value: form.city,
+                  input_attrs: 'autocomplete="address-level2"'
+                -%}
+                <select-field class="select-field">
+                  <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+                    <label for="AddressCountryNew">{{ country_label }}</label>
+                  </div>
+                  <div class="tw-relative tw-z-[1] tw-flex">
+                    <select
+                      name="address[country]"
+                      id="AddressCountryNew"
+                      class="select-field__input text-subtitle1"
+                      data-default="{{ form.country }}"
+                      autocomplete="country"
+                    >
+                      {{ all_country_option_tags }}
+                    </select>
+                    {%- render 'icon', icon: 'drop-down', class: 'select-field__icon' -%}
+                  </div>
+                </select-field>
+                <div id="AddressProvinceContainerNew" class="tw-w-full" style="display:none;">
+                  <select-field class="select-field">
+                    <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+                      <label for="AddressProvinceNew">{{ province_label }}</label>
+                    </div>
+                    <div class="tw-relative tw-z-[1] tw-flex">
+                      <select
+                        id="AddressProvinceNew"
+                        name="address[province]"
+                        class="select-field__input text-subtitle1"
+                        data-default="{{ form.province }}"
+                        autocomplete="address-level1"
+                      ></select>
+                      {%- render 'icon', icon: 'drop-down', class: 'select-field__icon' -%}
+                    </div>
+                  </select-field>
+                </div>
+                {%- render 'input-field',
+                  name: 'address[zip]',
+                  label: zip_label,
+                  id: 'AddressZipNew',
+                  value: form.zip,
+                  input_attrs: 'autocomplete="postal-code"'
+                -%}
+                <div class="md:tw-col-span-2">
+                  {%- render 'input-field',
+                    name: 'address[phone]',
+                    label: phone_label,
+                    id: 'AddressPhoneNew',
+                    value: form.phone,
+                    input_attrs: 'autocomplete="tel"'
+                  -%}
+                </div>
+                {%- liquid
+                  assign new_checked = false
+
+                  if form.set_as_default
+                    assign new_checked = true
+                  endif
+                -%}
+                {%- render 'checkbox-field',
+                  name: 'address[default]',
+                  id: 'AddressDefaultNew',
+                  label: set_default_label,
+                  checked: new_checked,
+                  value: '1'
+                -%}
+                <div class="md:tw-col-span-2 tw-flex tw-gap-3 tw-justify-start tw-mt-2">
+                  {%- render 'button', content: btn_text, type: 'submit', class: 'main-account-address__add-button' -%}
+                </div>
+              {%- endform -%}
+            </div>
+          </details>
+        </div>
+
+        <div class="main-account-address__list">
+          <h2 class="text-title2 tw-uppercase tw-mb-4">{{ 'customer.addresses.title' | t }}</h2>
+          {%- if customer.addresses_count > 0 -%}
+            <ul class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-6">
+              {%- for address in customer.addresses -%}
+                <li class="tw-border tw-border-neutral-3 tw-p-4">
+                  <div class="tw-flex tw-items-center tw-justify-between tw-mb-2">
+                    <span class="text-body1 tw-font-medium">{{ address.name }}</span>
+                    {%- if address == customer.default_address -%}
+                      <span class="text-subtitle3 tw-uppercase tw-text-neutral-6">
+                        {{- 'customer.addresses.default' | t -}}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                  <div class="text-body1 tw-mb-4">{{ address | format_address }}</div>
+
+                  <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-3">
+                    {%- unless address == customer.default_address -%}
+                      <form method="post" action="/account/addresses/{{ address.id }}/default" accept-charset="UTF-8">
+                        <button class="text-link1" type="submit">{{ set_default_label }}</button>
+                      </form>
+                    {%- endunless -%}
+                    <details class="tw-w-full">
+                      <summary class="button">{{ 'customer.addresses.edit' | t }}</summary>
+                      <div class="tw-mt-3">
+                        {%- form 'customer_address',
+                          address,
+                          class: 'tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-4'
+                        -%}
+                          {%- render 'input-field',
+                            name: 'address[first_name]',
+                            label: first_name_label,
+                            id: 'AddressFirstName_{{ form.id }}',
+                            value: form.first_name,
+                            input_attrs: 'autocomplete="given-name"'
+                          -%}
+                          {%- render 'input-field',
+                            name: 'address[last_name]',
+                            label: last_name_label,
+                            id: 'AddressLastName_{{ form.id }}',
+                            value: form.last_name,
+                            input_attrs: 'autocomplete="family-name"'
+                          -%}
+                          <div class="md:tw-col-span-2">
+                            {%- render 'input-field',
+                              name: 'address[company]',
+                              label: company_label,
+                              id: 'AddressCompany_{{ form.id }}',
+                              value: form.company,
+                              input_attrs: 'autocomplete="organization"'
+                            -%}
+                          </div>
+                          <div class="md:tw-col-span-2">
+                            {%- render 'input-field',
+                              name: 'address[address1]',
+                              label: address1_label,
+                              id: 'AddressAddress1_{{ form.id }}',
+                              value: form.address1,
+                              input_attrs: 'autocomplete="address-line1"'
+                            -%}
+                          </div>
+                          <div class="md:tw-col-span-2">
+                            {%- render 'input-field',
+                              name: 'address[address2]',
+                              label: address2_label,
+                              id: 'AddressAddress2_{{ form.id }}',
+                              value: form.address2,
+                              input_attrs: 'autocomplete="address-line2"'
+                            -%}
+                          </div>
+                          {%- render 'input-field',
+                            name: 'address[city]',
+                            label: city_label,
+                            id: 'AddressCity_{{ form.id }}',
+                            value: form.city,
+                            input_attrs: 'autocomplete="address-level2"'
+                          -%}
+                          <select-field class="select-field">
+                            <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+                              <label for="AddressCountry_{{ form.id }}">{{ country_label }}</label>
+                            </div>
+                            <div class="tw-relative tw-z-[1] tw-flex">
+                              <select
+                                id="AddressCountry_{{ form.id }}"
+                                name="address[country]"
+                                class="select-field__input text-subtitle1"
+                                data-default="{{ form.country }}"
+                                data-address-country-select
+                                data-form-id="{{ form.id }}"
+                                autocomplete="country"
+                              >
+                                {{ all_country_option_tags }}
+                              </select>
+                              {%- render 'icon', icon: 'drop-down', class: 'select-field__icon' -%}
+                            </div>
+                          </select-field>
+                          <div id="AddressProvinceContainer_{{ form.id }}" class="tw-w-full" style="display:none;">
+                            <select-field class="select-field">
+                              <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+                                <label for="AddressProvince_{{ form.id }}">{{ province_label }}</label>
+                              </div>
+                              <div class="tw-relative tw-z-[1] tw-flex">
+                                <select
+                                  id="AddressProvince_{{ form.id }}"
+                                  name="address[province]"
+                                  class="select-field__input text-subtitle1"
+                                  data-default="{{ form.province }}"
+                                  autocomplete="address-level1"
+                                ></select>
+                                {%- render 'icon', icon: 'drop-down', class: 'select-field__icon' -%}
+                              </div>
+                            </select-field>
+                          </div>
+                          {%- render 'input-field',
+                            name: 'address[zip]',
+                            label: zip_label,
+                            id: 'AddressZip_{{ form.id }}',
+                            value: form.zip,
+                            input_attrs: 'autocomplete="postal-code"'
+                          -%}
+                          <div class="md:tw-col-span-2">
+                            {%- render 'input-field',
+                              name: 'address[phone]',
+                              label: phone_label,
+                              id: 'AddressPhone_{{ form.id }}',
+                              value: form.phone,
+                              input_attrs: 'autocomplete="tel"'
+                            -%}
+                          </div>
+                          {%- liquid
+                            assign default_checked = false
+
+                            if address == customer.default_address
+                              assign default_checked = true
+                            endif
+                          -%}
+                          {%- render 'checkbox-field',
+                            name: 'address[default]',
+                            id: 'AddressDefault_{{ form.id }}',
+                            label: set_default_label,
+                            checked: default_checked,
+                            value: 1
+                          -%}
+                          <div class="md:tw-col-span-2 tw-flex tw-gap-3 tw-mt-2">
+                            {%- render 'button',
+                              content: update_label,
+                              type: 'submit',
+                              class: 'main-account-address__update-button'
+                            -%}
+                          </div>
+                        {%- endform -%}
+                      </div>
+                    </details>
+                    <form method="post" action="/account/addresses/{{ address.id }}" accept-charset="UTF-8">
+                      <input type="hidden" name="_method" value="delete">
+                      {%- capture delete_confirm -%}
+                      data-confirm="{{ 'customer.addresses.delete_confirm' | t }}"
+                    {%- endcapture -%}
+                      {%- render 'button',
+                        content: delete_label,
+                        type: 'submit',
+                        button_style: 'secondary',
+                        data_attribute: delete_confirm
+                      -%}
+                    </form>
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ul>
+
+            {%- render 'pagination', paginate_settings: paginate, class: 'tw-mt-8' -%}
+          {%- else -%}
+            <p class="text-body1 tw-text-neutral-6">{{ 'customer.addresses.empty' | t }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </main-account-address>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        if (window.Shopify && Shopify.CountryProvinceSelector) {
+          new Shopify.CountryProvinceSelector('AddressCountryNew', 'AddressProvinceNew', {
+            hideElement: 'AddressProvinceContainerNew'
+          })
+          document.querySelectorAll('[data-address-country-select]').forEach(function (select) {
+            var formId = select.getAttribute('data-form-id')
+            if (formId) {
+              new Shopify.CountryProvinceSelector('AddressCountry_' + formId, 'AddressProvince_' + formId, {
+                hideElement: 'AddressProvinceContainer_' + formId
+              })
+            }
+          })
+        }
+      } catch (e) {}
+    })
+  </script>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "t:sections.main_account_addresses.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.main_account.settings.title.label",
+      "default": "Addresses"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ]
+}
+{% endschema %}

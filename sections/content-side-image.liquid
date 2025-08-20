@@ -24,6 +24,10 @@
     assign aspect_ratio_primary = 'tw-aspect-square'
   endif
 
+  if section.settings.image_position_mobile == 'top'
+    assign container_class = container_class | append: ' tw-flex-col-reverse'
+  endif
+
   if section.settings.image_position == 'left'
     assign container_class = container_class | append: ' lg:tw-flex-row-reverse'
   endif
@@ -37,16 +41,29 @@
   padding_bottom_mobile: section.settings.padding_bottom_mobile
 -%}
 
-<div id="{{ section_id }}" class="content-side-image spacing-block-general tw-relative">
+<div
+  id="{{ section_id }}"
+  class="content-side-image spacing-block-general tw-relative"
+  style="background-color: {{ section.settings.background_color }};"
+>
   <div class="{{ container_class }}">
     <div class="{{ content_class }}">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="text-overline tw-uppercase tw-text-neutral-6 tw-mb-2">{{- section.settings.subtitle -}}</p>
+      {%- endif -%}
       {%- if section.settings.title != blank -%}
-        <h2 class="content-side-image__title text-t2 tw-uppercase tw-mb-6 tw-text-primary-velvet-black lg:tw-mb-12">
+        <h2
+          class="content-side-image__title text-t2 tw-uppercase tw-mb-6 tw-text-primary-velvet-black lg:tw-mb-12"
+          style="color: {{ section.settings.title_color }};"
+        >
           {{ section.settings.title }}
         </h2>
       {%- endif -%}
       {%- if section.settings.description != blank -%}
-        <div class="content-side-image__description text-body1 tw-text-neutral-4 lg:tw-ml-12">
+        <div
+          class="content-side-image__description text-body1 tw-text-neutral-4 lg:tw-ml-12"
+          style="color: {{ section.settings.description_color }};"
+        >
           {{ section.settings.description }}
         </div>
       {%- endif -%}
@@ -55,7 +72,7 @@
           button_style: 'secondary',
           content: section.settings.cta_text,
           href: section.settings.cta_url,
-          class: 'content-side-image__cta tw-w-fit lg:tw-ml-12'
+          class: 'content-side-image__cta tw-w-fit lg:tw-ml-12 tw-mt-8'
         -%}
       {%- endif -%}
     </div>
@@ -69,7 +86,7 @@
         -%}
       {%- endif -%}
       {%- if section.settings.image_primary != blank -%}
-        <div class="{{- image_primary_wrapper_class -}}">
+        <div class="{{ image_primary_wrapper_class }} {% if section.settings.image_primary_mobile != blank %} tw-hidden lg:tw-block {% endif %}">
           {%- render 'image-responsive',
             image: section.settings.image_primary,
             wrapper_class: image_wrapper_class_primary,
@@ -78,13 +95,23 @@
           -%}
         </div>
       {%- endif -%}
+      {%- if section.settings.image_primary_mobile != blank -%}
+        <div class="tw-w-full tw-h-full lg:tw-hidden">
+          {%- render 'image-responsive',
+            image: section.settings.image_primary_mobile,
+            wrapper_class: '',
+            class: image_class_primary,
+            aspect_ratio: 'tw-aspect-square'
+          -%}
+        </div>
+      {%- endif -%}
     </div>
     {%- if section.settings.image_badge != blank -%}
-      <div class="{{- image_badge_class -}}">
+      <div class="{{- image_badge_class -}}" aria-hidden="true">
         {{-
           section.settings.image_badge
           | image_url: width: 600
-          | image_tag: class: 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-contain'
+          | image_tag: class: 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-contain', alt: '', loading: 'lazy'
         -}}
       </div>
     {%- endif -%}
@@ -96,14 +123,37 @@
   "name": "t:sections.content_side_image.name",
   "settings": [
     {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.content_side_image.settings.background_color",
+      "default": "#FCFAF7"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "t:sections.content_side_image.settings.subtitle"
+    },
+    {
       "type": "text",
       "id": "title",
       "label": "t:sections.content_side_image.settings.title"
     },
     {
+      "type": "color",
+      "id": "title_color",
+      "label": "t:sections.content_side_image.settings.title_color",
+      "default": "#212121"
+    },
+    {
       "type": "richtext",
       "id": "description",
       "label": "t:sections.content_side_image.settings.description"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "t:sections.content_side_image.settings.description_color",
+      "default": "#3D3D3D"
     },
     {
       "type": "text",
@@ -136,9 +186,30 @@
       "default": "right"
     },
     {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "t:sections.content_side_image.settings.image_position_mobile.label",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.content_side_image.settings.image_position_mobile.option_1"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.content_side_image.settings.image_position_mobile.option_2"
+        }
+      ],
+      "default": "top"
+    },
+    {
       "type": "image_picker",
       "id": "image_primary",
       "label": "t:sections.content_side_image.settings.image_primary"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_primary_mobile",
+      "label": "t:sections.content_side_image.settings.image_primary_mobile"
     },
     {
       "type": "image_picker",

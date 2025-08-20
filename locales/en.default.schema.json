@@ -383,12 +383,17 @@
     "content_side_image": {
       "name": "Content Side Image",
       "settings": {
+        "background_color": "Background Color",
+        "description_color": "Description Color",
+        "title_color": "Title Color",
+        "subtitle": "Subtitle",
         "title": "Title",
         "description": "Description",
         "cta_text": "CTA Text",
         "cta_url": "CTA URL",
         "header_media": "Header Media",
         "image_primary": "Image Primary",
+        "image_primary_mobile": "Image Primary (Mobile)",
         "image_secondary": "Image Secondary",
         "image_badge": "Image Badge",
         "image_position": {
@@ -396,6 +401,12 @@
           "info": "Select the position of the image in the header",
           "option_1": "Left",
           "option_2": "Right"
+        },
+        "image_position_mobile": {
+          "label": "Image Position (Mobile)",
+          "info": "Select the position of the image in the header on mobile devices",
+          "option_1": "Top",
+          "option_2": "Bottom"
         }
       }
     },
@@ -1185,6 +1196,134 @@
           }
         }
       }
+    },
+    "content_chef_profile": {
+      "name": "Content Chef Profile",
+      "settings": {
+        "layout_style": {
+          "label": "Layout Style",
+          "image_left": "Image Left",
+          "image_right": "Image Right"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "background_color": {
+          "label": "Background Color"
+        },
+        "main_content": {
+          "content": "Main Content"
+        },
+        "subtitle_caption": {
+          "label": "Subtitle Caption"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "with_godiva_since_label": {
+          "label": "With Godiva Since Label"
+        },
+        "with_godiva_since_value": {
+          "label": "With Godiva Since Value"
+        },
+        "based_in_label": {
+          "label": "Based In Label"
+        },
+        "based_in_value": {
+          "label": "Based In Value"
+        },
+        "graduated_from_label": {
+          "label": "Graduated From Label"
+        },
+        "graduated_from_value": {
+          "label": "Graduated From Value"
+        },
+        "quote": {
+          "label": "Quote"
+        },
+        "subtitle": {
+          "label": "Subtitle"
+        },
+        "content_left": {
+          "label": "Content Left"
+        },
+        "content_right": {
+          "label": "Content Right"
+        },
+        "testimonial": {
+          "content": "Testimonial Settings",
+          "speed": {
+            "label": "Speed",
+            "info": "Time between slides in seconds"
+          }
+        }
+      },
+      "blocks": {
+        "testimonial": {
+          "name": "Testimonial",
+          "settings": {
+            "title": "Title",
+            "description": "Description",
+            "icon": "Icon"
+          }
+        }
+      }
+    },
+    "stat_simple": {
+      "name": "Stat Simple",
+      "settings": {
+        "title": {
+          "label": "Title"
+        },
+        "background_color": {
+          "label": "Background Color"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Stat Item",
+          "settings": {
+            "number_count": {
+              "label": "Number Count"
+            },
+            "unit": {
+              "label": "Unit"
+            },
+            "description": {
+              "label": "Description"
+            }
+          }
+        }
+      }
+    },
+    "media_separator": {
+      "name": "Media separator",
+      "settings": {
+        "icon": {
+          "label": "Icon"
+        },
+        "background_color": {
+          "label": "Background color"
+        },
+        "line_color": {
+          "label": "Line color"
+        }
+      }
+    },
+    "main_page": {
+      "name": "Main Page"
+    },
+    "404": {
+      "name": "404"
+    },
+    "main_account": {
+      "name": "Main Account"
+    },
+    "main_account_order": {
+      "name": "Main Account Order"
+    },
+    "main_account_addresses": {
+      "name": "Main Account Addresses"
     }
   },
   "settings_schema": {

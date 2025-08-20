@@ -1175,6 +1175,8 @@ interface MainCollectionElement extends HTMLElement {
   _mainCollectionCleanup?: Array<() => void>
 }
 
-export interface HTMLElementTagNameMap {
-  'main-collection': typeof MainCollection
+declare global {
+  interface HTMLElementTagNameMap {
+    'main-collection': typeof MainCollection
+  }
 }

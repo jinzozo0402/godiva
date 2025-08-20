@@ -1,0 +1,166 @@
+{%- assign section_id = 'section-' | append: section.id -%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+<main-account id="{{ section_id }}" class="main-account spacing-block-general tw-block">
+  <div class="main-account__container tw-container tw-mx-auto">
+    {%- if section.settings.title != blank -%}
+      <h1 class="main-account__title text-display tw-uppercase tw-text-center tw-mb-16 lg:tw-mb-[72px]">
+        {{- section.settings.title -}}
+      </h1>
+    {%- endif -%}
+    <div class="main-account__content">
+      {%- paginate customer.orders by 20 -%}
+        <div class="main-account__grid tw-grid tw-grid-cols-1 lg:tw-grid-cols-3 tw-gap-10">
+          <div class="main-account__orders lg:tw-col-span-2">
+            <h2 class="text-title2 tw-uppercase tw-mb-4">{{ 'customer.orders.title' | t }}</h2>
+            {%- if customer.orders_count > 0 -%}
+              <div class="tw-overflow-x-auto tw-border-t tw-border-neutral-3">
+                <table class="tw-w-full tw-border-collapse">
+                  <thead>
+                    <tr>
+                      <th class="text-subtitle3 tw-text-left tw-text-neutral-6 tw-uppercase tw-py-3">
+                        {{ 'customer.orders.order_number' | t }}
+                      </th>
+                      <th class="text-subtitle3 tw-text-left tw-text-neutral-6 tw-uppercase tw-py-3">
+                        {{ 'customer.orders.date' | t }}
+                      </th>
+                      <th class="text-subtitle3 tw-text-left tw-text-neutral-6 tw-uppercase tw-py-3">
+                        {{ 'customer.orders.payment_status' | t }}
+                      </th>
+                      <th class="text-subtitle3 tw-text-left tw-text-neutral-6 tw-uppercase tw-py-3">
+                        {{ 'customer.orders.fulfillment_status' | t }}
+                      </th>
+                      <th class="text-subtitle3 tw-text-right tw-text-neutral-6 tw-uppercase tw-py-3">
+                        {{ 'customer.orders.total' | t }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {%- for order in customer.orders -%}
+                      <tr class="tw-border-t tw-border-neutral-3">
+                        <td class="text-body1 tw-py-3">
+                          <a href="{{ order.customer_url }}" class="text-link1">{{ order.name }}</a>
+                        </td>
+                        <td class="text-body1 tw-py-3">{{ order.processed_at | date: format: 'date' }}</td>
+                        <td class="text-body1 tw-py-3">{{ order.financial_status_label }}</td>
+                        <td class="text-body1 tw-py-3">{{ order.fulfillment_status_label }}</td>
+                        <td class="text-body1 tw-py-3 tw-text-right">{{ order.total_price | money }}</td>
+                      </tr>
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+              </div>
+              {%- render 'pagination', paginate_settings: paginate, class: 'tw-mt-8' -%}
+            {%- else -%}
+              <p class="text-body1 tw-text-neutral-6">{{ 'customer.orders.none' | t }}</p>
+            {%- endif -%}
+          </div>
+          <div class="main-account__details">
+            <h2 class="text-title2 tw-uppercase tw-mb-4">{{ 'customer.account.details' | t }}</h2>
+            <div class="text-body1">
+              <p class="tw-mb-1">{{ customer.name }}</p>
+              <p class="tw-mb-1">{{ customer.email }}</p>
+              {%- if customer.phone -%}
+                <p class="tw-mb-1">{{ customer.phone }}</p>
+              {%- endif -%}
+
+              {%- if customer.default_address -%}
+                <div class="tw-mt-4">
+                  <p class="tw-mb-1">{{ customer.default_address.address1 }}</p>
+                  {%- if customer.default_address.address2 != blank -%}
+                    <p class="tw-mb-1">{{ customer.default_address.address2 }}</p>
+                  {%- endif -%}
+                  {%- if customer.default_address.city != blank -%}
+                    <p class="tw-mb-1">{{ customer.default_address.city }},</p>
+                  {%- endif -%}
+                  {%- if customer.default_address.province != blank -%}
+                    <p class="tw-mb-1">{{ customer.default_address.province }}</p>
+                  {%- endif -%}
+                  {%- if customer.default_address.zip != blank -%}
+                    <p class="tw-mb-1">{{ customer.default_address.zip }}</p>
+                  {%- endif -%}
+                  <p class="tw-mb-1">{{ customer.default_address.country }}</p>
+                  {%- if customer.default_address.phone -%}
+                    <p class="tw-mb-1">{{ customer.default_address.phone }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="tw-mt-6 tw-flex tw-flex-col tw-gap-3">
+              <a class="text-link1" href="{{ routes.account_addresses_url }}">
+                {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+              </a>
+              <a class="text-link1" href="{{ routes.account_logout_url }}">{{ 'customer.log_out' | t }}</a>
+            </div>
+          </div>
+        </div>
+      {%- endpaginate -%}
+    </div>
+  </div>
+</main-account>
+
+{% schema %}
+{
+  "name": "t:sections.main_account.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.main_account.settings.title.label",
+      "default": "My Account"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ]
+}
+{% endschema %}
