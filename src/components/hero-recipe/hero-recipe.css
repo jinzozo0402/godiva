@@ -1,0 +1,77 @@
+.hero-recipe__inner {
+  @apply tw-relative tw-grid tw-grid-cols-1 tw-gap-y-6 lg:tw-grid-cols-2 lg:tw-gap-8 lg:tw-gap-y-0;
+}
+
+.hero-recipe__blog-link {
+  @apply tw-mb-7 tw-flex tw-items-center tw-gap-1 lg:tw-mb-8;
+}
+
+.hero-recipe__tag {
+  @apply tw-mb-2 tw-block;
+}
+
+.hero-recipe__title {
+  @apply tw-mb-6;
+}
+
+.hero-recipe__details {
+  @apply tw-mb-9 tw-flex tw-gap-6 lg:tw-mb-9;
+}
+
+.hero-recipe:not(.hero-recipe--featured) .hero-recipe__content {
+  @apply 3xl:tw-pr-16;
+}
+
+.hero-recipe__details-item {
+  @apply tw-flex tw-flex-col tw-gap-2 tw-border-r tw-border-neutral-8 tw-pr-6 last:tw-border-none last:tw-pr-0;
+}
+
+.hero-recipe__excerpt {
+  @apply tw-mb-8 lg:tw-max-w-[712px];
+}
+
+.hero-recipe:not(.hero-recipe--featured) .hero-recipe__media {
+  @apply lg:tw-row-span-3;
+}
+
+.hero-recipe__image {
+  @apply tw-aspect-[335/225] tw-h-full tw-w-full xl:tw-aspect-[760/510];
+}
+
+.hero-recipe__products {
+  @apply tw-mt-1 lg:tw-row-[span_2_/_span_3] lg:tw-mt-16 lg:tw-flex lg:tw-flex-col lg:tw-justify-end;
+}
+
+.hero-recipe__products-title {
+  @apply tw-mb-6;
+}
+
+.hero-recipe__products-list {
+  @apply tw-grid tw-grid-cols-1 tw-gap-6 lg:tw-gap-8 xl:tw-grid-cols-2;
+}
+
+.hero-recipe__image-wrapper {
+  @apply tw-h-full tw-w-full;
+}
+
+.hero-recipe--featured {
+  .hero-recipe__inner {
+    @apply tw-items-center;
+  }
+
+  .hero-recipe__cta {
+    @apply tw-justify-start;
+  }
+
+  .hero-recipe__content {
+    @apply tw-order-1 tw-max-w-[692px] lg:tw-ml-auto 3xl:tw-pr-16;
+  }
+
+  .hero-recipe__tag {
+    @apply lg:tw-mb-4;
+  }
+
+  .hero-recipe__title {
+    @apply lg:tw-mb-8;
+  }
+}
