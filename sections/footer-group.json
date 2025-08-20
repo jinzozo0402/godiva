@@ -13,6 +13,7 @@
   "sections": {
     "cta_strip_fJa3e8": {
       "type": "cta-strip",
+      "disabled": true,
       "name": "CTA Strip",
       "settings": {
         "theme": "dark",
@@ -23,6 +24,7 @@
         "button_2_text": "Get In Stores",
         "button_2_link": "shopify://pages/contact",
         "button_2_style": "secondary",
+        "show_border_bottom": true,
         "padding_top": 48,
         "padding_bottom": 48,
         "padding_top_mobile": 32,
@@ -32,16 +34,16 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "menu_list_KjyhFq": {
+        "menu_list_THD6H6": {
           "type": "menu_list",
           "settings": {
             "heading_1": "Resources",
-            "menu_1": "footer",
+            "menu_1": "footer-resources",
             "heading_2": "Company",
-            "menu_2": "footer-company"
+            "menu_2": "footer-about"
           }
         },
-        "social_BknDGN": {
+        "social_neHepw": {
           "type": "social",
           "settings": {
             "heading": "FOLLOW US"
@@ -57,15 +59,15 @@
         }
       },
       "block_order": [
-        "menu_list_KjyhFq",
-        "social_BknDGN",
+        "menu_list_THD6H6",
+        "social_neHepw",
         "newsletter_NYMEn9"
       ],
       "settings": {
-        "logo": "shopify://shop_images/godiva-full-logo.png",
+        "logo": "shopify://shop_images/logo-godiva-footer_4f67552e-ab7e-4f9a-9af7-ac78d89d5515.png",
         "text_color": "#ffffff",
         "background_color": "#1f1f1f",
-        "footer_menu": "footer-bottom"
+        "footer_menu": "footer"
       }
     }
   },

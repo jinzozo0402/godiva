@@ -1,9 +1,59 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": {
+    "hero_recipe_featured_rwHQFe": {
       "type": "hero-recipe-featured",
-      "settings": {}
+      "name": "t:sections.hero_recipe_featured.name",
+      "settings": {
+        "title": "Recipe Box",
+        "background_color": "#faf4eb",
+        "article": "recipes/godiva-truffle-lava-cake",
+        "padding_top": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "main_blog_8r9JjV": {
+      "type": "main-blog",
+      "blocks": {
+        "filter_item_cQEGFg": {
+          "type": "filter_item",
+          "settings": {
+            "title": "Recipe type",
+            "key": "type"
+          }
+        },
+        "filter_item_tRKMEz": {
+          "type": "filter_item",
+          "settings": {
+            "title": "Season",
+            "key": "season"
+          }
+        }
+      },
+      "block_order": [
+        "filter_item_cQEGFg",
+        "filter_item_tRKMEz"
+      ],
+      "settings": {
+        "padding_top": 64,
+        "padding_top_mobile": 32,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 32
+      }
     }
   },
-  "order": ["hero"]
+  "order": [
+    "hero_recipe_featured_rwHQFe",
+    "main_blog_8r9JjV"
+  ]
 }

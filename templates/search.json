@@ -28,7 +28,7 @@
         "card_G3A8UV": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Media-1_1_1_72e317c5-af07-41b0-b8d2-417746d390d9.png",
+            "image": "shopify://shop_images/Media-1_1_1.png",
             "title": "Truffles",
             "description": "Known worldwide for their exceptional quality and taste",
             "cta_url": "shopify://products/assorted-chocolate-gold-gift-box-72pieces-copy"
@@ -37,7 +37,7 @@
         "card_3gVLDD": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Media-1_1_7ef89d96-5568-4ff0-8a20-2a6bcf3732e4.png",
+            "image": "shopify://shop_images/Media-1_1.png",
             "title": "Wrapped Chocolates",
             "description": "Our smooth and luscious chocolate is the perfect indulgence",
             "cta_url": "shopify://policies/privacy-policy"

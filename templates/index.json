@@ -20,17 +20,20 @@
             "image_mode": "full",
             "tagline": "Make Everyday Sweeter",
             "heading": "Give Godiva on Mother’s Day",
+            "copy": "",
             "cta_text": "Shop Now",
             "cta_url": "shopify://collections",
             "content_alignment": "left",
             "background_color": "#ffeceb",
+            "title_color": "#212121",
+            "text_color": "#212121",
             "padding_top": 132,
             "padding_top_mobile": 40,
             "padding_bottom": 132,
             "padding_bottom_mobile": 308
           }
         },
-        "slide_iQJF6M": {
+        "slide_tgMW9x": {
           "type": "slide",
           "settings": {
             "image_desktop": "shopify://shop_images/Hero-Display-Desktop.png",
@@ -38,28 +41,34 @@
             "image_mode": "full",
             "tagline": "Make Everyday Sweeter",
             "heading": "Give Godiva on Mother’s Day",
+            "copy": "",
             "cta_text": "Shop Now",
             "cta_url": "shopify://collections",
             "content_alignment": "left",
             "background_color": "#ffeceb",
+            "title_color": "#212121",
+            "text_color": "#212121",
             "padding_top": 132,
             "padding_top_mobile": 40,
             "padding_bottom": 132,
             "padding_bottom_mobile": 308
           }
         },
-        "slide_MXVztt": {
+        "slide_RRNKjx": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/Hero-Display-Desktop_1.png",
+            "image_desktop": "shopify://shop_images/Hero-Display-Desktop.png",
             "image_mobile": "shopify://shop_images/Hero-Frame-Mobile_2.png",
             "image_mode": "full",
             "tagline": "Make Everyday Sweeter",
             "heading": "Give Godiva on Mother’s Day",
+            "copy": "",
             "cta_text": "Shop Now",
             "cta_url": "shopify://collections",
-            "content_alignment": "right",
+            "content_alignment": "left",
             "background_color": "#ffeceb",
+            "title_color": "#212121",
+            "text_color": "#212121",
             "padding_top": 132,
             "padding_top_mobile": 40,
             "padding_bottom": 132,
@@ -67,55 +76,16 @@
           }
         }
       },
-      "block_order": ["slide_zgBpJC", "slide_iQJF6M", "slide_MXVztt"],
+      "block_order": [
+        "slide_zgBpJC",
+        "slide_tgMW9x",
+        "slide_RRNKjx"
+      ],
       "name": "t:sections.hero_slideshow.name",
       "settings": {
         "autoplay": true,
         "autoplay_speed": 4500,
         "pagination_alignment": "center"
-      }
-    },
-    "related_products_imcYff": {
-      "type": "related-products",
-      "name": "t:sections.related_products.presets.name",
-      "settings": {
-        "title": "Discover our chocolate",
-        "data_source": "product_list",
-        "collection": "",
-        "product_list": [
-          "assorted-chocolate-gold-gift-box-18pieces",
-          "assorted-chocolate-gold-gift-box-copy",
-          "gold-gift-box-18pieces-orchid-ribbon-copy",
-          "gold-gift-box-18pieces-orchid-ribbon-copy-1",
-          "gold-gift-box-18pieces-orchid-ribbon-copy-2",
-          "assorted-chocolate-gold-gift-box-36pieces-copy",
-          "assorted-chocolate-gold-gift-box-36pieces"
-        ],
-        "limit": 20,
-        "cta_text": "SHOP ALL CHOCOLATE",
-        "cta_url": "shopify://collections",
-        "padding_top": 80,
-        "padding_top_mobile": 56,
-        "padding_bottom": 96,
-        "padding_bottom_mobile": 0
-      }
-    },
-    "content_full_width_yCpMxR": {
-      "type": "content-full-width",
-      "name": "t:sections.content_full_width.name",
-      "settings": {
-        "title": "Luxury she’ll savor; love she’ll remember",
-        "description": "<p>Make Mother's Day unforgettable with GODIVA’s luxurious chocolate gifts. From rich dark chocolate truffles to decadent cake-inspired delights, each handcrafted piece is made to indulge and impress.</p>",
-        "cta_text": "SHOP MOTHERS DAY",
-        "cta_url": "shopify://collections/combined",
-        "image_position": "left",
-        "image_primary": "shopify://shop_images/Media-1_1_2_c37b2f5e-22b1-43e1-8ee5-5cb2039dc776.png",
-        "image_secondary": "shopify://shop_images/Media-1_1_3_b245b947-bb51-42d8-9290-d63f57cee670.png",
-        "image_badge": "shopify://shop_images/godiva-badge.png",
-        "padding_top": 0,
-        "padding_top_mobile": 56,
-        "padding_bottom": 0,
-        "padding_bottom_mobile": 0
       }
     },
     "card_image_links_cwRqdw": {
@@ -133,23 +103,27 @@
         "card_cxhEaJ": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Media-1_1_1_72e317c5-af07-41b0-b8d2-417746d390d9.png",
+            "image": "shopify://shop_images/Media-1_1_1.png",
             "title": "Truffles",
-            "description": "Lorem ipsum dolor sit amet, consectetur.",
+            "description": "Known worldwide for their exceptional quality and taste",
             "cta_url": "/"
           }
         },
         "card_tbYU83": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Media-1_1_7ef89d96-5568-4ff0-8a20-2a6bcf3732e4.png",
+            "image": "shopify://shop_images/Media-1_1.png",
             "title": "Wrapped Chocolates",
-            "description": "Lorem ipsum dolor sit amet, consectetur.",
+            "description": "Our smooth and luscious chocolate is the perfect indulgence",
             "cta_url": "/"
           }
         }
       },
-      "block_order": ["card_QP7yNg", "card_cxhEaJ", "card_tbYU83"],
+      "block_order": [
+        "card_QP7yNg",
+        "card_cxhEaJ",
+        "card_tbYU83"
+      ],
       "name": "Card Image Links",
       "settings": {
         "title": "DIVE INTO OUR COLLECTIONS",
@@ -160,15 +134,50 @@
         "padding_bottom_mobile": 64
       }
     },
+    "content_full_width_yCpMxR": {
+      "type": "content-full-width",
+      "name": "t:sections.content_full_width.name",
+      "settings": {
+        "title": "Luxury she’ll savor;  love she’ll remember",
+        "description": "<p>Make Mother's Day unforgettable with GODIVA’s luxurious chocolate gifts. From rich dark chocolate truffles to decadent cake-inspired delights, each handcrafted piece is made to indulge and impress.</p>",
+        "cta_text": "SHOP MOTHERS DAY",
+        "cta_url": "shopify://collections",
+        "image_position": "right",
+        "image_primary": "shopify://shop_images/Media-1_1_2_c37b2f5e-22b1-43e1-8ee5-5cb2039dc776.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_3.png",
+        "image_badge": "shopify://shop_images/godiva-badge.png",
+        "padding_top": 0,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related_products_imcYff": {
+      "type": "related-products",
+      "name": "t:sections.related_products.presets.name",
+      "settings": {
+        "title": "Discover our chocolate",
+        "data_source": "collection",
+        "collection": "all",
+        "product_list": [],
+        "limit": 20,
+        "cta_text": "SHOP ALL CHOCOLATE",
+        "cta_url": "shopify://collections",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
     "content_background_CXAb96": {
       "type": "content-background",
       "name": "t:sections.content-background.presets.name",
       "settings": {
-        "background_image": "shopify://shop_images/e3a66a61bafd667230799711486acda4b9fe6cfd.jpg",
+        "background_image": "shopify://shop_images/Content-BG-A.jpg",
         "title": "Unparalleled Belgian heritage since 1926",
         "description": "<p>Nearly 100 years after being founded in Brussels, we continue to honor our Belgian roots by ensuring quality, craftsmanship, and the world’s finest ingredients.</p>",
         "button_text": "Read Our Story",
-        "button_url": "shopify://pages/styleguide",
+        "button_url": "/",
         "button_style": "secondary",
         "box_type": "default",
         "padding_top": 0,
@@ -221,7 +230,12 @@
           }
         }
       },
-      "block_order": ["icon_item_TdLQU3", "icon_item_hANNWy", "icon_item_EMHCEE", "icon_item_WgwgXh"],
+      "block_order": [
+        "icon_item_TdLQU3",
+        "icon_item_hANNWy",
+        "icon_item_EMHCEE",
+        "icon_item_WgwgXh"
+      ],
       "name": "t:sections.icon_standard.name",
       "settings": {
         "title": "The art of indulgence",
@@ -236,17 +250,22 @@
       "type": "content-side-image",
       "name": "t:sections.content_side_image.name",
       "settings": {
-        "title": "InSIDE the Kitchen with Godiva",
+        "background_color": "#fcfaf7",
+        "subtitle": "",
+        "title": "INSIDE the Kitchen with Godiva",
+        "title_color": "#212121",
         "description": "<p>Make your celebrations extra special with recipes from GODIVA. Incorporating our rich, indulgent chocolates, these recipes are ones everyone is sure to love.  </p>",
+        "description_color": "#3d3d3d",
         "cta_text": "View Our Recipes",
         "cta_url": "shopify://blogs/recipes",
         "image_position": "left",
+        "image_position_mobile": "bottom",
         "image_primary": "shopify://shop_images/Media-1_1_6.png",
         "image_badge": "shopify://shop_images/Truffe_Amere_1.png",
         "padding_top": 96,
         "padding_top_mobile": 56,
-        "padding_bottom": 0,
-        "padding_bottom_mobile": 0
+        "padding_bottom": 56,
+        "padding_bottom_mobile": 48
       }
     },
     "testimonial_scroll_gUa9Ut": {
@@ -255,51 +274,66 @@
         "testimonial_icon_PMym7M": {
           "type": "testimonial_icon",
           "settings": {
-            "description": "<p>1 “‘Love, GODIVA': The Iconic Chocolate Brand Encourages the World to 'Say it with Chocolate' this Valentine's Day season”</p>",
-            "cta_url": "shopify://pages/styleguide",
-            "icon": "shopify://shop_images/pladis.png"
-          }
-        },
-        "testimonial_icon_Wcmpmh": {
-          "type": "testimonial_icon",
-          "settings": {
-            "description": "<p>2 “‘Love, GODIVA': The Iconic Chocolate Brand Encourages the World to 'Say it with Chocolate' this Valentine's Day season”</p>",
-            "cta_url": "shopify://pages/styleguide",
-            "icon": "shopify://shop_images/pladis.png"
+            "description": "<p>“‘Love, GODIVA': The Iconic Chocolate Brand Encourages the World to 'Say it with Chocolate' this Valentine's Day season”</p>",
+            "cta_url": "shopify://pages/styleguide"
           }
         },
         "testimonial_review_KeWMMY": {
           "type": "testimonial_review",
           "settings": {
-            "stars": 3,
+            "stars": 5,
             "description": "<p>3 “The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
             "author": "Anonymous"
+          }
+        },
+        "testimonial_icon_Wcmpmh": {
+          "type": "testimonial_icon",
+          "settings": {
+            "description": "<p>“‘Love, GODIVA': The Iconic Chocolate Brand Encourages the World to 'Say it with Chocolate' this Valentine's Day season”</p>",
+            "cta_url": "shopify://pages/styleguide"
           }
         },
         "testimonial_review_TirxmX": {
           "type": "testimonial_review",
           "settings": {
             "stars": 3,
-            "description": "<p>4 “The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "author": "Anonymous"
+          }
+        },
+        "testimonial_icon_6KJ4PT": {
+          "type": "testimonial_icon",
+          "settings": {
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "cta_url": ""
+          }
+        },
+        "testimonial_review_GUwHtV": {
+          "type": "testimonial_review",
+          "settings": {
+            "stars": 4,
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
             "author": "Anonymous"
           }
         },
         "testimonial_icon_KPymUW": {
           "type": "testimonial_icon",
           "settings": {
-            "description": "<p>5 “The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
-            "cta_url": "",
-            "icon": "shopify://shop_images/tasting-table.png"
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "cta_url": ""
           }
         }
       },
       "block_order": [
         "testimonial_icon_PMym7M",
-        "testimonial_icon_Wcmpmh",
         "testimonial_review_KeWMMY",
+        "testimonial_icon_Wcmpmh",
         "testimonial_review_TirxmX",
+        "testimonial_icon_6KJ4PT",
+        "testimonial_review_GUwHtV",
         "testimonial_icon_KPymUW"
       ],
+      "disabled": true,
       "name": "t:sections.testimonial_scroll.name",
       "settings": {
         "speed": 5,
@@ -313,9 +347,9 @@
   },
   "order": [
     "hero_slideshow_QJnaHq",
-    "related_products_imcYff",
-    "content_full_width_yCpMxR",
     "card_image_links_cwRqdw",
+    "content_full_width_yCpMxR",
+    "related_products_imcYff",
     "content_background_CXAb96",
     "icon_standard_4pHcKE",
     "content_side_image_wMYK8a",

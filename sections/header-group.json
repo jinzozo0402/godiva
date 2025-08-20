@@ -36,7 +36,11 @@
           }
         }
       },
-      "block_order": ["promo_item_1", "promo_item_2", "promo_item_3"],
+      "block_order": [
+        "promo_item_1",
+        "promo_item_2",
+        "promo_item_3"
+      ],
       "settings": {
         "enabled": true,
         "autoplay_speed": 6000,
@@ -52,14 +56,14 @@
           "settings": {
             "menu_item_id": 1,
             "enabled": true,
-            "image_1": "shopify://shop_images/Media.jpg",
+            "image_1": "shopify://shop_images/Media-16_9_6.png",
             "title_1": "Shop Mother's Day Cards",
             "subtext_1": "<p>A special gift for every moment</p>",
             "link_1": "/",
-            "image_2": "shopify://shop_images/Media-16_9.jpg",
+            "image_2": "shopify://shop_images/Media-16_9_5.png",
             "title_2": "Discover Gift Wrapping",
             "subtext_2": "<p>Complete the moment with ribbon wrapping</p>",
-            "link_2": ""
+            "link_2": "shopify://collections/birthday-gifts"
           }
         },
         "mega_menu_UVrDKp": {
@@ -76,7 +80,7 @@
             "link_2": "/"
           }
         },
-        "mega_menu_BDgFbV": {
+        "mega_menu_RxhDfC": {
           "type": "mega_menu",
           "settings": {
             "menu_item_id": 4,
@@ -84,38 +88,55 @@
             "image_1": "shopify://shop_images/Media-16_9_2.png",
             "title_1": "Personalized Greeting Card",
             "subtext_1": "<p>Your card will be printed on premium cardstock</p>",
-            "link_1": "shopify://collections",
+            "link_1": "",
             "image_2": "shopify://shop_images/Media-16_9_1.png",
             "title_2": "Shop Gift Boxes & Baskets",
             "subtext_2": "<p>Let us take care of the finishing touches</p>",
-            "link_2": "shopify://collections"
+            "link_2": ""
           }
         },
-        "mega_menu_a3PVLk": {
+        "mega_menu_BDgFbV": {
           "type": "mega_menu",
           "settings": {
             "menu_item_id": 5,
             "enabled": true,
-            "image_1": "shopify://shop_images/Media-16_9_29bd1405-29a1-4aa9-85cb-ec2c504cb4f0.png",
+            "image_1": "shopify://shop_images/Media-16_9_3.png",
             "title_1": "Find in Stores",
             "subtext_1": "<p>Discover delicious chocolates in the chocolate aisle</p>",
-            "link_1": "/",
+            "link_1": "shopify://collections",
             "title_2": "",
             "subtext_2": "",
             "link_2": ""
           }
         }
       },
-      "block_order": ["mega_menu_BLkb4K", "mega_menu_UVrDKp", "mega_menu_BDgFbV", "mega_menu_a3PVLk"],
+      "block_order": [
+        "mega_menu_BLkb4K",
+        "mega_menu_UVrDKp",
+        "mega_menu_RxhDfC",
+        "mega_menu_BDgFbV"
+      ],
       "settings": {
         "sticky": true,
-        "logo": "shopify://shop_images/godiva-new.png",
-        "menu": "main-menu"
+        "logo": "shopify://shop_images/logo-godiva-header_35961ddb-e217-4ce6-8836-53d7dc846e64.png",
+        "menu": "main-menu-copy",
+        "enable_cart_drawer": true
       }
     },
     "cart_drawer": {
-      "type": "cart-drawer"
+      "type": "cart-drawer",
+      "settings": {
+        "empty_logo": "shopify://shop_images/logo-godiva-footer_4f67552e-ab7e-4f9a-9af7-ac78d89d5515.png",
+        "empty_url": "shopify://collections",
+        "gift_title": "Make your Gift Shine",
+        "gift_description": "Customize your order with a gift message or greeting card.",
+        "gift_cta_text": "Add Card"
+      }
     }
   },
-  "order": ["promobar", "header", "cart_drawer"]
+  "order": [
+    "promobar",
+    "header",
+    "cart_drawer"
+  ]
 }

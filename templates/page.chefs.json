@@ -1,10 +1,284 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "content_chef_profile": {
-      "type": "content-chef-profile"
+    "hero_text_yxAmN6": {
+      "type": "hero-text",
+      "name": "t:sections.hero_text.name",
+      "settings": {
+        "subtitle": "Meet Our Chefs",
+        "title": "Crafting the best in  Belgian chocolate",
+        "description": "<p>The GODIVA global team of Chefs and Chocolatiers keep the Belgian tradition alive – and delicious.</p>",
+        "background_gradient_color": "linear-gradient(1deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 100%)",
+        "background_color": "#4d465e",
+        "text_subtitle_color": "#ffffff",
+        "text_title_color": "#ffffff",
+        "text_content_color": "#ffffff",
+        "padding_top": 16,
+        "padding_top_mobile": 40,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 56
+      }
+    },
+    "content_side_image_6wHjpQ": {
+      "type": "content-side-image",
+      "name": "t:sections.content_side_image.name",
+      "settings": {
+        "background_color": "#4d465e",
+        "subtitle": "",
+        "title": "Keeping the Belgian Tradition Alive",
+        "title_color": "#ffffff",
+        "description": "<p>GODIVA Chefs and Chocolatiers are passionate about continuing the vision of our company’s founder Joseph Draps. Monsieur Draps believed in creating complex, yet always balanced notes of super-premium chocolates, an ode to the Belgian tradition. Today our global team of Chefs and Chocolatiers has the pleasure of creating extraordinary Belgian chocolates that are available in over 80 countries.</p>",
+        "description_color": "#ffffff",
+        "cta_text": "",
+        "cta_url": "",
+        "image_position": "left",
+        "image_primary": "shopify://shop_images/Media-1_1_36.png",
+        "image_badge": "shopify://shop_images/Truffe_Amere_1_1.png",
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "content_chef_profile_npdxQG": {
+      "type": "content-chef-profile",
+      "blocks": {
+        "testimonial_DFQrVP": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Favorite Flavor",
+            "description": "<p>Cherry Cordial</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_7P3xTF": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Biggest Inspiration",
+            "description": "<p>Luisa spagnoli</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_NQrdGX": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Best Invention",
+            "description": "<p>Coffee feather</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_YijAEi": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Favorite Food",
+            "description": "<p>Pizza</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_DFQrVP",
+        "testimonial_7P3xTF",
+        "testimonial_NQrdGX",
+        "testimonial_YijAEi"
+      ],
+      "name": "t:sections.content_chef_profile.name",
+      "settings": {
+        "layout_style": "image_right",
+        "image": "shopify://shop_images/Media-1_1_4fc0c6df-e7f8-44bc-bff2-7c885c7cd65c.png",
+        "background_color": "#fcfaf7",
+        "subtitle_caption": "Chef Chocolatier",
+        "title": "Meet Chef Ilse Wilmots",
+        "with_godiva_since_label": "With godiva Since",
+        "with_godiva_since_value": "1988",
+        "based_in_label": "Based in",
+        "based_in_value": "Reading, PA",
+        "graduated_from_label": "Graduated from",
+        "graduated_from_value": "Institut Technique Provincial",
+        "quote": "<p>“When I’m creating interesting pairings, I always keep taste, aromatics, and texture in mind. Traveling for Godiva has given me the opportunity to experience cultures all over the world.”</p>",
+        "subtitle": "CROSSING PATHS WITH GODIVA",
+        "content_left": "<p>Chef Thierry Muret was born in Dendermonde, Belgium, and moved to the U.S. with his sister to open a Belgian chocolate shop in Chicago. After five years, he joined GODIVA to develop new products for the brand. With a background in chemistry, physics, and crystal formation, he also completed a two-year confectionery apprenticeship in Antwerp.</p>",
+        "content_right": "<p>An expert in chocolate and ice cream, Chef Muret was drawn to GODIVA by its Belgian heritage, craftsmanship, and global reach. He finds inspiration for chocolate designs in the fashion industry, admiring its lines, flow, and colors. Flavor ideas often come from his everyday experiences. Leaving the artisanal world was a big step, but one he’s cherished every moment since.</p>",
+        "testimonial_speed": 5,
+        "background_color_testimonial": "#ffeceb",
+        "padding_top": 80,
+        "padding_top_mobile": 96,
+        "padding_bottom": 56,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "content_chef_profile_eaTEUC": {
+      "type": "content-chef-profile",
+      "blocks": {
+        "testimonial_y6a4Ea": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Favorite Flavor",
+            "description": "<p>Cherry Cordial</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_ADT3cz": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Biggest Inspiration",
+            "description": "<p>Luisa spagnoli</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_mAWN6a": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Best Invention",
+            "description": "<p>Coffee feather</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_MVPzHR": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Favorite Food",
+            "description": "<p>Pizza</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_y6a4Ea",
+        "testimonial_ADT3cz",
+        "testimonial_mAWN6a",
+        "testimonial_MVPzHR"
+      ],
+      "name": "t:sections.content_chef_profile.name",
+      "settings": {
+        "layout_style": "image_right",
+        "image": "shopify://shop_images/Media-1_1_37.png",
+        "background_color": "#fcfaf7",
+        "subtitle_caption": "Chef Chocolatier",
+        "title": "Meet Chef Ilse Wilmots",
+        "with_godiva_since_label": "With godiva Since",
+        "with_godiva_since_value": "1991",
+        "based_in_label": "Based in",
+        "based_in_value": "Brussels",
+        "graduated_from_label": "Graduated from",
+        "graduated_from_value": "CERIA-ELISHOUT",
+        "quote": "<p>“When my mother came home late from a long day of work, me and my siblings helped prepare the family dinner. It was during these evenings, when I started experimenting with making tarts and cakes, that something clicked. I knew I would dedicate my professional life to food.”</p>",
+        "subtitle": "HER DREAM JOB WITH GODIVA",
+        "content_left": "<p>Chef Wilmots began her career with Valentino Chocolatier before joining GODIVA in 1991—her dream job. She spent eight years on the plant floor before moving to the R&D Team, drawn by the opportunity to work in the atelier for handcrafted products. This allowed her to explore her creativity and craft high-quality chocolates, a passion that has guided her ever since.</p>",
+        "content_right": "<p>Inspired by GODIVA’s namesake, Lady Godiva—known for her generosity, boldness, and pioneering spirit—Chef Wilmots felt a strong connection to the brand. She delights in the challenges of working with chocolate and finds inspiration everywhere: in what she sees, tastes, or smells. Her imagination plays a key role in developing innovative creations in the GODIVA kitchen.</p>",
+        "testimonial_speed": 5,
+        "background_color_testimonial": "#ffeceb",
+        "padding_top": 80,
+        "padding_top_mobile": 96,
+        "padding_bottom": 56,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "tab_timeline_3htz4K": {
+      "type": "tab-timeline",
+      "blocks": {
+        "standard_yMxYMX": {
+          "type": "standard",
+          "settings": {
+            "title": "Chef Name",
+            "description": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida,</p>",
+            "image": "shopify://shop_images/Content-Full-Width_9b092258-e2d2-4e5f-a728-b8a0230a0783.png"
+          }
+        },
+        "standard_GwrKWR": {
+          "type": "standard",
+          "settings": {
+            "title": "Chef Name 2",
+            "description": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida,</p>",
+            "image": "shopify://shop_images/Content-Full-Width_9b092258-e2d2-4e5f-a728-b8a0230a0783.png"
+          }
+        },
+        "standard_bH4GCA": {
+          "type": "standard",
+          "settings": {
+            "title": "Chef Name 3",
+            "description": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida,</p>",
+            "image": "shopify://shop_images/Content-Full-Width_9b092258-e2d2-4e5f-a728-b8a0230a0783.png"
+          }
+        },
+        "standard_pxg4eD": {
+          "type": "standard",
+          "settings": {
+            "title": "Chef Name 4",
+            "description": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam nec euismod leo. Nam gravida, nunc eget commodo gravida,</p>",
+            "image": "shopify://shop_images/Content-Full-Width_9b092258-e2d2-4e5f-a728-b8a0230a0783.png"
+          }
+        }
+      },
+      "block_order": [
+        "standard_yMxYMX",
+        "standard_GwrKWR",
+        "standard_bH4GCA",
+        "standard_pxg4eD"
+      ],
+      "name": "t:sections.tab_timeline.name",
+      "settings": {
+        "gradient_color": "#1f1f1f",
+        "padding_top": 112,
+        "padding_top_mobile": 0,
+        "padding_bottom": 48,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related_stories_T3afdn": {
+      "type": "related-stories",
+      "name": "t:sections.related_stories.name",
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "stories",
+        "limit": 3,
+        "position_card_large": 0,
+        "title": "Related Stories",
+        "cta_text": "ALL STORIES",
+        "cta_url": "shopify://blogs/media",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "cta_strip_MFjn6t": {
+      "type": "cta-strip",
+      "name": "CTA Strip",
+      "settings": {
+        "theme": "dark",
+        "title": "SHOP GODIVA",
+        "button_1_text": "Shop Now",
+        "button_1_link": "shopify://collections",
+        "button_1_style": "primary",
+        "button_2_text": "Get In Stores",
+        "button_2_link": "shopify://pages/contact",
+        "button_2_style": "secondary",
+        "show_border_bottom": true,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
     }
   },
   "order": [
-    "content_chef_profile"
+    "hero_text_yxAmN6",
+    "content_side_image_6wHjpQ",
+    "content_chef_profile_npdxQG",
+    "content_chef_profile_eaTEUC",
+    "tab_timeline_3htz4K",
+    "related_stories_T3afdn",
+    "cta_strip_MFjn6t"
   ]
 }

@@ -14,7 +14,7 @@
       "name": "t:sections.hero_post.name",
       "settings": {
         "title": "{{ article.title }}",
-        "description": "<p>{{ article.excerpt }}</p>",
+        "description": "{{ article.excerpt }}",
         "tag": "Stories",
         "image": "{{ article.image }}",
         "social_icon": "{{ article.metafields.custom.social_icon.value }}",
@@ -22,12 +22,81 @@
         "show_social_icons": true,
         "show_date": true,
         "background_color": "#faf4eb",
+        "padding_top": 32,
+        "padding_top_mobile": 24,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "main_article_rzmee7": {
+      "type": "main-article",
+      "blocks": {
+        "contact_TtfXNT": {
+          "type": "contact",
+          "disabled": true,
+          "settings": {
+            "title": "Press Contacts",
+            "media_relations_title": "First Lastname",
+            "media_relations_description": "<p>firstlastname@GODIVA.com</p>",
+            "inquiries_title": "First Lastname",
+            "inquiries_description": "<p>pressinquiries@GODIVA.com</p>"
+          }
+        }
+      },
+      "block_order": [
+        "contact_TtfXNT"
+      ],
+      "name": "t:sections.main_article.name",
+      "settings": {
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related_stories_atd3yQ": {
+      "type": "related-stories",
+      "name": "t:sections.related_stories.name",
+      "settings": {
+        "background_color": "#faf4eb",
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "stories",
+        "limit": 3,
+        "position_card_large": 4,
+        "title": "RELATED STORIES",
+        "cta_text": "ALL STORIES",
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/stories",
         "padding_top": 80,
         "padding_top_mobile": 56,
         "padding_bottom": 96,
         "padding_bottom_mobile": 64
       }
+    },
+    "cta_strip_aM7Vkn": {
+      "type": "cta-strip",
+      "name": "CTA Strip",
+      "settings": {
+        "theme": "dark",
+        "title": "Speak to our Communications Team",
+        "button_1_text": "pressinquiries@godiva.com",
+        "button_1_link": "mailto:pressinquiries@godiva.com",
+        "button_1_style": "link",
+        "button_2_text": "",
+        "button_2_link": "",
+        "button_2_style": "primary",
+        "show_border_bottom": true,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
     }
   },
-  "order": ["hero_post"]
+  "order": [
+    "hero_post",
+    "main_article_rzmee7",
+    "related_stories_atd3yQ",
+    "cta_strip_aM7Vkn"
+  ]
 }

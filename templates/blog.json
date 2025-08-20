@@ -9,10 +9,88 @@
  */
 {
   "sections": {
-    "main-blog": {
-      "type": "main-blog",
-      "settings": {}
+    "hero_recipe_featured_zEwWxN": {
+      "type": "hero-recipe-featured",
+      "disabled": true,
+      "name": "t:sections.hero_recipe_featured.name",
+      "settings": {
+        "title": "Recipe",
+        "background_color": "#faf4eb",
+        "article": "recipes/godiva-truffle-lava-cake",
+        "padding_top": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "hero_archive_media_EYHeFh": {
+      "type": "hero-archive-media",
+      "blocks": {
+        "hero_item_PdWTUf": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "news",
+            "title": "News",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        },
+        "hero_item_qdk9Qc": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "stories",
+            "title": "Stories",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        },
+        "hero_item_YUNg8x": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "trends",
+            "title": "Trends",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        },
+        "hero_item_wEqHqd": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "press",
+            "title": "Press Releases",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "hero_item_PdWTUf",
+        "hero_item_qdk9Qc",
+        "hero_item_YUNg8x",
+        "hero_item_wEqHqd"
+      ],
+      "settings": {
+        "title": "The World of Godiva",
+        "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>",
+        "background_image": "shopify://shop_images/Hero-Archive-Media-A-Desktop.png",
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 68,
+        "padding_bottom_mobile": 56
+      }
+    },
+    "main_blog_media_AtWcy3": {
+      "type": "main-blog-media",
+      "disabled": true,
+      "name": "t:sections.main_blog_media.name",
+      "settings": {
+        "article_per_page": 16,
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
     }
   },
-  "order": ["main-blog"]
+  "order": [
+    "hero_recipe_featured_zEwWxN",
+    "hero_archive_media_EYHeFh",
+    "main_blog_media_AtWcy3"
+  ]
 }

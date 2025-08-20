@@ -14,17 +14,85 @@
       "name": "t:sections.hero_post.name",
       "settings": {
         "title": "{{ article.title }}",
-        "description": "<p>{{ article.excerpt }}</p>",
-        "tag": "Stories",
+        "description": "{{ article.excerpt }}",
+        "tag": "Press Release",
+        "social_user": "",
         "show_social_icons": true,
         "show_date": true,
-        "background_color": "#FCFAF7",
+        "background_color": "#fcfaf7",
         "padding_top": 80,
         "padding_top_mobile": 56,
         "padding_bottom": 96,
         "padding_bottom_mobile": 64
       }
+    },
+    "main_article_QVeJie": {
+      "type": "main-article",
+      "blocks": {
+        "contact_7H9EXB": {
+          "type": "contact",
+          "settings": {
+            "title": "Press Contacts",
+            "media_relations_title": "First Lastname",
+            "media_relations_description": "<p>firstlastname@GODIVA.com</p>",
+            "inquiries_title": "First Lastname",
+            "inquiries_description": "<p>pressinquiries@GODIVA.com</p>"
+          }
+        }
+      },
+      "block_order": [
+        "contact_7H9EXB"
+      ],
+      "name": "t:sections.main_article.name",
+      "settings": {
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "related_press_releases_CFYzHU": {
+      "type": "related-press-releases",
+      "name": "t:sections.related_press_releases.name",
+      "settings": {
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "press",
+        "limit": 3,
+        "background_color": "#faf4eb",
+        "title": "Related Press Releases",
+        "cta_text": "All Press",
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/press",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "cta_strip_YWW3VP": {
+      "type": "cta-strip",
+      "name": "CTA Strip",
+      "settings": {
+        "theme": "dark",
+        "title": "Give the Gift of Godiva",
+        "button_1_text": "Shop Now",
+        "button_1_link": "shopify://collections/25-and-under",
+        "button_1_style": "primary",
+        "button_2_text": "Get in Stores",
+        "button_2_link": "shopify://pages/contact-us",
+        "button_2_style": "secondary",
+        "show_border_bottom": true,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
     }
   },
-  "order": ["hero_post"]
+  "order": [
+    "hero_post",
+    "main_article_QVeJie",
+    "related_press_releases_CFYzHU",
+    "cta_strip_YWW3VP"
+  ]
 }

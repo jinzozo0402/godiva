@@ -1,18 +1,108 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
-      "type": "hero-recipe"
+      "type": "hero-recipe",
+      "settings": {
+        "background_color": "#fcfaf7",
+        "title": "",
+        "content": "",
+        "button_print_text": "Print Recipe",
+        "related_products_title": "Shop This Recipe",
+        "padding_top": 64,
+        "padding_top_mobile": 24,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
     },
     "content": {
-      "type": "content-recipe"
+      "type": "content-recipe",
+      "settings": {
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "card_image_links_FdjpNR": {
+      "type": "card-image-links",
+      "blocks": {
+        "card_T7adm8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-16_9_12.png",
+            "title": "Cookies, Cupcakes & Bars",
+            "description": "Lorem ipsum dolor sit amet, consectetur.",
+            "cta_url": ""
+          }
+        },
+        "card_Lzegxa": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-16_9_11.png",
+            "title": "Family Favorites",
+            "description": "Lorem ipsum dolor sit amet, consectetur.",
+            "cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_T7adm8",
+        "card_Lzegxa"
+      ],
+      "name": "Card Image Links",
+      "settings": {
+        "title": "Other Recipe Categories",
+        "columns": 2,
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "content_side_image_GifLjE": {
+      "type": "content-side-image",
+      "name": "t:sections.content_side_image.name",
+      "settings": {
+        "title": "Holiday SEO content Title",
+        "description": "<p>Shop all chocolate at GODIVA to indulge in satisfying snacking well-suited to your sweet tooth. Sink your teeth into mouthwatering Belgian Chocolate made with quality and care since 1926, and count on the tempting taste to delight your taste buds and satisfy your cravings.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "image_position": "left",
+        "image_primary": "shopify://shop_images/Media-1_1_22.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_26.png",
+        "padding_top": 96,
+        "padding_top_mobile": 64,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
     },
     "related_recipe": {
-      "type": "related-recipe"
+      "type": "related-recipe",
+      "settings": {
+        "title": "Other Recipes You’ll Love",
+        "cta_text": "View All Recipes",
+        "cta_url": "shopify://blogs/recipes",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
     }
   },
   "order": [
     "hero",
     "content",
+    "card_image_links_FdjpNR",
+    "content_side_image_GifLjE",
     "related_recipe"
   ]
 }

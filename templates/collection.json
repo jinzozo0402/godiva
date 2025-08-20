@@ -13,9 +13,9 @@
       "type": "hero-image-thin",
       "name": "t:sections.hero_image_thin.name",
       "settings": {
-        "title": "All Chocolate",
+        "title": "{{ collection.title }}",
         "image_desktop": "shopify://shop_images/5caa3ccd6b3f92bcb14e866c43207913fb28dbcf.png",
-        "image_mobile": "shopify://shop_images/11542ab63704cf523b01ce85283d73b113a95827.png",
+        "image_mobile": "shopify://shop_images/Hero-Image-Thin-Mobile.png",
         "enable_gradient_overlay": true,
         "gradient_color": "#1f1f1f",
         "content_position_desktop": "lg:tw-items-center",
@@ -30,36 +30,140 @@
         "promo_item_wJTHKP": {
           "type": "promo_item",
           "settings": {
-            "position": 2,
-            "title": "Give a gift she’ll love this Mother’s Day X",
-            "image": "shopify://shop_images/Media-16_9_1.png",
+            "position": "4",
+            "title": "Give a gift she’ll love this Mother’s Day X",
+            "image": "shopify://shop_images/Hero-Display-Desktop.png",
+            "image_mobile": "shopify://shop_images/Hero-Frame-Mobile_2.png",
             "cta_text": "Show Now",
             "cta_url": "#"
           }
         },
-        "promo_item_7jW9pX": {
+        "promo_item_UCRyRd": {
           "type": "promo_item",
           "settings": {
-            "position": 6,
+            "position": "13",
             "title": "New! Belgian Heritage Collection",
-            "image": "shopify://shop_images/Media-16_9.jpg",
-            "cta_text": "Shop Now",
-            "cta_url": "#"
+            "image": "shopify://shop_images/Media-1_1_23.png",
+            "cta_text": "SHOP NOW",
+            "cta_url": "shopify://collections/anniversary-gifts"
           }
         }
       },
-      "block_order": ["promo_item_wJTHKP", "promo_item_7jW9pX"],
+      "block_order": [
+        "promo_item_wJTHKP",
+        "promo_item_UCRyRd"
+      ],
       "name": "t:sections.main_collection.name",
       "settings": {
         "products_per_page": 12,
         "price_ranges": "$25 + Under-25|$50 + Under-50|$100 + Under-100|Luxury Gifts",
-        "sort_by_options": "Newest First:created-desc|Newest Last:created-asc|Price: High to Low:price-desc|Price: Low to High:price-asc",
-        "padding_top": 124,
+        "sort_by_options": "Newest First~created-desc| Newest Last~created-asc | Price: High to Low~price-desc| Price: Low to High~price-asc",
+        "padding_top": 64,
         "padding_top_mobile": 32,
-        "padding_bottom": 124,
-        "padding_bottom_mobile": 96
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "accordion_side_image_r7NkkJ": {
+      "type": "accordion-side-image",
+      "blocks": {
+        "accordion_item_Age34G": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Belgian Quality",
+            "content": "Shop all chocolate at GODIVA to indulge in satisfying snacking well-suited to your sweet tooth. Sink your teeth into mouthwatering Belgian chocolate made with quality and care since 1926, and count on the tempting taste to delight your taste buds and satisfy your cravings. Great for gifting to friends and family, our chocolates come in attractive packaging that showcases their premium status, so you don't even need to wrap our special gold gift boxes before presenting them to recipients.",
+            "image": "shopify://shop_images/Media-1_1_20.png",
+            "cta_text": "",
+            "cta_url": ""
+          }
+        },
+        "accordion_item_qFXATj": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Special Deals",
+            "content": "Whether you enjoy tantalizing truffles, delightful domes or choice candies, GODIVA helps you save money on snacking with our wide selection of chocolates. Shop all chocolate special deals to discover everything from mini-bar multipacks to crunchy chocolate domes boasting rich, creamy centers. Ground coffees flavored with GODIVA chocolate get you ready to start the day with delicious taste and a caffeinated boost, while hot cocoas prove delightful on cold winter nights before bedtime.",
+            "image": "shopify://shop_images/Media-1_1_21.png",
+            "cta_text": "",
+            "cta_url": ""
+          }
+        },
+        "accordion_item_JdMrt9": {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Chocolate Selection",
+            "content": "Choose individually wrapped candies from our all-chocolate selection to take GODIVA along with you in your bag or briefcase. Ideal for noshing on afternoon break at work, our chocolates provide a tasty way to reward yourself — and others! — for a job well done. Keep selections from our all-chocolate offerings on your desk to share with coworkers who drop in or clients who visit, or stash them away in your nightstand for a late-night snack that leaves you satiated. No matter your snacking style, our premium chocolates deliver big on taste and value.",
+            "image": "shopify://shop_images/Media-1_1_22.png",
+            "cta_text": "",
+            "cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_Age34G",
+        "accordion_item_qFXATj",
+        "accordion_item_JdMrt9"
+      ],
+      "name": "t:sections.accordion_side_image.name",
+      "settings": {
+        "title": "Enjoy Luxurious Godiva Chocolates",
+        "background_color": "#ffffff",
+        "padding_top": 70,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "card_image_links_Th9DKL": {
+      "type": "card-image-links",
+      "blocks": {
+        "card_jTNMKy": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_2.png",
+            "title": "Gold Collection",
+            "description": "Our most treasured chocolates with classic fillings",
+            "cta_url": "/"
+          }
+        },
+        "card_PKg4RY": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_1.png",
+            "title": "Truffles",
+            "description": "Known worldwide for their exceptional quality and taste",
+            "cta_url": "/"
+          }
+        },
+        "card_FzA88N": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1.png",
+            "title": "Wrapped Chocolates",
+            "description": "Our smooth and luscious chocolate is the perfect indulgence",
+            "cta_url": "/"
+          }
+        }
+      },
+      "block_order": [
+        "card_jTNMKy",
+        "card_PKg4RY",
+        "card_FzA88N"
+      ],
+      "name": "Card Image Links",
+      "settings": {
+        "title": "DIVE INTO OUR COLLECTIONS",
+        "columns": 3,
+        "padding_top": 80,
+        "padding_bottom": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 64
       }
     }
   },
-  "order": ["hero_image_thin_68RVYm", "main_collection"]
+  "order": [
+    "hero_image_thin_68RVYm",
+    "main_collection",
+    "accordion_side_image_r7NkkJ",
+    "card_image_links_Th9DKL"
+  ]
 }

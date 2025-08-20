@@ -1,10 +1,314 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "hero_slideshow_DPLNDH": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_kpqXPt": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Media_1.jpg",
+            "image_mobile": "shopify://shop_images/Media_1.jpg",
+            "image_mode": "split",
+            "tagline": "",
+            "heading": "Belgian Heritage Collection",
+            "copy": "Introducing our NEW Belgian Heritage Collection. With an Art Nouveau style and unique chocolate pieces crafted in Belgium, this limited-edition collection is a sensory experience beyond compare.",
+            "cta_text": "",
+            "cta_url": "",
+            "content_alignment": "left",
+            "background_color": "#f5ede1",
+            "title_color": "#212121",
+            "text_color": "#3d3d3d",
+            "padding_top": 0,
+            "padding_top_mobile": 40,
+            "padding_bottom": 0,
+            "padding_bottom_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_kpqXPt"
+      ],
+      "name": "t:sections.hero_slideshow.name",
+      "settings": {
+        "autoplay": false,
+        "autoplay_speed": 3000,
+        "pagination_alignment": "center"
+      }
+    },
+    "featured_products_qBxcfP": {
+      "type": "featured-products",
+      "name": "t:sections.featured_products.name",
+      "settings": {
+        "title": "The Finest Selection from our Chefs",
+        "description": "Introducing our NEW Belgian Heritage Collection. With an Art Nouveau style and unique chocolate pieces crafted in Belgium, this limited-edition collection is a sensory experience beyond compare.",
+        "products_source": "product_list",
+        "collection": "",
+        "product_list": [
+          "assorted-chocolate-gold-favor-4pc",
+          "gold-chocolate-gift-box-aqua-ribbon-18pc-16229"
+        ],
+        "limit": 8,
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "content_mosaic_DqAFeQ": {
+      "type": "content-mosaic",
+      "blocks": {
+        "content_block_tA4wae": {
+          "type": "content_block",
+          "settings": {
+            "layout_style": "image_right",
+            "image": "shopify://shop_images/Masterpiece_Toolkit_FINAL_1_-13_3_1.png",
+            "title": "Taste & Craftsmanship",
+            "description": "<p>The Belgian Heritage Collection offers an elevated & differentiated culinary experience linked to our passion for chocolate. Our chocolates have been designed with an artistic flair and with precise Belgian craftsmanship. </p>",
+            "background_gradient_color": "",
+            "background_color": "#f5ede1",
+            "text_color": "#3d3d3d"
+          }
+        },
+        "content_block_bkbKnG": {
+          "type": "content_block",
+          "settings": {
+            "layout_style": "image_left",
+            "image": "shopify://shop_images/Masterpiece_Toolkit_FINAL_1_-13_3_2.png",
+            "title": "Artistry",
+            "description": "<p>Drawing inspiration from our rich Belgian heritage and the exquisite Art Nouveau aesthetic throughout Belgium, we seamlessly blend the two to craft a distinctive and refined Heritage Collection Giftbox.</p>",
+            "background_gradient_color": "",
+            "background_color": "#f5ede1",
+            "text_color": "#3d3d3d"
+          }
+        },
+        "content_block_iVm8Mi": {
+          "type": "content_block",
+          "settings": {
+            "layout_style": "full_width_background",
+            "image": "shopify://shop_images/Content-Full-Width.png",
+            "title": "Belgian Expertise",
+            "description": "<p>Our carefully curated & unique chocolate assortment contains exclusive chocolate pieces dreamed up and crafted exclusively in Brussels, Belgium, each designed with artistic flair and crafted with European precision for the ultimate taste experience. </p>",
+            "background_gradient_color": "linear-gradient(90deg, rgba(31, 30, 28, 0.85) 45%, rgba(31, 31, 28, 0.85) 64.029%, rgba(31, 30, 28, 0) 100%)",
+            "background_color": "rgba(0,0,0,0)",
+            "text_color": "#ffffff"
+          }
+        },
+        "content_block_hhy6aP": {
+          "type": "content_block",
+          "settings": {
+            "layout_style": "image_right",
+            "image": "shopify://shop_images/Masterpiece_Toolkit_FINAL_1_-13_3_3.png",
+            "title": "Our Roots",
+            "description": "<p>We continue to honor our Belgian roots by ensuring that every piece of GODIVA is bursting with quality, Belgian craftsmanship, and the world’s finest ingredients. </p>",
+            "background_gradient_color": "",
+            "background_color": "#f5ede1",
+            "text_color": "#3d3d3d"
+          }
+        }
+      },
+      "block_order": [
+        "content_block_tA4wae",
+        "content_block_bkbKnG",
+        "content_block_iVm8Mi",
+        "content_block_hhy6aP"
+      ],
+      "name": "t:sections.content_mosaic.name",
+      "settings": {
+        "padding_top": 96,
+        "padding_top_mobile": 64,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "card_chocolate_MVztNU": {
+      "type": "card-chocolate",
+      "blocks": {
+        "chocolate_3eBEJb": {
+          "type": "chocolate",
+          "settings": {
+            "title": "Iconique",
+            "description": "<p>Whole roasted almond with almond praliné in a milk chocolate shell.</p>",
+            "image": "shopify://shop_images/Card-Chocolate-Feature-Desktop.png"
+          }
+        },
+        "chocolate_BApYxi": {
+          "type": "chocolate",
+          "settings": {
+            "title": "Almond Marquise",
+            "description": "<p>Whole roasted almond with almond praliné in a milk chocolate shell.</p>",
+            "image": "shopify://shop_images/Card-Chocolate-Feature-Desktop_1.png",
+            "image_mobile": "shopify://shop_images/Media-4_3_2ff4f633-e479-4460-85e2-a5f6cbef5c60.png"
+          }
+        },
+        "chocolate_VhBffT": {
+          "type": "chocolate",
+          "settings": {
+            "title": "Lingot D'Or",
+            "description": "<p>Whole roasted almond with almond praliné in a milk chocolate shell.</p>",
+            "image": "shopify://shop_images/Media-4_3_1.png"
+          }
+        },
+        "chocolate_Xfn8er": {
+          "type": "chocolate",
+          "settings": {
+            "title": "Iconique",
+            "description": "<p>Whole roasted almond with almond praliné in a milk chocolate shell.</p>",
+            "image": "shopify://shop_images/Card-Chocolate-Feature-Desktop.png"
+          }
+        },
+        "chocolate_ibNcMy": {
+          "type": "chocolate",
+          "settings": {
+            "title": "Almond Marquise",
+            "description": "<p>Whole roasted almond with almond praliné in a milk chocolate shell.</p>",
+            "image": "shopify://shop_images/Card-Chocolate-Feature-Desktop_1.png",
+            "image_mobile": "shopify://shop_images/Media-4_3_2ff4f633-e479-4460-85e2-a5f6cbef5c60.png"
+          }
+        },
+        "chocolate_RyWHkr": {
+          "type": "chocolate",
+          "settings": {
+            "title": "Lingot D'Or",
+            "description": "<p>Whole roasted almond with almond praliné in a milk chocolate shell.</p>",
+            "image": "shopify://shop_images/Media-4_3_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "chocolate_3eBEJb",
+        "chocolate_BApYxi",
+        "chocolate_VhBffT",
+        "chocolate_Xfn8er",
+        "chocolate_ibNcMy",
+        "chocolate_RyWHkr"
+      ],
+      "name": "t:sections.card_chocolate.name",
+      "settings": {
+        "title": "Inside our Belgian Heritage Gift Box",
+        "card_hover_overlay_color": "linear-gradient(180deg, rgba(250, 244, 235, 0), rgba(250, 244, 235, 1) 100%)",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "content_side_image_pAdk3G": {
+      "type": "content-side-image",
+      "name": "t:sections.content_side_image.name",
+      "settings": {
+        "background_color": "#fcfaf7",
+        "subtitle": "",
+        "title": "Lifestyle Title Goes Here",
+        "title_color": "#212121",
+        "description": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>",
+        "description_color": "#3d3d3d",
+        "cta_text": "",
+        "cta_url": "",
+        "image_position": "left",
+        "image_position_mobile": "bottom",
+        "image_primary": "shopify://shop_images/Media-1_1_24.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_25.png",
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "testimonial_scroll_kWLYWN": {
+      "type": "testimonial-scroll",
+      "blocks": {
+        "testimonial_icon_RiFYVR": {
+          "type": "testimonial_icon",
+          "settings": {
+            "description": "<p>“‘Love, GODIVA': The Iconic Chocolate Brand Encourages the World to 'Say it with Chocolate' this Valentine's Day season”</p>",
+            "cta_url": "shopify://pages/styleguide",
+            "icon": "shopify://shop_images/pladis.png"
+          }
+        },
+        "testimonial_review_9MinGr": {
+          "type": "testimonial_review",
+          "settings": {
+            "stars": 5,
+            "description": "<p>3 “The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "author": "Anonymous"
+          }
+        },
+        "testimonial_icon_kpH3Jw": {
+          "type": "testimonial_icon",
+          "settings": {
+            "description": "<p>“‘Love, GODIVA': The Iconic Chocolate Brand Encourages the World to 'Say it with Chocolate' this Valentine's Day season”</p>",
+            "cta_url": "shopify://pages/styleguide",
+            "icon": "shopify://shop_images/pladis.png"
+          }
+        },
+        "testimonial_review_d9EjUR": {
+          "type": "testimonial_review",
+          "settings": {
+            "stars": 3,
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "author": "Anonymous"
+          }
+        },
+        "testimonial_icon_fDFRWJ": {
+          "type": "testimonial_icon",
+          "settings": {
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "cta_url": "",
+            "icon": "shopify://shop_images/tasting-table.png"
+          }
+        },
+        "testimonial_review_yeDBRy": {
+          "type": "testimonial_review",
+          "settings": {
+            "stars": 4,
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "author": "Anonymous"
+          }
+        },
+        "testimonial_icon_zDpVVV": {
+          "type": "testimonial_icon",
+          "settings": {
+            "description": "<p>“The Absolute Best Godiva-Brand Chocolate Bar To Add To Your Cart”</p>",
+            "cta_url": "",
+            "icon": "shopify://shop_images/tasting-table.png"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_icon_RiFYVR",
+        "testimonial_review_9MinGr",
+        "testimonial_icon_kpH3Jw",
+        "testimonial_review_d9EjUR",
+        "testimonial_icon_fDFRWJ",
+        "testimonial_review_yeDBRy",
+        "testimonial_icon_zDpVVV"
+      ],
+      "name": "t:sections.testimonial_scroll.name",
+      "settings": {
+        "speed": 9,
+        "background_color": "#f7d2d0",
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
     }
   },
   "order": [
-    "placeholder"
+    "hero_slideshow_DPLNDH",
+    "featured_products_qBxcfP",
+    "content_mosaic_DqAFeQ",
+    "card_chocolate_MVztNU",
+    "content_side_image_pAdk3G",
+    "testimonial_scroll_kWLYWN"
   ]
 }

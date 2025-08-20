@@ -1,9 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "hero_text_gGhfrF": {
+      "type": "hero-text",
+      "name": "t:sections.hero_text.name",
+      "settings": {
+        "subtitle": "",
+        "title": "{{ page.title }}",
+        "description": "",
+        "background_gradient_color": "linear-gradient(0deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 100%)",
+        "background_color": "#4d465e",
+        "text_subtitle_color": "#ffffff",
+        "text_title_color": "#ffffff",
+        "text_content_color": "#ffffff",
+        "padding_top": 16,
+        "padding_top_mobile": 40,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
     "main_page": {
       "type": "main-page",
-      "settings": {}
+      "settings": {
+        "padding_top": 96,
+        "padding_top_mobile": 64,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 96
+      }
+    },
+    "content_full_width_FfETMt": {
+      "type": "content-full-width",
+      "name": "t:sections.content_full_width.name",
+      "settings": {
+        "title": "{{ page.metafields.custom.content_full_width.value.title.value }}",
+        "description": "<p>{{ page.metafields.custom.content_full_width.value.description | metafield_tag }}</p>",
+        "cta_text": "{{ page.metafields.custom.content_full_width.value.cta_text.value }}",
+        "cta_url": "{{ page.metafields.custom.content_full_width.value.cta_url.value }}",
+        "image_position": "right",
+        "image_primary": "{{ page.metafields.custom.content_full_width.value.image_primary.value }}",
+        "image_secondary": "{{ page.metafields.custom.content_full_width.value.image_secondary.value }}",
+        "image_badge": "{{ page.metafields.custom.content_full_width.value.image_badge.value }}",
+        "padding_top": 96,
+        "padding_top_mobile": 64,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
     }
   },
-  "order": ["main_page"]
+  "order": [
+    "hero_text_gGhfrF",
+    "main_page",
+    "content_full_width_FfETMt"
+  ]
 }

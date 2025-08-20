@@ -8,5 +8,14 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "favicon": "shopify://shop_images/lady-godiva_1.png",
+    "facebook_url": "/",
+    "instagram_url": "/",
+    "linkedin_url": "/",
+    "youtube_url": "",
+    "tiktok_url": "",
+    "discounted_add_ons_product": "cart-drawer-alert",
+    "content_for_index": []
+  }
 }

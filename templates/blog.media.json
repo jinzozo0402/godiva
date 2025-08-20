@@ -45,97 +45,223 @@
           }
         }
       },
-      "block_order": ["hero_item_PRdQeC", "hero_item_tHUnfx", "hero_item_Xz3zhc", "hero_item_rLQaXh"],
+      "block_order": [
+        "hero_item_PRdQeC",
+        "hero_item_tHUnfx",
+        "hero_item_Xz3zhc",
+        "hero_item_rLQaXh"
+      ],
       "settings": {
         "title": "The World of Godiva",
-        "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>",
-        "background_image": "shopify://shop_images/5caa3ccd6b3f92bcb14e866c43207913fb28dbcf.png",
+        "description": "<p>A few sentences about media goes across two lines here. A few sentences about news goes across two lines here.</p>",
+        "background_image": "shopify://shop_images/Hero-Archive-Media-A-Desktop.png",
         "padding_top": 0,
         "padding_top_mobile": 0,
-        "padding_bottom": 96,
-        "padding_bottom_mobile": 68
+        "padding_bottom": 68,
+        "padding_bottom_mobile": 56
       }
     },
     "related_news_AXqrTP": {
       "type": "related-news",
       "blocks": {
-        "article_YFirQC": {
+        "article_ED7zKa": {
           "type": "article",
           "settings": {
-            "article": "media/press-title-text-placeholder",
-            "icon": "shopify://shop_images/pladis.png",
-            "external_link": "#"
+            "article": "media/love-godiva-the-iconic-chocolate-brand-encourages-the-world-to-say-it-with-chocolate-this-valentines-day-season",
+            "icon": "shopify://shop_images/pladis.svg",
+            "external_link": "/",
+            "social_user": ""
           }
         },
-        "article_YHjRKL": {
+        "article_zXgaUr": {
           "type": "article",
           "settings": {
-            "article": "recipes/decadent-chocolate-waffles-1",
-            "icon": "shopify://shop_images/elle.png",
-            "external_link": ""
+            "article": "media/the-absolute-best-godiva-brand-chocolate-bar-to-add-to-your-cart",
+            "icon": "shopify://shop_images/tasting-table.svg",
+            "external_link": "/",
+            "social_user": ""
           }
         },
-        "article_Grrppp": {
+        "article_iJz3fe": {
           "type": "article",
           "settings": {
-            "article": "recipes/spiced-chai-hot-chocolate",
-            "icon": "shopify://shop_images/tasting-table.png",
-            "external_link": "#"
+            "article": "media/2025-godiva-favorite-limited-gift-box-collection-the-stars-and-the-moon-reflect-each-other-and-the-love-shines-brightly",
+            "icon": "shopify://shop_images/elle.svg",
+            "external_link": "/",
+            "social_user": ""
           }
         },
-        "article_7kqxLb": {
+        "article_qf9xVd": {
           "type": "article",
           "settings": {
-            "article": "recipes/decadent-chocolate-waffles-1",
-            "icon": "shopify://shop_images/elle.png",
-            "external_link": ""
-          }
-        },
-        "article_fFGJKX": {
-          "type": "article",
-          "settings": {
-            "article": "recipes/iced-hot-cocoa",
-            "icon": "shopify://shop_images/pladis.png",
-            "external_link": "#"
-          }
-        },
-        "article_wYQFhL": {
-          "type": "article",
-          "settings": {
-            "article": "recipes/godiva-s-seriously-chocolate-layer-cake",
-            "icon": "shopify://shop_images/tasting-table.png",
-            "external_link": "#"
-          }
-        },
-        "article_rRtUrM": {
-          "type": "article",
-          "settings": {
-            "article": "recipes/mint-hot-chocolate-with-candy-cane-whipped-cream",
-            "icon": "shopify://shop_images/tasting-table.png",
-            "external_link": ""
+            "article": "media/love-godiva-the-iconic-chocolate-brand-encourages-the-world-to-say-it-with-chocolate-this-valentines-day-season",
+            "icon": "shopify://shop_images/pladis.svg",
+            "external_link": "https://godiva-development.myshopify.com/",
+            "social_user": ""
           }
         }
       },
       "block_order": [
-        "article_YFirQC",
-        "article_YHjRKL",
-        "article_Grrppp",
-        "article_7kqxLb",
-        "article_fFGJKX",
-        "article_wYQFhL",
-        "article_rRtUrM"
+        "article_ED7zKa",
+        "article_zXgaUr",
+        "article_iJz3fe",
+        "article_qf9xVd"
       ],
       "name": "t:sections.related_news.presets.name",
       "settings": {
+        "blog": "media",
+        "data_source": "manual",
+        "key_tag": "news",
+        "limit": 8,
         "title": "In the News",
         "cta_text": "All news",
-        "cta_url": "#",
-        "padding_top": 144,
-        "padding_top_mobile": 96,
-        "padding_bottom": 144,
-        "padding_bottom_mobile": 96
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/news",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related_stories_3hkW7H": {
+      "type": "related-stories",
+      "blocks": {
+        "article_PhzbJt": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/godiva-chocolate-spreads",
+            "is_large": false
+          }
+        },
+        "article_nFYFPf": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/decadent-chocolate-waffles-1",
+            "is_large": false
+          }
+        },
+        "article_wKfeE6": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/mint-hot-chocolate-with-candy-cane-whipped-cream",
+            "is_large": false
+          }
+        },
+        "article_8JVnyH": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/godiva-chocolate-pancakes",
+            "is_large": true
+          }
+        },
+        "article_eTUw9P": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/spiced-chai-hot-chocolate",
+            "is_large": false
+          }
+        },
+        "article_PXAGh7": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/dark-chocolate-sea-salt-brownies",
+            "is_large": false
+          }
+        },
+        "article_aeFpLM": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/godiva-truffle-lava-cake",
+            "is_large": false
+          }
+        },
+        "article_jpgh4z": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/frosted-fudge-brownies",
+            "is_large": false
+          }
+        }
+      },
+      "block_order": [
+        "article_PhzbJt",
+        "article_nFYFPf",
+        "article_wKfeE6",
+        "article_8JVnyH",
+        "article_eTUw9P",
+        "article_PXAGh7",
+        "article_aeFpLM",
+        "article_jpgh4z"
+      ],
+      "name": "t:sections.related_stories.name",
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "stories",
+        "limit": 7,
+        "position_card_large": 4,
+        "title": "Godiva Stories",
+        "cta_text": "All Stories",
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/stories",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related_trends_VArtT4": {
+      "type": "related-trends",
+      "name": "t:sections.related_trends.name",
+      "settings": {
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "trends",
+        "limit": 8,
+        "title": "INDUSTRY TRENDS",
+        "cta_text": "ALL TRENDS",
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/trends",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "related_press_releases_4H4xxp": {
+      "type": "related-press-releases",
+      "name": "t:sections.related_press_releases.name",
+      "settings": {
+        "blog": "media",
+        "data_source": "tag",
+        "key_tag": "press",
+        "limit": 8,
+        "background_color": "#faf4eb",
+        "title": "PRESS RELEASES",
+        "cta_text": "ALL PRESS",
+        "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/press",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "main_blog_media_VAbhUj": {
+      "type": "main-blog-media",
+      "name": "t:sections.main_blog_media.name",
+      "settings": {
+        "article_per_page": 12,
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
       }
     }
   },
-  "order": ["hero-archive-media", "related_news_AXqrTP"]
+  "order": [
+    "hero-archive-media",
+    "related_news_AXqrTP",
+    "related_stories_3hkW7H",
+    "related_trends_VArtT4",
+    "related_press_releases_4H4xxp",
+    "main_blog_media_VAbhUj"
+  ]
 }

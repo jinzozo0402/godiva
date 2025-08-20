@@ -15,7 +15,7 @@
         "product_heading_kzj4Lt": {
           "type": "product_heading",
           "settings": {
-            "info": "Assorted Chocolate | 36 pc."
+            "info": ""
           }
         },
         "product_price_d7BijX": {
@@ -41,7 +41,7 @@
           "type": "product_availability",
           "settings": {
             "icon_1": "shopify://shop_images/image_19.png",
-            "icon_2": "shopify://shop_images/image_18.png"
+            "icon_2": "shopify://shop_images/image_19.png"
           }
         },
         "product_collapsible_7Mbe7z": {
@@ -50,7 +50,7 @@
             "open_by_default": false,
             "show_border_top": true,
             "show_border_bottom": false,
-            "title": "Product Details",
+            "title": "PRODUCT DETAILS",
             "content": "<p><strong>Lorem Ipsum</strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
           }
         },
@@ -60,7 +60,7 @@
             "open_by_default": false,
             "show_border_top": true,
             "show_border_bottom": false,
-            "title": "Shipping Information",
+            "title": "SHIPPING INFORMATION",
             "content": "<p><strong>Lorem Ipsum</strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
           }
         },
@@ -81,7 +81,7 @@
             "show_border_top": true,
             "show_border_bottom": true,
             "title": "NUTRITIONAL FACTS",
-            "content": "<p><strong>Lorem Ipsum</strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+            "content": "{{ product.metafields.custom.nutritional_information | metafield_tag }}"
           }
         },
         "product_social_APa9y3": {
@@ -103,100 +103,77 @@
       ],
       "settings": {
         "show_sticky_atc": true,
-        "padding_top": 144,
-        "padding_top_mobile": 96,
-        "padding_bottom": 144,
-        "padding_bottom_mobile": 96
+        "padding_top": 24,
+        "padding_top_mobile": 24,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 48
       }
     },
-    "content_chocolates_WnnBhX": {
+    "content_chocolates_TFHBUc": {
       "type": "content-chocolates",
       "blocks": {
-        "chocolate_kP7gwR": {
+        "chocolate_CyV6q8": {
           "type": "chocolate",
+          "repeater": "{{ product.metafields.custom.whats_inside.value }}",
           "settings": {
-            "title": "Almond Marquise",
-            "description": "Whole roasted almond with almond praliné in a milk chocolate shell.",
-            "image": "shopify://shop_images/Media-1_1_4_07e76dbd-ba77-4b0b-9084-719d2a31f005.png"
-          }
-        },
-        "chocolate_63pVT8": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Praliné Crescent",
-            "description": "Satiny-smooth hazelnut and milk chocolate praliné in a milk chocolate shell.",
-            "image": "shopify://shop_images/Media-1_1_13.png"
-          }
-        },
-        "chocolate_RPfTxF": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Coffee Feather",
-            "description": "Rich, coffee-infused chocolate ganache in a smooth milk chocolate shell.",
-            "image": "shopify://shop_images/Media-1_1_12.png"
-          }
-        },
-        "chocolate_gCJ3HK": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Pecan Caramel Duet",
-            "description": "Crunchy pecan-filled caramel layered over chocolate caramel, enrobed in milk chocolate.",
-            "image": "shopify://shop_images/Media-1_1_11.png"
-          }
-        },
-        "chocolate_UFMVRJ": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Milk Caramel Embrace",
-            "description": "A chewy-soft center of premium caramel enrobed in milk chocolate.",
-            "image": "shopify://shop_images/Media-1_1_10.png"
-          }
-        },
-        "chocolate_7X8mX7": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Milk Lion of Belgium",
-            "description": "Flowing butterscotch caramel in a milk chocolate shell, embossed with a Belgian lion.",
-            "image": "shopify://shop_images/Media-1_1_9.png"
-          }
-        },
-        "chocolate_3HLXbg": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Almond Crunch",
-            "description": "Almond chunks embedded within solid milk chocolate and dipped in dark chocolate.",
-            "image": "shopify://shop_images/Media-1_1_8.png"
-          }
-        },
-        "chocolate_ENindm": {
-          "type": "chocolate",
-          "settings": {
-            "title": "Midnight Swirl",
-            "description": "Velvety ganache made with 85% chocolate in a dark chocolate shell.",
-            "image": "shopify://shop_images/Media-1_1_7_d4ecaacf-0a90-4648-a5a5-217341e1894d.png"
+            "title": "{{ block.repeater.title.value }}",
+            "description": "{{ block.repeater.copy | metafield_tag }}",
+            "image": "{{ block.repeater.image.value }}"
           }
         }
       },
       "block_order": [
-        "chocolate_kP7gwR",
-        "chocolate_63pVT8",
-        "chocolate_RPfTxF",
-        "chocolate_gCJ3HK",
-        "chocolate_UFMVRJ",
-        "chocolate_7X8mX7",
-        "chocolate_3HLXbg",
-        "chocolate_ENindm"
+        "chocolate_CyV6q8"
       ],
       "name": "t:sections.content_chocolates.name",
       "settings": {
         "title": "What’s Inside",
-        "background_color": "#FAF4EB",
-        "padding_top": 144,
-        "padding_top_mobile": 96,
-        "padding_bottom": 144,
-        "padding_bottom_mobile": 96
+        "background_color": "#faf4eb",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "content_background_WLkHpz": {
+      "type": "content-background",
+      "name": "t:sections.content-background.presets.name",
+      "settings": {
+        "background_image": "shopify://shop_images/Masterpiece_Toolkit_FINAL_1_-13_3_1.png",
+        "title": "Our Obsessionfor Details",
+        "description": "<p>Delight loved ones with a chocolate gift of our legendary Assorted Chocolate Gold Gift Box. Gourmet chocolates presented in an elegant gold gift box will thrill lucky friends and family.</p>",
+        "button_text": "Read Our Story",
+        "button_url": "",
+        "button_style": "secondary",
+        "box_type": "box",
+        "padding_top": 96,
+        "padding_top_mobile": 0,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related_products_Tpbp47": {
+      "type": "related-products",
+      "name": "t:sections.related_products.name",
+      "settings": {
+        "title": "Discover our chocolate",
+        "data_source": "collection",
+        "collection": "all",
+        "product_list": [],
+        "limit": 15,
+        "cta_text": "SHOP ALL CHOCOLATE",
+        "cta_url": "shopify://collections/all",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
       }
     }
   },
-  "order": ["main_product", "content_chocolates_WnnBhX"]
+  "order": [
+    "main_product",
+    "content_chocolates_TFHBUc",
+    "content_background_WLkHpz",
+    "related_products_Tpbp47"
+  ]
 }

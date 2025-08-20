@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_post": {
@@ -24,6 +33,7 @@
       "blocks": {
         "contact_TtfXNT": {
           "type": "contact",
+          "disabled": true,
           "settings": {
             "title": "Press Contacts",
             "media_relations_title": "First Lastname",
@@ -33,7 +43,9 @@
           }
         }
       },
-      "block_order": ["contact_TtfXNT"],
+      "block_order": [
+        "contact_TtfXNT"
+      ],
       "name": "t:sections.main_article.name",
       "settings": {
         "padding_top": 0,
@@ -51,6 +63,7 @@
         "data_source": "tag",
         "key_tag": "stories",
         "limit": 3,
+        "position_card_large": 4,
         "title": "RELATED STORIES",
         "cta_text": "ALL STORIES",
         "cta_url": "https://godiva-development.myshopify.com/blogs/media/tagged/stories",
@@ -61,5 +74,9 @@
       }
     }
   },
-  "order": ["hero_post", "main_article_rzmee7", "related_stories_atd3yQ"]
+  "order": [
+    "hero_post",
+    "main_article_rzmee7",
+    "related_stories_atd3yQ"
+  ]
 }

@@ -1,12 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "hero_text_Y3LcxM": {
+      "type": "hero-text",
+      "name": "t:sections.hero_text.name",
+      "settings": {
+        "subtitle": "OUR STORY",
+        "title": "Unparalleled Belgian heritage since 1926",
+        "description": "<p>Nearly 100 years after being founded in Brussels, we continue to honor our Belgian roots by ensuring that every piece of GODIVA is bursting with quality, Belgian craftsmanship, and the world’s finest ingredients.</p>",
+        "background_gradient_color": "linear-gradient(1deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 100%)",
+        "background_color": "#4d465e",
+        "text_subtitle_color": "#ffffff",
+        "text_title_color": "#ffffff",
+        "text_content_color": "#ffffff",
+        "padding_top": 16,
+        "padding_top_mobile": 40,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 56
+      }
+    },
+    "content_slideshow_HAwQyL": {
+      "type": "content-slideshow",
+      "blocks": {
+        "slideshow_7Tbf8J": {
+          "type": "slideshow",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_15_826f3170-e53d-45b9-9b2d-8b885d995dbe.png",
+            "subtitle": "OBSESSION FOR",
+            "title": "Ingredients",
+            "description": "<p>At Godiva, we believe exceptional chocolate starts with mastering every ingredient—from careful roasting to precise blending.  While most chocolatiers our size outsource these steps, we craft many of our ingredients in-house to ensure every bite meets our gold standard.</p>"
+          }
+        },
+        "slideshow_mfy4Xn": {
+          "type": "slideshow",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_15_1.png",
+            "subtitle": "OBSESSION FOR",
+            "title": "Taste",
+            "description": "<p>Experience a rich, indulgent taste that captivates the senses with its layers of textures, fillings, and flavors. From the satisfying snap to the slow, lingering melt, every bite offers a multi-sensorial journey of pure pleasure.</p>"
+          }
+        },
+        "slideshow_n7KUAq": {
+          "type": "slideshow",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_15_2.png",
+            "subtitle": "OBSESSION for",
+            "title": "Details",
+            "description": "<p>From the packaging to every experience we offer, everything we create is designed to showcase the beauty and allure of chocolate. It’s about delighting our customers at every touchpoint and revealing the richness, craftsmanship, and wonder within.</p>"
+          }
+        },
+        "slideshow_9rJAHa": {
+          "type": "slideshow",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_15_3.png",
+            "subtitle": "OBSESSION FOR",
+            "title": "Experiences",
+            "description": "<p>We aim to create spectacles so beautiful they captivate all the senses, turning every moment into a feast of sight, sound, taste, and touch. It’s about transforming the ordinary into the extraordinary through immersive, indulgent experiences.</p>"
+          }
+        },
+        "slideshow_BUpW6G": {
+          "type": "slideshow",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_15_4.png",
+            "subtitle": "OBSESSION FOR",
+            "title": "Innovation",
+            "description": "<p>From our products to our experiences, our passion for chocolate drives us to constantly innovate and reimagine how people enjoy it. We’re always finding new ways to deepen that love and create moments of delight through chocolate.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "slideshow_7Tbf8J",
+        "slideshow_mfy4Xn",
+        "slideshow_n7KUAq",
+        "slideshow_9rJAHa",
+        "slideshow_BUpW6G"
+      ],
+      "name": "t:sections.content_slideshow.name",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 9000,
+        "background_image": "shopify://shop_images/Untitled.png",
+        "background_image_mobile": "shopify://shop_images/Content-Slideshow-Mobile.png",
+        "background_color": "#4d465e",
+        "text_color": "#ffffff",
+        "padding_top": 96,
+        "padding_top_mobile": 0,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "content_text_image_column_yVQQrU": {
+      "type": "content-text-image-column",
+      "blocks": {
+        "card_8XPWeg": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_0c46d543-bb92-4606-b780-bc6453ff22cd.png",
+            "title": "Lady Godiva",
+            "description": "<p>Lady Godiva became the symbol for Godiva Chocolate in 1926 when the Belgian founders chose her name to represent luxury, boldness, and compassion. </p>"
+          }
+        },
+        "card_HYKPYr": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_a2a77265-80f2-4215-8f1d-f89790184670.png",
+            "title": "Pierre Draps Sr.",
+            "description": "<p>Pierre Draps Sr. was a Belgian chocolatier who founded Godiva Chocolatier in 1926. He began crafting fine chocolates in his home workshop, laying the foundation for the brand's artisanal quality.</p>"
+          }
+        },
+        "card_pAWbWw": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_54718f0e-1924-4a32-ae05-f8a7ed17d2b4.png",
+            "title": "Innovation",
+            "description": "<p>Godiva embraces innovation by blending traditional Belgian craftsmanship with modern flavors and formats. This forward-thinking approach keeps Godiva relevant in a dynamic global market.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_8XPWeg",
+        "card_HYKPYr",
+        "card_pAWbWw"
+      ],
+      "name": "t:sections.content_text_image_column.name",
+      "settings": {
+        "title": "Our Partners",
+        "description": "",
+        "background_color": "#fcfaf7",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "content_full_width_iWMrhg": {
+      "type": "content-full-width",
+      "name": "t:sections.content_full_width.name",
+      "settings": {
+        "title": "Our Chefs, Today",
+        "description": "<p>The GODIVA global team of Chefs and Chocolatiers keep the Belgian tradition alive – and delicious. Our Chefs and Chocolatiers are passionate about continuing the vision of our company’s founder. Joseph Draps believed in creating complex, yet always balanced notes of super-premium chocolates.</p>",
+        "cta_text": "Our Chefs",
+        "cta_url": "shopify://pages/our-chefs",
+        "image_position": "left",
+        "image_primary": "shopify://shop_images/Media-1_1_27.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_28.png",
+        "padding_top": 96,
+        "padding_top_mobile": 54,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 54
+      }
+    },
     "tab_timeline_mkeye8": {
       "type": "tab-timeline",
       "blocks": {
         "timeline_GTk974": {
           "type": "timeline",
           "settings": {
-            "title": "11TH-C",
+            "title": "1926",
             "description": "<p>Pierre Draps Sr. began making pralines in his home workshop in Brussels.  His young sons, Joseph, Francois and Pierre Jr., all worked for the family business from an early age. Following the death of their father, they took over the business</p>",
             "image": "shopify://shop_images/Tab-Timeline-Desktop_0213f231-5cf0-45ed-bfb1-59a6fcccef29.png",
             "seal": "shopify://shop_images/godiva-badge_937822bf-c18f-48bd-99e5-04a58c3d948d.png"
@@ -17,7 +175,7 @@
           "settings": {
             "title": "1926",
             "description": "<p>Pierre Draps Sr. began making pralines in his home workshop in Brussels.  His young sons, Joseph, Francois and Pierre Jr., all worked for the family business from an early age. Following the death of their father, they took over the business</p>",
-            "image": "shopify://shop_images/Tab-Timeline-Desktop_0213f231-5cf0-45ed-bfb1-59a6fcccef29.png",
+            "image": "shopify://shop_images/Masterpiece_Toolkit_FINAL_1_-13_3_2.png",
             "seal": "shopify://shop_images/godiva-badge_937822bf-c18f-48bd-99e5-04a58c3d948d.png"
           }
         },
@@ -157,6 +315,7 @@
         "standard_iaByMH",
         "standard_49rYbL"
       ],
+      "disabled": true,
       "name": "t:sections.tab_timeline.name",
       "settings": {
         "gradient_color": "#1f1f1f",
@@ -166,50 +325,37 @@
         "padding_bottom_mobile": 0
       }
     },
-    "content_text_image_column_yVQQrU": {
-      "type": "content-text-image-column",
-      "blocks": {
-        "card_8XPWeg": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Media-1_1_0c46d543-bb92-4606-b780-bc6453ff22cd.png",
-            "title": "World Cocoa Foundation",
-            "description": "<p>Godiva is a participating member of the World Cocoa Foundation (WCF), a leading nonprofit organization that promotes sustainability in the cocoa sector.</p>"
-          }
-        },
-        "card_HYKPYr": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Media-1_1_a2a77265-80f2-4215-8f1d-f89790184670.png",
-            "title": "Pierre Draps Sr.",
-            "description": "<p>Pierre Draps Sr. was a Belgian chocolatier who founded Godiva Chocolatier in 1926. He began crafting fine chocolates in his home workshop, laying the foundation for the brand's artisanal quality.</p>"
-          }
-        },
-        "card_pAWbWw": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Media-1_1_54718f0e-1924-4a32-ae05-f8a7ed17d2b4.png",
-            "title": "Innovation",
-            "description": "<p>Godiva embraces innovation by blending traditional Belgian craftsmanship with modern flavors and formats. This forward-thinking approach keeps Godiva relevant in a dynamic global market.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "card_8XPWeg",
-        "card_HYKPYr",
-        "card_pAWbWw"
-      ],
-      "name": "t:sections.content_text_image_column.name",
+    "content_side_image_7xxxea": {
+      "type": "content-side-image",
+      "name": "t:sections.content_side_image.name",
       "settings": {
-        "title": "Our Partners",
-        "description": "",
-        "background_color": "#fcfaf7"
+        "background_color": "#fcfaf7",
+        "subtitle": "",
+        "title": "Our Responsibility",
+        "title_color": "#212121",
+        "description": "<p>GODIVA is dedicated to our vision for a sustainable and thriving cocoa industry where farmers prosper, communities are empowered, human rights are respected, and the environment is conserved. </p>",
+        "description_color": "#3d3d3d",
+        "cta_text": "Sustainability at Godiva",
+        "cta_url": "shopify://pages/sustainability",
+        "image_position": "right",
+        "image_position_mobile": "top",
+        "image_primary": "shopify://shop_images/Media-1_1_30.png",
+        "image_primary_mobile": "shopify://shop_images/Media-1_1_30.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_26.png",
+        "padding_top": 144,
+        "padding_top_mobile": 96,
+        "padding_bottom": 144,
+        "padding_bottom_mobile": 96
       }
     }
   },
   "order": [
+    "hero_text_Y3LcxM",
+    "content_slideshow_HAwQyL",
+    "content_text_image_column_yVQQrU",
+    "content_full_width_iWMrhg",
     "tab_timeline_mkeye8",
     "tab_timeline_Mt9MJb",
-    "content_text_image_column_yVQQrU"
+    "content_side_image_7xxxea"
   ]
 }

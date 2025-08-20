@@ -11,8 +11,59 @@
   "sections": {
     "main_cart": {
       "type": "main-cart",
-      "settings": {}
+      "blocks": {
+        "note_xKU8Ci": {
+          "type": "note",
+          "settings": {
+            "note_title": "Please Note",
+            "note_content": "Due to the July 4 holiday, to avoid the risk of your chocolate melting during transit, orders placed after June 30 will ship on Monday, July 7. Godiva’s fulfillment center will be closed on Thursday, July 3 and Friday, July 4."
+          }
+        },
+        "note_g86fxc": {
+          "type": "note",
+          "settings": {
+            "note_title": "Warm Weather",
+            "note_content": "To reduce the risk of your chocolate melting, please retrieve and open the package as soon as possible after delivery."
+          }
+        }
+      },
+      "block_order": [
+        "note_xKU8Ci",
+        "note_g86fxc"
+      ],
+      "settings": {
+        "cta_label": "Continue Shopping",
+        "cta_url": "shopify://collections",
+        "gift_background_image": "shopify://shop_images/Media-16_9_2.png",
+        "gift_title": "MAKE YOUR GIFT SHINE",
+        "gift_description": "",
+        "gift_cta_text": "Add Card",
+        "padding_top": 144,
+        "padding_top_mobile": 96,
+        "padding_bottom": 66,
+        "padding_bottom_mobile": 44
+      }
+    },
+    "related_products_KxPKEa": {
+      "type": "related-products",
+      "name": "t:sections.related_products.name",
+      "settings": {
+        "title": "More Chocolate You'll love",
+        "data_source": "collection",
+        "collection": "best-selling-chocolate",
+        "product_list": [],
+        "limit": 8,
+        "cta_text": "Shop All Chocolate",
+        "cta_url": "shopify://collections",
+        "padding_top": 0,
+        "padding_top_mobile": 50,
+        "padding_bottom": 144,
+        "padding_bottom_mobile": 96
+      }
     }
   },
-  "order": ["main_cart"]
+  "order": [
+    "main_cart",
+    "related_products_KxPKEa"
+  ]
 }

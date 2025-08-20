@@ -1,5 +1,100 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "hero_text_MXdqyf": {
+      "type": "hero-text",
+      "name": "t:sections.hero_text.name",
+      "settings": {
+        "subtitle": "Sustainability",
+        "title": "Our Responsibility to a Greener Planet",
+        "description": "<p>As a company committed to producing premium chocolate, GODIVA understands that we have an important role in driving change across the entire cocoa industry. </p>",
+        "background_gradient_color": "linear-gradient(1deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 100%)",
+        "background_color": "#4d465e",
+        "text_subtitle_color": "#ffffff",
+        "text_title_color": "#ffffff",
+        "text_content_color": "#ffffff",
+        "padding_top": 16,
+        "padding_top_mobile": 40,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 56
+      }
+    },
+    "content_full_width_cdrRFn": {
+      "type": "content-full-width",
+      "name": "t:sections.content_full_width.name",
+      "settings": {
+        "title": "Our Vision",
+        "description": "<p>GODIVA is dedicated to our vision for a sustainable and thriving cocoa industry where farmers prosper, communities are empowered, human rights are respected, and the environment is conserved. We can achieve this through both a holistic understanding of our supply chain and undertaking a transformational approach from the farm level to your shopping basket. </p>",
+        "cta_text": "Our Story",
+        "cta_url": "shopify://pages/our-chefs",
+        "image_position": "left",
+        "image_primary": "shopify://shop_images/Media-1_1_30.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_29.png",
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "tab_timeline_bNPLkn": {
+      "type": "tab-timeline",
+      "blocks": {
+        "standard_ixktrh": {
+          "type": "standard",
+          "settings": {
+            "title": "OUR PLAN",
+            "description": "<p>GODIVA is proud of the significant changes we have made over the past few years as we push toward our priority goals of 100% traceability to co-op and farm by 2025. ‌To learn more about our steps on this journey, please see our outlined action plan below.</p>",
+            "image": "shopify://shop_images/Tab-Timeline-B-Desktop.png"
+          }
+        },
+        "standard_nBtwzw": {
+          "type": "standard",
+          "settings": {
+            "title": "TRANSPARENCY",
+            "description": "<ul><li>Influence suppliers to report traceability in easy to aggregate format</li><li>Publicly report: direct suppliers, traceability, action plan progress</li><li>Develop annual sustainability report framework</li></ul>",
+            "image": "shopify://shop_images/Tab-Timeline-B-Desktop_1.png"
+          }
+        },
+        "standard_f6b7cj": {
+          "type": "standard",
+          "settings": {
+            "title": "SUPPLIER ENGAGEMENT",
+            "description": "<ul><li>Engage suppliers on ongoing progress toward meeting Godiva Cocoa Commitment</li><li>Conduct quarterly Leadership calls of cocoa suppliers</li><li>Request 2nd party audit reports of suppliers confirming traceability efforts</li></ul>",
+            "image": "shopify://shop_images/Tab-Timeline-B-Desktop_2.png"
+          }
+        },
+        "standard_JHb3j8": {
+          "type": "standard",
+          "settings": {
+            "title": "TRANSFORMATION",
+            "description": "<ul><li>Continue investment in Soubre landscape: Ivory Coast is a known country of origin forGodiva supply</li><li>Partner with Onem - bespoke Godiva supply chain</li><li>Increased investment in transformation based on traceability data</li></ul>",
+            "image": "shopify://shop_images/Tab-Timeline-B-Desktop_3.png"
+          }
+        }
+      },
+      "block_order": [
+        "standard_ixktrh",
+        "standard_nBtwzw",
+        "standard_f6b7cj",
+        "standard_JHb3j8"
+      ],
+      "name": "t:sections.tab_timeline.name",
+      "settings": {
+        "gradient_color": "#1f1f1f",
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
     "stat_simple_ARkDM8": {
       "type": "stat-simple",
       "blocks": {
@@ -49,11 +144,174 @@
         "padding_top": 80,
         "padding_top_mobile": 56,
         "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "content_chef_profile_p9RbMY": {
+      "type": "content-chef-profile",
+      "blocks": {
+        "testimonial_7pFLbr": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Favorite Flavor",
+            "description": "<p>Cherry Cordial</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_cCJUgN": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Biggest Inspiration",
+            "description": "<p>Luisa spagnoli</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_qdmCpy": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Best Invention",
+            "description": "<p>Coffee feather</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        },
+        "testimonial_zdghxj": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Favorite Food",
+            "description": "<p>Pizza</p>",
+            "icon": "shopify://shop_images/godiva-icon_a23ae53e-806b-48e5-a21a-8796e0764fa1.png"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_7pFLbr",
+        "testimonial_cCJUgN",
+        "testimonial_qdmCpy",
+        "testimonial_zdghxj"
+      ],
+      "disabled": true,
+      "name": "t:sections.content_chef_profile.name",
+      "settings": {
+        "layout_style": "image_right",
+        "image": "shopify://shop_images/Media-1_1_4fc0c6df-e7f8-44bc-bff2-7c885c7cd65c.png",
+        "background_color": "#fcfaf7",
+        "subtitle_caption": "Chef Chocolatier",
+        "title": "Meet Chef Ilse Wilmots",
+        "with_godiva_since_label": "With godiva Since",
+        "with_godiva_since_value": "1988",
+        "based_in_label": "Based in",
+        "based_in_value": "Reading, PA",
+        "graduated_from_label": "Graduated from",
+        "graduated_from_value": "Institut Technique Provincial",
+        "quote": "<p>“When I’m creating interesting pairings, I always keep taste, aromatics, and texture in mind. Traveling for Godiva has given me the opportunity to experience cultures all over the world.”</p>",
+        "subtitle": "CROSSING PATHS WITH GODIVA",
+        "content_left": "<p>Chef Thierry Muret was born in Dendermonde, Belgium, and moved to the U.S. with his sister to open a Belgian chocolate shop in Chicago. After five years, he joined GODIVA to develop new products for the brand. With a background in chemistry, physics, and crystal formation, he also completed a two-year confectionery apprenticeship in Antwerp.</p>",
+        "content_right": "<p>An expert in chocolate and ice cream, Chef Muret was drawn to GODIVA by its Belgian heritage, craftsmanship, and global reach. He finds inspiration for chocolate designs in the fashion industry, admiring its lines, flow, and colors. Flavor ideas often come from his everyday experiences. Leaving the artisanal world was a big step, but one he’s cherished every moment since.</p>",
+        "testimonial_speed": 5,
+        "background_color_testimonial": "#ffeceb",
+        "padding_top": 80,
+        "padding_top_mobile": 96,
+        "padding_bottom": 56,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "content_text_image_column_PiR6id": {
+      "type": "content-text-image-column",
+      "blocks": {
+        "card_fw8LWz": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_31.png",
+            "title": "World Cocoa Foundation",
+            "description": "<p>Godiva is a participating member of the World Cocoa Foundation (WCF), a leading nonprofit organization that promotes sustainability in the cocoa sector.</p>"
+          }
+        },
+        "card_Dq3nan": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_33.png",
+            "title": "Cocoa & Forests Initiative",
+            "description": "<p>Godiva is a participating member of the World Cocoa Foundation (WCF), a leading nonprofit organization that promotes sustainability in the cocoa sector.</p>"
+          }
+        },
+        "card_UnMqm4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_32.png",
+            "title": "Earthworm Foundation",
+            "description": "<p>Godiva is a participating member of the World Cocoa Foundation (WCF), a leading nonprofit organization that promotes sustainability in the cocoa sector.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_fw8LWz",
+        "card_Dq3nan",
+        "card_UnMqm4"
+      ],
+      "name": "t:sections.content_text_image_column.name",
+      "settings": {
+        "title": "Our Partners",
+        "description": "<p>As a company committed to producing premium chocolate, GODIVA understands that we have an important role in driving change across the entire cocoa industry. We are making progress by working with our partners to implement responsible practices that support our mission.</p>",
+        "background_color": "#fcfaf7",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
         "padding_bottom_mobile": 0
+      }
+    },
+    "content_side_image_am6xma": {
+      "type": "content-side-image",
+      "name": "t:sections.content_side_image.name",
+      "settings": {
+        "background_color": "#fcfaf7",
+        "subtitle": "Our Partners",
+        "title": "Earthworm Foundation",
+        "title_color": "#212121",
+        "description": "<p>Earthworm is a global non-profit that strives to positively impact the relationship between companies, like GODIVA, and nature. A part of our transformational approach is done through Earthworm Foundation’s Soubré Landscape program, which has reached over 1300 farmers with programs to strengthen resiliency. This work includes training in Good Agricultural Practices, farm management and agroforestry, establishing village savings and loan associations, and supporting reforestation in the Mount Kourabahi Forest reserve.</p>",
+        "description_color": "#3d3d3d",
+        "cta_text": "Visit Earthworm",
+        "cta_url": "",
+        "image_position": "left",
+        "image_position_mobile": "bottom",
+        "image_primary": "shopify://shop_images/Media-1_1_34.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_26.png",
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "content_side_image_phUMKA": {
+      "type": "content-side-image",
+      "name": "t:sections.content_side_image.name",
+      "settings": {
+        "background_color": "#fcfaf7",
+        "subtitle": "Our Suppliers",
+        "title": "Together Beyond Cocoa Program",
+        "title_color": "#212121",
+        "description": "<p>GODIVA has two main suppliers for the cocoa used in our signature couverture and chocolate recipes – Onem and Barry Callebaut. With Onem, we have established the GODIVA & Onem Together Beyond Cocoa Program, which continues to help us deliver on our commitments to protecting people and planet in cocoa growing communities. This program works to source GODIVA’s supply of cocoa from Onem in Côte d'Ivoire from approved cooperatives, and working in partnership to implement deforestation monitoring and child labor remediation programs.</p>",
+        "description_color": "#3d3d3d",
+        "cta_text": "Visit Onem",
+        "cta_url": "",
+        "image_position": "left",
+        "image_position_mobile": "bottom",
+        "image_primary": "shopify://shop_images/Media-1_1_35.png",
+        "image_secondary": "shopify://shop_images/Media-1_1_26.png",
+        "padding_top": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
       }
     }
   },
   "order": [
-    "stat_simple_ARkDM8"
+    "hero_text_MXdqyf",
+    "content_full_width_cdrRFn",
+    "tab_timeline_bNPLkn",
+    "stat_simple_ARkDM8",
+    "content_chef_profile_p9RbMY",
+    "content_text_image_column_PiR6id",
+    "content_side_image_am6xma",
+    "content_side_image_phUMKA"
   ]
 }
