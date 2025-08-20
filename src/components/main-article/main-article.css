@@ -49,11 +49,11 @@
     }
 
     > p:first-child {
-      @apply text-quote2 tw-text-primary-velvet-black;
+      @apply tw-font-primary tw-text-quote2 tw-font-normal tw-italic tw-leading-quote2 tw-text-primary-velvet-black;
     }
 
     > p:last-child {
-      @apply text-subtitle2 tw-mt-4;
+      @apply tw-mt-4 tw-font-secondary tw-text-subtitle2 tw-font-normal tw-leading-subtitle2;
 
       @screen lg {
         @apply tw-mt-6;
