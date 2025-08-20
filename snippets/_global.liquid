@@ -1,0 +1,14 @@
+{% doc %}
+  You can put all global JS variables that works with Theme Settings or Liquid variables here.
+{% enddoc %}
+
+<script>
+  window.GlobalVars ||= {
+    currencyCode: {{ shop.currency | json }},
+    moneyFormat: {{ shop.money_format | json }},
+    shopifyCdn: "{{ 'dump.png' | asset_url }}".split('dump.png').shift(),
+    fileCdn: "{{ 'dump.png' | file_url }}".split('dump.png').shift(),
+    sentryDsn: {{ settings.sentry_dsn | json }},
+    customApiBaseUrl: {{ settings.custom_api_base_url | json }},
+  }
+</script>

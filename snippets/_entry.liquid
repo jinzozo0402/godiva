@@ -1,0 +1,79 @@
+{% doc %}
+  Load custom entry files of the base theme.
+
+  @param {string} path - path to the entry file in `src/entries` without the file extension
+  @param {boolean} [script_only] - if true, only the entry script is loaded (default: false)
+  @param {boolean} [script_defer] - if true, the entry script is deferred (default: true)
+  @param {boolean} [script_async] - if true, the entry script is async (default: false)
+  @param {boolean} [style_only] - if true, only the entry stylesheet is loaded (default: false)
+  @param {boolean} [style_preload] - if true, the entry stylesheet is preloaded (default: false)
+
+  @example
+  {% render '_entry', path: 'theme' %}
+  {% render '_entry', path: 'sections/section-A', script_only: true, script_async: true %}
+  {% render '_entry', path: 'sections/section-B', style_only: true, script_defer: false %}
+  {% render '_entry', path: 'templates/product', style_preload: true %}
+  {% render '_entry', path: 'asset-XYZ', style_only: true, style_preload: true %}
+{% enddoc %}
+
+{%- liquid
+  assign script_only = script_only | default: false
+  assign script_defer = script_defer | default: true
+  assign script_async = script_async | default: false
+  assign style_only = style_only | default: false
+  assign style_preload = style_preload | default: false
+
+  # This is for testing asset files in development mode
+  assign force_production = false
+-%}
+
+{%- if theme.role == 'development' and force_production == false -%}
+  {%- liquid
+    assign path = path | prepend: 'http://localhost:5173/src/entries/'
+    assign script_file_path = path | append: '.ts'
+    assign style_file_path = path | append: '.css'
+  -%}
+
+  {%- unless style_only -%}
+    {% # theme-check-disable %}
+    <script
+      src="{{- script_file_path -}}"
+      type="module"
+      crossorigin="anonymous"
+      {% if script_defer %}
+        defer
+      {% elsif script_async %}
+        async
+      {% endif %}
+    ></script>
+    {% # theme-check-enable %}
+  {%- endunless -%}
+
+  {%- unless script_only -%}
+    {% # theme-check-disable %}
+    {{- style_file_path | stylesheet_tag: preload: style_preload -}}
+    {% # theme-check-enable %}
+  {%- endunless -%}
+{%- else -%}
+  {%- liquid
+    assign path = path | replace: '/', '_'
+    assign script_file_path = path | prepend: '__entry-' | append: '.js'
+    assign style_file_path = path | prepend: '__entry-asset-' | append: '.css'
+  -%}
+
+  {%- unless style_only -%}
+    <script
+      src="{{- script_file_path | asset_url -}}"
+      type="module"
+      {% if script_defer %}
+        defer
+      {% elsif script_async %}
+        async
+      {% endif %}
+    ></script>
+  {%- endunless -%}
+
+  {%- unless script_only -%}
+    {{- style_file_path | asset_url | stylesheet_tag: preload: style_preload -}}
+  {%- endunless -%}
+{%- endif -%}

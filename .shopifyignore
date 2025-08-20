@@ -1,0 +1,65 @@
+# This file contains a list of files that will be excluded from Shopify CLI
+# operations such as push, pull, dev, etc.
+#
+# Examples:
+#
+# Ignore a specific file:
+#   templates/product.json
+#
+# Ignore templates with a wildcard pattern:
+#   templates/*.json
+#
+# Ignore templates and sections with a regular expression:
+#   /(templates|sections)/.*\.json/
+
+# Shopify Ignore
+
+## OS generated files
+
+.DS_Store
+.DS_Store?
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+## Environment files
+.env
+.env.*
+.envrc
+
+# Editor directories and files
+.vscode
+.idea
+node_modules
+
+## Package files
+
+package.json
+package-lock.json
+pnpm-lock.yaml
+
+## Configuration files
+
+postcss.config.*
+tsconfig.*
+tailwind.config.*
+vite.config.js
+.editorconfig
+.eslintignore
+.eslintrc.cjs
+.prettierignore
+.prettierrc.cjs
+
+## Project files
+
+/assets/stats.json
+/assets/report.html
+src
+
+## Miscellaneous files
+
+*.md
+/.vscode
+/.vim
+*.local

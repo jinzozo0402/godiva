@@ -1,0 +1,4 @@
+{
+  "extends": "@lionstone-digital/ts-config/bundler",
+  "include": ["vite.config.ts"]
+}

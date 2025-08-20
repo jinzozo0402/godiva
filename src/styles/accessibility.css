@@ -1,0 +1,7 @@
+@layer components {
+  .skip-to-content-link {
+    /* critical:start */
+    @apply tw-pointer-events-none tw-fixed tw-left-1/2 tw-top-0 tw-z-[99999] -tw-translate-x-1/2 -tw-translate-y-full tw-text-black tw-transition-all focus:tw-pointer-events-auto focus:tw-translate-y-4 focus:tw-bg-white focus:tw-px-4 focus:tw-py-2 focus:tw-shadow-lg;
+    /* critical:end */
+  }
+}

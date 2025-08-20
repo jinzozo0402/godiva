@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% # Inlined CSS Variables %}
+    {% render 'css-variables' %}
+
+    {% # Base theme critical CSS %}
+    <style>
+      {%- render 'critical-split' -%}
+    </style>
+
+    {% # Social, title, etc. %}
+    {% render 'meta-tags' %}
+
+    {% # Base theme entries %}
+    {% liquid
+      render '_entry', path: 'theme', style_preload: true
+      render '_global'
+    %}
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    {% render 'skip-to-content-link', href: '#MainContent' %}
+
+    <main
+      id="MainContent"
+      role="main"
+      tabindex="-1"
+    >
+      {{ content_for_layout }}
+    </main>
+  </body>
+</html>

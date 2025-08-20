@@ -1,0 +1,32 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Made for Godiva",
+    "theme_version": "0.0.1",
+    "theme_author": "Godiva",
+    "theme_documentation_url": "https://shopifypreprod.godiva.com/",
+    "theme_support_url": "https://shopifypreprod.godiva.com/"
+  },
+  {
+    "name": "Custom API",
+    "settings": [
+      {
+        "type": "text",
+        "id": "custom_api_base_url",
+        "label": "Base URL",
+        "default": "\/apps\/api"
+      }
+    ]
+  },
+  {
+    "name": "Monitoring",
+    "settings": [
+      {
+        "type": "text",
+        "id": "sentry_dsn",
+        "label": "Sentry DSN",
+        "info": "Sentry DSN for error reporting. Leave blank to disable."
+      }
+    ]
+  }
+]

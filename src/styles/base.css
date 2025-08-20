@@ -1,0 +1,8 @@
+@layer base {
+  html,
+  body {
+    /* critical:start */
+    @apply tw-scroll-smooth [-moz-osx-font-smoothing:_grayscale] [-webkit-font-smoothing:_antialiased] [text-rendering:_optimizeLegibility];
+    /* critical:end */
+  }
+}

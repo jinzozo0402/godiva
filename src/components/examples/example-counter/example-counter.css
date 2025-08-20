@@ -1,0 +1,15 @@
+example-counter {
+  &[data-v-app] {
+    @apply tw-bg-gray-800;
+  }
+
+  h2 {
+    @apply tw-mb-4 tw-font-bold;
+  }
+
+  input[name="counter"] {
+    /* critical:start */
+    @apply tw-rounded-lg tw-border tw-border-gray-400 tw-p-2;
+    /* critical:end */
+  }
+}

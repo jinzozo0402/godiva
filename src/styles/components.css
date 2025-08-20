@@ -1,0 +1,5 @@
+@layer components {
+  [data-is-vue="true"]:not([data-v-app]) {
+    @apply tw-hidden;
+  }
+}

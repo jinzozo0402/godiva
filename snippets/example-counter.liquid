@@ -1,0 +1,39 @@
+{% comment %}
+  Parameters:
+  * is_vue:
+    * true/false - default: false
+    * determines whether to use this module as a Vue component or not
+  * title
+  * min_value
+  * max_value
+  * touched_max_message
+  * class: additional CSS classes
+{% endcomment %}
+
+{%- assign is_vue = is_vue | default: false -%}
+
+{%- capture props %}
+{
+  "title": {{- title | json -}},
+  "minValue": {{- min_value | json -}},
+  "maxValue": {{- max_value | json -}},
+  "touchedMaxMessage": {{- touched_max_message | json -}}
+}
+{%- endcapture %}
+
+<example-counter
+  data-is-vue="{{- is_vue -}}"
+  data-props="{{- props | url_encode -}}"
+  class="tw-m-2 tw-block tw-w-fit tw-bg-gray-200 tw-p-2 {{ class }}"
+>
+  {%- unless is_vue -%}
+    <h2 class="tw-text-sm">{{- title -}}</h2>
+    <input
+      type="number"
+      name="counter"
+      min="{{- min_value -}}"
+      max="{{- max_value -}}"
+      value="{{- min_value -}}"
+    >
+  {%- endunless -%}
+</example-counter>

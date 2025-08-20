@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "example-counter-0": {
+      "type": "example-counter",
+      "settings": {
+        "is_vue": false,
+        "title": "Dummy Counter 1",
+        "min_value": 5,
+        "max_value": 15,
+        "touched_max_message": "✋ Hey there, you have reached the max value!"
+      }
+    },
+    "example-counter-1": {
+      "type": "example-counter",
+      "settings": {
+        "is_vue": true,
+        "title": "Dummy Counter 2",
+        "min_value": 0,
+        "max_value": 10,
+        "touched_max_message": "☠️ Hoho, you got the end!"
+      }
+    },
+    "example-api-playground": {
+      "type": "example-api-playground"
+    }
+  },
+  "order": [
+    "example-counter-0",
+    "example-counter-1",
+    "example-api-playground"
+  ]
+}

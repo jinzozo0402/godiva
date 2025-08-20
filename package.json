@@ -1,0 +1,84 @@
+{
+  "name": "godiva-shopify",
+  "version": "0.0.1",
+  "private": true,
+  "author": "Godiva",
+  "type": "module",
+  "imports": {
+    "#*": "./src/*"
+  },
+  "scripts": {
+    "build": "vue-tsc && vite build",
+    "dev": "concurrently -griP 'pnpm:shopify:dev {@}' pnpm:vite:serve --",
+    "format": "prettier --write \"./src/**/*.json\" \"./**/*.{html,liquid,js,ts,vue,css,md}\" \"./*.json\"",
+    "preinstall": "npx only-allow pnpm",
+    "lint": "eslint . --fix",
+    "prepare": "husky && chmod ug+x .husky/*",
+    "shopify:dev": "shopify theme dev --live-reload=full-page",
+    "shopify:pull": "shopify theme pull --nodelete --only config/settings_data.json templates/*.json locales/*.json sections/*.json",
+    "shopify:push": "shopify theme push --nodelete --ignore config/settings_data.json templates/*.json locales/*.json sections/*.json",
+    "vite:serve": "vite"
+  },
+  "lint-staged": {
+    "*.{html,liquid,js,ts,vue,css,md}": "prettier --write",
+    "*.{js,ts,vue}": "eslint --fix",
+    "src/**/*.json": "prettier --write"
+  },
+  "dependencies": {
+    "@nanostores/vue": "^1.0.0",
+    "@sentry/vue": "^9.32.0",
+    "@vueuse/core": "^13.4.0",
+    "@vueuse/integrations": "^13.4.0",
+    "change-case": "^5.4.4",
+    "focus-trap": "^7.6.5",
+    "lodash": "^4.17.21",
+    "nanostores": "^1.0.1",
+    "tua-body-scroll-lock": "^1.5.3",
+    "utility-types": "^3.11.0",
+    "vue": "^3.5.17",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "@lionstone-digital/eslint-config-vue": "^0.0.4",
+    "@lionstone-digital/postcss-critical-split": "^0.0.3",
+    "@lionstone-digital/prettier-config-shopify": "^0.0.2",
+    "@lionstone-digital/ts-config": "^0.0.1",
+    "@nanostores/logger": "^1.0.0",
+    "@sentry/vite-plugin": "^3.5.0",
+    "@types/lodash": "^4.17.19",
+    "@types/node": "^24.0.4",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/devtools-api": "^7.7.7",
+    "@vue/typescript": "^1.8.20",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.0",
+    "csso": "^5.0.5",
+    "eslint": "^9.29.0",
+    "glob": "^11.0.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "path": "^0.12.7",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "postcss-import": "^16.1.1",
+    "prettier": "^3.6.1",
+    "tailwindcss": "^3.4.17",
+    "tailwindcss-base-font-size": "^1.0.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vue-tsc": "^2.2.10"
+  },
+  "packageManager": "pnpm@10.12.3",
+  "engines": {
+    "node": ">= 20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@sentry/cli",
+      "esbuild",
+      "unrs-resolver"
+    ]
+  }
+}

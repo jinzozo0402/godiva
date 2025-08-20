@@ -1,0 +1,53 @@
+{%- render '_entry', path: 'sections/example-counter' -%}
+
+{%- render 'example-counter',
+  is_vue: section.settings.is_vue,
+  title: section.settings.title,
+  min_value: section.settings.min_value,
+  max_value: section.settings.max_value,
+  touched_max_message: section.settings.touched_max_message,
+  class: 'mb-4'
+-%}
+
+{% schema %}
+{
+  "name": "Example Counter",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "is_vue",
+      "label": "Is Vue",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Dummy Counter"
+    },
+    {
+      "type": "number",
+      "id": "min_value",
+      "label": "Min Value",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "max_value",
+      "label": "Max Value",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "touched_max_message",
+      "label": "Touched Max Message",
+      "default": "✋ Hey there, you have reached the max value!"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Example Counter"
+    }
+  ]
+}
+{% endschema %}
