@@ -34,6 +34,14 @@
   &--textarea {
     @apply tw-min-h-60 tw-resize-none tw-py-3;
   }
+
+  .input-field--search-page & {
+    @apply tw-border-none tw-p-0 tw-pl-[28px];
+  }
+
+  .input-field--newsletter & {
+    @apply tw-min-h-11 tw-border-none tw-bg-neutral-3 tw-text-neutral-9;
+  }
 }
 
 .input-field__error-icon {
@@ -46,6 +54,10 @@
 
 .input-field__icon {
   @apply tw-absolute tw-left-2.5 tw-top-1/2 tw-z-10 tw-h-6 tw-w-6 -tw-translate-y-1/2;
+
+  .input-field--search-page & {
+    @apply tw-left-0 tw-h-5 tw-w-5;
+  }
 }
 
 .input-field__error-message {

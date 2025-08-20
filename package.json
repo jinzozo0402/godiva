@@ -33,6 +33,7 @@
     "focus-trap": "^7.6.5",
     "lodash": "^4.17.21",
     "nanostores": "^1.0.1",
+    "swiper": "^11.2.8",
     "tua-body-scroll-lock": "^1.5.3",
     "utility-types": "^3.11.0",
     "vue": "^3.5.17",

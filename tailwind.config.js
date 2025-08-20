@@ -89,7 +89,7 @@ module.exports = {
         lg: '990px',
         xl: '1280px',
         '2xl': '1440px',
-        '3xl': '1600px'
+        '3xl': '1680px'
       },
       container: {
         padding: {

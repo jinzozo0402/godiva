@@ -1,0 +1,106 @@
+{
+  "type": "header",
+  "name": "t:sections.header.name",
+  "sections": {
+    "promobar": {
+      "type": "promobar",
+      "blocks": {
+        "promo_item_1": {
+          "type": "promo_item",
+          "settings": {
+            "enabled": true,
+            "content": "<p>🎉 <strong>Free shipping</strong> on orders over $50! <a href=\"/collections/all\" target=\"_blank\"><em>Shop now</em></a></p>"
+          }
+        },
+        "promo_item_2": {
+          "type": "promo_item",
+          "settings": {
+            "enabled": true,
+            "content": "<p>✨ New arrivals are here! <em>Discover</em> the latest trends <a href=\"/collections/new\" target=\"_blank\">here</a></p>"
+          }
+        },
+        "promo_item_3": {
+          "type": "promo_item",
+          "settings": {
+            "enabled": true,
+            "content": "<p><strong>Limited time:</strong> 20% off everything with code <strong>SAVE20</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "promo_item_1",
+        "promo_item_2",
+        "promo_item_3"
+      ],
+      "settings": {
+        "enabled": true,
+        "autoplay_speed": 6000,
+        "background_color": "#f1bbc0",
+        "text_color": "#000000"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_UVrDKp": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item_id": 3,
+            "enabled": true,
+            "title_1": "",
+            "subtext_1": "",
+            "link_1": "shopify://collections",
+            "image_2": "shopify://shop_images/Media-16_9.png",
+            "title_2": "Browse All Chocolate",
+            "subtext_2": "<p>Taste the legend of GODIVA: true Belgian chocolate</p>",
+            "link_2": "/"
+          }
+        },
+        "mega_menu_BDgFbV": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item_id": 4,
+            "enabled": true,
+            "image_1": "shopify://shop_images/Media-16_9_2.png",
+            "title_1": "Personalized Greeting Card",
+            "subtext_1": "<p>Your card will be printed on premium cardstock</p>",
+            "link_1": "shopify://collections",
+            "image_2": "shopify://shop_images/Media-16_9_1.png",
+            "title_2": "Shop Gift Boxes & Baskets",
+            "subtext_2": "<p>Let us take care of the finishing touches</p>",
+            "link_2": "shopify://collections"
+          }
+        },
+        "mega_menu_a3PVLk": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item_id": 5,
+            "enabled": true,
+            "image_1": "shopify://shop_images/Media-16_9.png",
+            "title_1": "",
+            "subtext_1": "",
+            "link_1": "",
+            "image_2": "shopify://shop_images/Media-16_9_1.png",
+            "title_2": "",
+            "subtext_2": "",
+            "link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_UVrDKp",
+        "mega_menu_BDgFbV",
+        "mega_menu_a3PVLk"
+      ],
+      "settings": {
+        "sticky": true,
+        "logo": "shopify://shop_images/godiva-new.png",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "promobar",
+    "header"
+  ]
+}

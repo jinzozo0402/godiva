@@ -4,11 +4,11 @@
       ASPECT RATIO SCALE
       ========================================================================== */
 
-    --ratio-landscape-wide: 50%; /* 2:1 aspect ratio - wide landscape */
-    --ratio-video: 56.25%; /* 16:9 aspect ratio - standard video */
-    --ratio-photo: 66.67%; /* 3:2 aspect ratio - standard photo */
-    --ratio-classic: 75%; /* 4:3 aspect ratio - classic format */
-    --ratio-square: 100%; /* 1:1 aspect ratio - square */
-    --ratio-portrait: 133.33%; /* 3:4 aspect ratio - portrait */
+    --ratio-landscape-wide: 2/1; /* 2:1 aspect ratio - wide landscape */
+    --ratio-video: 16/9; /* 16:9 aspect ratio - standard video */
+    --ratio-photo: 3/2; /* 3:2 aspect ratio - standard photo */
+    --ratio-classic: 4/3; /* 4:3 aspect ratio - classic format */
+    --ratio-square: 1; /* 1:1 aspect ratio - square */
+    --ratio-portrait: 3/4; /* 3:4 aspect ratio - portrait */
   }
 }

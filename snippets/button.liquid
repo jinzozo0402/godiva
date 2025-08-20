@@ -19,6 +19,7 @@
   @param {string} [icon_class] - Additional CSS classes for icon
   @param {string} [rounded] - Set to "full" for fully rounded button
   @param {boolean} [disabled] - Disabled button
+  @param {string} [data_attribute] - Data attribute
 
   @example
   {% render 'button', content: 'Add to cart', type: 'submit', button_style: 'secondary', stretch: true %}
@@ -126,11 +127,11 @@
 {%- endcapture -%}
 
 {%- if href != blank -%}
-  <a {{ attributes }} {{ block.shopify_attributes }}>
+  <a {{ attributes }} {{ block.shopify_attributes }} {{ data_attribute }}>
     {{- button_content -}}
   </a>
 {%- else -%}
-  <button type="{{ type | default: 'button' }}" {{ attributes }} {{ block.shopify_attributes }}>
+  <button type="{{ type | default: 'button' }}" {{ attributes }} {{ block.shopify_attributes }} {{ data_attribute }}>
     {{- button_content -}}
   </button>
 {%- endif -%}

@@ -1,4 +1,4 @@
-<section class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-py-20">
+<section class="tw-container tw-mx-auto tw-py-20">
   <h2 class="text-t1 tw-mb-8">Color Styles</h2>
   <div class="tw-flex tw-flex-col tw-gap-20">
     <!-- Primary Colors -->
@@ -165,7 +165,7 @@
   </div>
 </section>
 
-<section class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-py-20 tw-text-primary-velvet-black">
+<section class="tw-container tw-mx-auto tw-py-20 tw-text-primary-velvet-black">
   <h2 class="text-t1 tw-mb-8">Icon Library</h2>
   <div class="tw-flex tw-flex-col tw-gap-20">
     <!-- Primary Colors -->
@@ -365,7 +365,7 @@
   </div>
 </section>
 
-<section class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-py-20 tw-text-primary-velvet-black">
+<section class="tw-container tw-mx-auto tw-py-20 tw-text-primary-velvet-black">
   <h2 class="text-t1 tw-mb-8">Button Styles</h2>
   <!-- Light Version -->
   <div class="tw-flex tw-flex-col tw-gap-20">
@@ -834,7 +834,7 @@
 </section>
 
 <section class=" tw-bg-primary-velvet-black tw-pb-8" data-theme="dark">
-  <div class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-py-20">
+  <div class="tw-container tw-mx-auto tw-py-20">
     <div class="tw-flex tw-flex-col tw-gap-20 ">
       <div class="tw-w-full tw-max-w-[700px]">
         <h3 class="text-t2 tw-mb-4 tw-text-primary-white">Primary Buttons</h3>
@@ -1317,7 +1317,7 @@
   </div>
 </section>
 
-<section class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-py-20 tw-text-primary-velvet-black">
+<section class="tw-container tw-mx-auto tw-py-20 tw-text-primary-velvet-black">
   <div class="tw-flex tw-flex-row tw-flex-wrap tw-gap-20 lg:tw-gap-0">
     <div class="tw-w-full md:tw-w-1/2">
       <h3 class="text-t2 tw-mb-4">Solid Slider Buttons</h3>
@@ -1507,7 +1507,7 @@
 </section>
 
 <section class=" tw-bg-primary-velvet-black tw-py-36" data-theme="dark">
-  <div class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-text-primary-white">
+  <div class="tw-container tw-mx-auto tw-text-primary-white">
     <div class="tw-flex tw-flex-row tw-flex-wrap tw-gap-4 md:tw-gap-0">
       <div class="tw-w-full md:tw-w-1/2">
         <h3 class="text-t2 tw-mb-4">Solid Slider Buttons</h3>
@@ -1702,7 +1702,7 @@
 </section>
 
 <section class=" tw-bg-neutral-3 tw-py-36">
-  <div class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-text-primary-white">
+  <div class="tw-container tw-mx-auto tw-text-primary-white">
     <div class="tw-flex tw-flex-row tw-flex-wrap tw-gap-4 md:tw-gap-0">
       <div class="tw-w-full md:tw-w-1/2">
         <h3 class="text-t2 tw-mb-4">Transparent Slider Buttons</h3>
@@ -1774,7 +1774,7 @@
   </div>
 </section>
 
-<section class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-mb-10 tw-text-primary-velvet-black tw-py-36">
+<section class="tw-container tw-mx-auto tw-mb-10 tw-text-primary-velvet-black tw-py-36">
   <div class="tw-flex tw-flex-row tw-flex-wrap tw-gap-4 md:tw-gap-0">
     <div class="tw-w-full md:tw-w-1/3">
       <h3 class="text-t2 tw-mb-4">Close Buttons</h3>
@@ -1898,7 +1898,7 @@
 </section>
 
 <section class=" tw-bg-primary-velvet-black tw-py-36 tw-text-primary-white" data-theme="dark">
-  <div class="tw-max-w-[1280px] tw-px-5 tw-mx-auto">
+  <div class="tw-container tw-mx-auto">
     <div class="tw-flex tw-flex-col tw-gap-20 ">
       <div class="tw-w-full">
         <div class="tw-flex tw-flex-row tw-flex-wrap tw-gap-4 md:tw-gap-0">
@@ -2047,7 +2047,7 @@
 </section>
 
 {%- comment -%}Typo{%- endcomment -%}
-<section class="tw-max-w-[1280px] tw-px-5 tw-mx-auto tw-py-20 [&_*]:tw-text-neutral-1">
+<section class="tw-container tw-mx-auto tw-py-20 [&_*]:tw-text-neutral-1">
   <h2 class="text-t1 tw-mb-8">Text Style</h2>
   <div class="tw-flex tw-flex-col tw-gap-20">
     <div>
@@ -2952,6 +2952,58 @@
           height="1749"
           class="tw-absolute tw-top-0 tw-left-0 tw-w-full tw-h-full tw-object-cover"
         >
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tw-container tw-mx-auto tw-py-20">
+  <h2 class="text-t1 tw-mb-8">Archive Card Components</h2>
+  <div class="tw-flex tw-flex-col tw-gap-20">
+    <div>
+      <h3 class="text-t2 tw-mb-4">Card-Godiva</h3>
+      <div class="tw-flex tw-flex-col md:tw-flex-row tw-gap-8">
+        <div class="tw-w-full md:tw-w-1/2">
+          <h4 class="text-t3 tw-mb-4">Desktop</h4>
+          <div class="tw-flex tw-flex-col tw-gap-4 tw-max-w-[364px]">
+            {% assign product_test = all_products['gold-gift-box-aqua-ribbon'] %}
+            {% render 'product-card', product: product_test, show_badges: true %}
+          </div>
+        </div>
+        <div class="tw-w-full md:tw-w-1/2">
+          <h4 class="text-t3 tw-mb-4">Mobile</h4>
+          <div class="tw-flex tw-flex-col tw-gap-4 tw-max-w-[160px]">
+            {% assign product_test = all_products['gold-gift-box-aqua-ribbon'] %}
+            {% render 'product-card', product: product_test, show_badges: true %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-t2 tw-mb-4">Product Card Search</h3>
+      <div class="tw-mt-10 tw-flex tw-flex-col md:tw-flex-row tw-gap-8">
+        {% assign product_test = all_products['gold-gift-box-aqua-ribbon'] %}
+        {% render 'product-card-search', product: product_test %}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-t2 tw-mb-4">Card Recipe</h3>
+      <div class="tw-mt-10 tw-flex tw-flex-col md:tw-flex-row tw-gap-8">
+        {% assign target_handle = 'recipes/chocolate-focaccia' %}
+        {% assign found_article = null %}
+
+        {% for article in blogs.recipes.articles %}
+          {% if article.handle == target_handle %}
+            {% assign found_article = article %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        <div class="tw-max-w-[496px]">
+          {% render 'card-recipe', article: found_article, show_excerpt: true, show_date: false %}
+        </div>
       </div>
     </div>
   </div>

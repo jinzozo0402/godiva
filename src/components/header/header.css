@@ -1,0 +1,40 @@
+/* ==========================================================================
+   HEADER COMPONENT STYLES
+   ========================================================================== */
+
+/* Base Header Styles */
+.site-header {
+  @apply tw-relative tw-z-50 tw-border-b tw-border-gray-200 tw-bg-white;
+  transition:
+    transform 0.3s ease,
+    top 0.3s ease;
+
+  &:has(.site-header__menu-toggle.is-open) {
+    .navigation {
+      @apply tw-visible tw-translate-y-0 tw-opacity-100;
+    }
+  }
+}
+
+/* Sticky Header */
+header.header--sticky {
+  @apply tw-sticky tw-top-0 tw-z-50 tw-bg-white;
+}
+
+/* Menu Toggle Styles */
+.site-header__menu-toggle {
+  &.is-open {
+    .site-header__menu-toggle-icon--menu {
+      @apply tw-opacity-0;
+    }
+
+    .site-header__menu-toggle-icon--close {
+      @apply tw-opacity-100;
+    }
+  }
+}
+
+/* Body scroll lock when menu is open */
+.menu--open {
+  @apply tw-overflow-hidden;
+}

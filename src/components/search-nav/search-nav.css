@@ -1,0 +1,44 @@
+/**
+ * Search Nav Component Styles
+ * Only contains state styles and custom styling
+ * Layout classes are handled by Tailwind in HTML
+ */
+
+/* Base overlay styles */
+.search-nav {
+  @apply tw-pointer-events-none tw-invisible tw-fixed tw-left-0 tw-top-[var(--header-height)] tw-z-10 tw-block tw-h-full tw-w-screen tw-overflow-y-auto tw-bg-white tw-opacity-0 tw-transition-opacity tw-duration-200;
+
+  @screen xl {
+    @apply tw-h-auto;
+  }
+
+  &.is-open {
+    @apply tw-pointer-events-auto tw-visible tw-opacity-100;
+
+    .search-nav__container {
+      @apply tw-translate-y-0;
+    }
+  }
+
+  &.is-closed {
+    @apply tw-pointer-events-none tw-invisible tw-opacity-0;
+  }
+
+  .input-field__input {
+    @apply tw-border-none tw-py-0;
+  }
+
+  &.search-nav--search-page {
+    @apply tw-visible tw-opacity-100;
+  }
+}
+
+/* Animation for overlay appearance */
+.search-nav__container {
+  @apply tw-relative tw-flex tw-h-full tw-translate-y-2 tw-transform tw-flex-col tw-transition-transform tw-duration-300 tw-ease-in-out;
+}
+
+/* Loading spinner */
+.search-nav__loading-spinner {
+  @apply tw-h-6 tw-w-6 tw-animate-spin tw-rounded-full tw-border-2 tw-border-neutral-10 tw-border-t-primary-velvet-black;
+}

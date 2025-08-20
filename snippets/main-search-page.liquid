@@ -1,0 +1,257 @@
+{% doc %}
+  Main Search Page Component
+  
+  Renders search results in tabbed interface with independent pagination.
+  
+  Features:
+  - Products: All product results
+  - Recipes: Articles from blogs with handle containing 'recipes'
+  - Media: Articles from blogs with handle containing 'media'  
+  - Other: All page results
+  
+  Each tab has independent:
+  - Count calculation
+  - Results rendering with pagination limits
+  - Load more functionality
+
+  @param section_settings - : section.settings object
+
+  Dependencies: - snippets/search-article-filter.liquid: Reusable article filtering helper - main-search-page JavaScript
+  module: Tab switching and load more
+{% enddoc %}
+{%- paginate search.results by 999 -%}
+  {%- liquid
+    assign load_more_text = 'general.pagination.load_more' | t
+
+    assign product_results = search.results | where: 'object_type', 'product'
+    assign all_articles = search.results | where: 'object_type', 'article'
+    assign other_results = search.results | where: 'object_type', 'page'
+
+    # Single-pass filtering and counting for performance
+    # Filter articles by handle prefix to categorize recipes vs media
+    assign recipes_count = 0
+    assign media_count = 0
+    assign recipe_articles = null
+    assign media_articles = null
+
+    for article in all_articles
+      assign article_handle = article.handle | split: '/'
+      assign handle_prefix = article_handle[0]
+
+      if handle_prefix contains 'recipes'
+        assign recipes_count = recipes_count | plus: 1
+        assign recipe_articles = recipe_articles | append: article.id | append: ','
+      elsif handle_prefix contains 'media'
+        assign media_count = media_count | plus: 1
+        assign media_articles = media_articles | append: article.id | append: ','
+      endif
+    endfor
+
+    # Convert to arrays for easier handling (future extensibility)
+    assign recipe_ids = recipe_articles | split: ','
+    assign media_ids = media_articles | split: ','
+
+    # Calculate counts for different search result types
+    assign products_count = product_results | size
+    assign other_count = other_results | size
+
+    # Generate titles with correct counts for tabs
+    assign product_results_title = 'general.search.product_results_title' | t: count: products_count
+    assign recipe_results_title = 'general.search.recipe_results_title' | t: count: recipes_count
+    assign media_results_title = 'general.search.media_results_title' | t: count: media_count
+    assign other_results_title = 'general.search.other_results_title' | t: count: other_count
+    assign no_results_text = 'general.search.no_results' | t
+    assign no_results_description = 'general.search.no_results_description' | t
+    assign clear_search = 'general.search.clear_search' | t
+    assign contact_us = 'general.search.contact_us' | t
+
+    assign results_per_page = 12
+
+    # CSS class constants for consistency
+    assign class_search_results_grid = 'main-search__results-grid tw-grid tw-grid-cols-2 tw-gap-x-4 tw-gap-y-12 lg:tw-grid-cols-3 xl:tw-grid-cols-4 xl:tw-gap-x-8 xl:tw-gap-y-14'
+    assign class_search_media_grid = 'main-search__results-grid tw-grid tw-grid-cols-1 tw-gap-8 xl:tw-gap-12'
+    assign class_search_load_more_container = 'main-search__load-more-container tw-flex tw-justify-center tw-mt-12 xl:tw-mt-[72px]'
+  -%}
+
+  {% capture search_no_results %}
+    <div class="main-search__no-results tw-text-center tw-mx-auto tw-pt-[88px] pb-[96px] tw-bg-secondary-warm-gold-tint-3 xl:tw-max-w-[864px] xl:tw-pt-[128px] xl:tw-pb-[144px]">
+      <h3 class="text-t2 tw-text-neutral-1">{{- no_results_text -}}</h3>
+      <div class="text-body2 tw-text-neutral-4 tw-mt-4">{{- no_results_description -}}</div>
+      <div class="tw-flex tw-flex-row tw-gap-4 tw-items-center tw-justify-center tw-mt-8">
+        {%- render 'button',
+          content: clear_search,
+          button_style: 'tertiary',
+          class: 'main-search__no-results-button tw-bg-transparent tw-text-primary-velvet-black-tint',
+          href: '/search'
+        -%}
+        {%- render 'button',
+          content: contact_us,
+          button_style: 'tertiary',
+          class: 'main-search__no-results-button tw-bg-transparent tw-text-primary-velvet-black-tint',
+          href: '/pages/contact-us'
+        -%}
+      </div>
+    </div>
+  {% endcapture %}
+
+  <main-search-page class="tw-block">
+    {%- if search.performed and search.results_count > 0 -%}
+      <!-- Tabs Filter -->
+      <ul
+        class="main-search__tabs tw-flex tw-flex-wrap tw-items-center tw-gap-4 tw-mb-12 lg:tw-justify-center lg:tw-mb-[72px]"
+        data-main-search-tabs
+      >
+        <li class="main-search__tab main-search__tab--active" data-main-search-tab="products">
+          <button class="main-search__tab-button text-link2" data-main-search-tab-button="products">
+            {{ product_results_title }}
+          </button>
+        </li>
+        <li class="main-search__tab" data-main-search-tab="recipes">
+          <button class="main-search__tab-button text-link2" data-main-search-tab-button="recipes">
+            {{ recipe_results_title }}
+          </button>
+        </li>
+        <li class="main-search__tab" data-main-search-tab="media">
+          <button class="main-search__tab-button text-link2" data-main-search-tab-button="media">
+            {{ media_results_title }}
+          </button>
+        </li>
+        <li class="main-search__tab" data-main-search-tab="other">
+          <button class="main-search__tab-button text-link2" data-main-search-tab-button="other">
+            {{ other_results_title }}
+          </button>
+        </li>
+      </ul>
+    {%- endif -%}
+
+    <!-- Products Tab Content -->
+    <div class="main-search__tab-content main-search__tab-content--active" data-tab-content="products">
+      {%- if products_count > 0 -%}
+        <div class="{{ class_search_results_grid }}" data-search-results-grid>
+          {%- for product in product_results limit: results_per_page -%}
+            {%- render 'product-card', product: product -%}
+          {%- endfor -%}
+        </div>
+
+        {% assign load_more_button = 'data-load-more-products data-page="1" data-total-items="'
+          | append: products_count
+          | append: '"'
+        %}
+
+        {%- if products_count > results_per_page -%}
+          <div class="{{ class_search_load_more_container }}">
+            {%- render 'button',
+              content: load_more_text,
+              button_style: 'secondary',
+              class: 'main-search__load-more tw-w-full lg:tw-w-auto',
+              data_attribute: load_more_button
+            -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {{- search_no_results -}}
+      {%- endif -%}
+    </div>
+
+    <!-- Recipes Tab Content -->
+    <div class="main-search__tab-content" data-tab-content="recipes">
+      {%- if recipes_count > 0 -%}
+        <div class="{{ class_search_results_grid }}" data-search-results-grid>
+          {%- render 'search-article-filter',
+            articles: all_articles,
+            prefix: 'recipes',
+            card_type: 'recipe',
+            limit: results_per_page,
+            show_excerpt: true,
+            show_date: false
+          -%}
+        </div>
+
+        {% assign load_more_button = 'data-load-more-recipes data-page="1" data-total-items="'
+          | append: recipes_count
+          | append: '"'
+        %}
+
+        {%- if recipes_count > results_per_page -%}
+          <div class="{{ class_search_load_more_container }}">
+            {%- render 'button',
+              content: load_more_text,
+              button_style: 'secondary',
+              class: 'main-search__load-more tw-w-full lg:tw-w-auto',
+              data_attribute: load_more_button
+            -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {{- search_no_results -}}
+      {%- endif -%}
+    </div>
+
+    <!-- Media Tab Content -->
+    <div class="main-search__tab-content" data-tab-content="media">
+      {%- if media_count > 0 -%}
+        <div class="{{ class_search_media_grid }}" data-search-results-grid>
+          {%- render 'search-article-filter',
+            articles: all_articles,
+            prefix: 'media',
+            card_type: 'media',
+            limit: results_per_page,
+            show_excerpt: true,
+            class: 'tw-pb-8 tw-border-b tw-border-neutral-9 tw-border-solid last:tw-pb-0 last:tw-border-b-0 xl:tw-pb-12'
+          -%}
+        </div>
+
+        {% assign load_more_button = 'data-load-more-media data-page="1" data-total-items="'
+          | append: media_count
+          | append: '"'
+        %}
+
+        {%- if media_count > results_per_page -%}
+          <div class="{{ class_search_load_more_container }}">
+            {%- render 'button',
+              content: load_more_text,
+              button_style: 'secondary',
+              class: 'main-search__load-more tw-w-full lg:tw-w-auto',
+              data_attribute: load_more_button
+            -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {{- search_no_results -}}
+      {%- endif -%}
+    </div>
+
+    <!-- Other Tab Content -->
+    <div class="main-search__tab-content" data-tab-content="other">
+      {%- if other_count > 0 -%}
+        <div class="{{ class_search_media_grid }}" data-search-results-grid>
+          {%- for page in other_results limit: results_per_page -%}
+            {%- render 'card-page',
+              page: page,
+              show_excerpt: true,
+              class: 'tw-pb-8 tw-border-b tw-border-neutral-9 tw-border-solid last:tw-pb-0 last:tw-border-b-0 xl:tw-pb-12'
+            -%}
+          {%- endfor -%}
+        </div>
+
+        {% assign load_more_button = 'data-load-more-other data-page="1" data-total-items="'
+          | append: other_count
+          | append: '"'
+        %}
+
+        {%- if other_count > results_per_page -%}
+          <div class="{{ class_search_load_more_container }}">
+            {% render 'button',
+              content: load_more_text,
+              button_style: 'secondary',
+              class: 'main-search__load-more tw-w-full lg:tw-w-auto',
+              data_attribute: load_more_button
+            -%}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {{- search_no_results -}}
+      {%- endif -%}
+    </div>
+  </main-search-page>
+{%- endpaginate -%}

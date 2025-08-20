@@ -1,1 +1,192 @@
-{}
+{
+  "sections": {
+    "header": {
+      "name": "Header",
+      "settings": {
+        "general": {
+          "header": "General Settings"
+        },
+        "enabled": {
+          "label": "Enable Header",
+          "info": "Toggle to show or hide the entire header"
+        },
+        "sticky": {
+          "label": "Sticky Header",
+          "info": "When enabled: header stays at top when scrolling. When disabled: header hides on scroll down, shows on scroll up"
+        },
+        "logo": {
+          "header": "Logo Settings",
+          "image": {
+            "label": "Logo Image",
+            "info": "Upload your site logo. Supports SVG, PNG, and JPEG formats"
+          },
+          "alt": {
+            "label": "Logo Alt Text",
+            "info": "Alternative text for accessibility and SEO",
+            "placeholder": "Your store name"
+          },
+          "width": {
+            "label": "Logo Width",
+            "info": "Set the display width of your logo in pixels"
+          },
+          "height": {
+            "label": "Logo Height", 
+            "info": "Set the display height of your logo in pixels"
+          },
+          "url": {
+            "label": "Logo Link URL",
+            "info": "Where the logo should link to (usually homepage)"
+          }
+        },
+        "navigation": {
+          "header": "Navigation Settings",
+          "main_menu": {
+            "label": "Main Menu",
+            "info": "Select the menu to display in the header navigation"
+          }
+        },
+        "features": {
+          "header": "Feature Settings",
+          "search": {
+            "label": "Show Search",
+            "info": "Display search icon in header actions"
+          },
+          "announcement_bar": {
+            "label": "Account for Announcement Bar",
+            "info": "Adjust header positioning when announcement bar is present"
+          }
+        }
+      },
+      "blocks": {
+        "mega_menu": {
+          "name": "Mega Menu",
+          "label": "Mega Menu",
+          "settings": {
+            "menu_item_id": {
+              "label": "Menu Item ID",
+              "info": "Enter the ID of the menu item to display in the mega menu CTA"
+            },
+            "enabled": {
+              "label": "Enable Mega Menu",
+              "info": "Toggle to show or hide the mega menu"
+            },
+            "image_1": {
+              "label": "Image 1",
+              "info": "Upload an image for the mega menu"
+            },
+            
+            "title_1": {
+              "label": "Title 1",
+              "info": "Enter the title of the mega menu"
+            },
+            "subtext_1": {
+              "label": "Subtext 1",
+              "info": "Enter the subtext of the mega menu"
+            },
+            "link_1": {
+              "label": "Link 1",
+              "info": "Enter the link of the mega menu"
+            },
+            "image_2": {
+              "label": "Image 2",
+              "info": "Upload an image for the mega menu"
+            },
+            "title_2": {
+              "label": "Title 2",
+              "info": "Enter the title of the mega menu"
+            },
+            "subtext_2": {
+              "label": "Subtext 2",
+              "info": "Enter the subtext of the mega menu"
+            },
+            "link_2": {
+              "label": "Link 2",
+              "info": "Enter the link of the mega menu"
+            }
+          }
+        }
+      },
+      "presets": {
+        "default": {
+          "name": "Default Header"
+        }
+      },
+      "navigation": {
+        "toggle_menu": "Toggle navigation menu",
+        "toggle_submenu": "Toggle {{ title }} submenu",
+        "main_navigation": "Main navigation"
+      }
+    },
+    "promobar": {
+      "name": "Promotional Bar",
+      "settings": {
+        "general": "General Settings",
+        "enabled": "Enable Promobar",
+        "enabled_info": "Toggle to show or hide the entire promotional bar",
+        "show_on_scroll_up": "Show on scroll up only",
+        "show_on_scroll_up_info": "Hide promobar when scrolling down, show when scrolling up",
+        "carousel": "Carousel Settings",
+        "autoplay_speed": "Autoplay Speed",
+        "autoplay_speed_info": "Time between slides in milliseconds (only applies when multiple items exist)",
+        "styling": "Styling",
+        "background_color": "Background Color",
+        "background_color_info": "Background color of the promotional bar",
+        "text_color": "Text Color",
+        "text_color_info": "Text color for the promotional content"
+      },
+      "blocks": {
+        "promo_item": {
+          "name": "Promo Item",
+          "enabled": "Enable this item",
+          "enabled_info": "Toggle to show or hide this specific promotional item",
+          "content": "Promotional Content",
+          "content_info": "Rich text content supporting bold, italic, and links. Keep it concise for better readability."
+        }
+      }
+    },
+    "main-search": {
+      "name": "Main Search",
+      "settings": {
+        "results_per_page": {
+          "label": "Results per page",
+          "info": "Number of results to display per page"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "general": "General Settings",
+        "logo": "Logo",
+        "background_color": "Background Color",
+        "text_color": "Text Color",
+        "footer_menu": "Footer Menu"
+      },
+      "blocks": {
+        "menu_list": {
+          "name": "Menu List",
+          "settings": {
+            "heading_1": "Heading 1",
+            "menu_1": "Menu 1",
+            "heading_2": "Heading 2",
+            "menu_2": "Menu 2"
+          }
+        },
+        "social": {
+          "name": "Social",
+          "settings": {
+            "heading": "Heading"
+          }
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "settings": {
+            "heading": "Heading",
+            "text": "Text",
+            "info": "Info"
+          }
+        }
+      }
+    }
+  }
+}

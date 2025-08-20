@@ -1,0 +1,127 @@
+{% doc %}
+  Footer snippet
+
+  @param {object} section - (required) The section object
+
+  @example
+  {% render 'footer', section: section %}
+{% enddoc %}
+
+{%- render '_entry', path: 'sections/footer' -%}
+{%- liquid
+  assign heading_class = 'tw-w-fit text-overline tw-mb-4 tw-text-primary-warm-gold tw-uppercase'
+  assign menu_list_class = 'tw-grow tw-flex tw-flex-col tw-w-full tw-grow md:tw-max-w-[232px] md:tw-grow-0 3xl:tw-w-[232px]'
+
+  assign year = 'now' | date: '%Y'
+  assign copyright_text = 'footer.copyright' | t: year: year, shop_name: shop.name
+-%}
+
+<section-footer
+  class="footer-section"
+  style="--footer-background-color: {{ section.settings.background_color }}; --footer-text-color: {{ section.settings.text_color }};"
+>
+  <div class="footer-section__container tw-mx-auto tw-px-5 tw-pb-12 tw-pt-16 xl:tw-container xl:tw-pt-[96px]">
+    <div class="footer-section__top tw-flex tw-flex-col tw-gap-12 xl:tw-flex-row xl:tw-justify-between">
+      {%- if section.settings.logo != blank -%}
+        {%- render 'image-responsive',
+          image: section.settings.logo,
+          class: 'footer-section__logo',
+          wrapper_class: 'footer-section__logo-wrapper tw-relative tw-w-[159px] tw-h-[117px] xl:tw-w-[172px] xl:tw-h-[127px] tw-shrink-0',
+          aspect_ratio: 'tw-aspect-photo'
+        %}
+      {%- endif -%}
+      <div class="footer-section__main-grid tw-flex tw-gap-8 tw-flex-wrap xl:tw-justify-between xl:tw-gap-8">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'menu_list' -%}
+              <div class="footer-section__menu-list tw-flex tw-flex-row tw-gap-4 tw-w-full tw-order-2 xl:tw-order-none md:tw-gap-8 md:tw-w-auto">
+                <div class="footer-section__menu-list-item {{ menu_list_class }}">
+                  {%- if block.settings.heading_1 != blank -%}
+                    <h3 class="footer-section__menu-list-item-heading {{ heading_class }}">
+                      {{ block.settings.heading_1 }}
+                    </h3>
+                  {%- endif -%}
+                  {%- if block.settings.menu_1 != blank -%}
+                    <ul class="footer-section__menu-list-item-links tw-flex tw-flex-col tw-gap-4">
+                      {%- for link in linklists[block.settings.menu_1].links -%}
+                        <li>
+                          <a
+                            href="{{ link.url }}"
+                            class="footer-section__menu-list-item-link text-nav1 link--hover-underline"
+                          >
+                            {{- link.title -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+                <div class="footer-section__menu-list-item {{ menu_list_class }}">
+                  {%- if block.settings.heading_2 != blank -%}
+                    <h3 class="footer-section__menu-list-item-heading {{ heading_class }}">
+                      {{ block.settings.heading_2 }}
+                    </h3>
+                  {%- endif -%}
+                  {%- if block.settings.menu_2 != blank -%}
+                    <ul class="footer-section__menu-list-item-links tw-flex tw-flex-col tw-gap-4">
+                      {%- for link in linklists[block.settings.menu_2].links -%}
+                        <li>
+                          <a
+                            href="{{ link.url }}"
+                            class="footer-section__menu-list-item-link text-nav1 link--hover-underline"
+                          >
+                            {{- link.title -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- when 'social' -%}
+              <div class="footer-section__social tw-order-3 tw-flex tw-flex-col tw-w-full md:tw-w-auto lg:tw-max-w-[232px] xl:tw-order-none 3xl:tw-w-[232px]">
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="footer-section__social-heading {{ heading_class }}">{{ block.settings.heading }}</h3>
+                {%- endif -%}
+                {%- render 'social-list',
+                  class: 'footer-section__social-list',
+                  class_item: 'tw-size-10 tw-p-2 tw-bg-neutral-3 tw-rounded-full tw-overflow-hidden'
+                -%}
+              </div>
+            {%- when 'newsletter' -%}
+              <div class="footer-section__newsletter-wrapper tw-w-full md:tw-max-w-[364px] tw-order-1 tw-mb-4 xl:tw-order-none">
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="newsletter__heading {{ heading_class }}">{{- block.settings.heading -}}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="newsletter__text text-subtitle1 tw-mb-6">{{- block.settings.text -}}</div>
+                {%- endif -%}
+                {%- render 'newsletter', class: 'footer-section__newsletter', id: 'footer-newsletter' -%}
+                {%- if block.settings.info != blank -%}
+                  <div class="newsletter__info text-subtitle3 tw-mt-3 tw-text-neutral-7">
+                    {{- block.settings.info -}}
+                  </div>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="footer-section__bottom tw-flex tw-flex-col tw-gap-2 tw-mt-12 lg:tw-flex-row lg:tw-items-center lg:tw-mt-[96px]">
+      <div class="footer-section__copyright text-subtitle3 tw-text-neutral-8">&copy; {{ copyright_text }}</div>
+      {%- if section.settings.footer_menu != blank -%}
+        <ul class="footer-section__footer-menu tw-flex tw-flex-wrap tw-gap-x-3 tw-gap-y-2">
+          {%- for link in linklists[section.settings.footer_menu].links -%}
+            {%- if link != blank -%}
+              <li class="tw-flex tw-items-center">
+                <a href="{{ link.url }}" class="footer-section__policies-link text-subtitle3 tw-text-neutral-8">
+                  {{- link.title -}}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section-footer>

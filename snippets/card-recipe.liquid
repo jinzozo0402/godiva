@@ -1,0 +1,77 @@
+{% doc %}
+  Renders a recipe card using blog article data.
+
+  @param {article} article - The blog post object to render.
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+  @param {boolean} [show_excerpt] - Whether to show article excerpt.
+  @param {boolean} [show_date] - Whether to show published date.
+
+  @example
+  {% render 'card-recipe', article: article %}
+  @example
+  {% render 'card-recipe', article: article, class: 'tw-mb-10', show_excerpt: true, show_date: false %}
+{% enddoc %}
+
+{% liquid
+  assign title = article.title
+  assign image = article.image
+  assign excerpt = article.excerpt_or_content | strip_html | truncate: 100
+  assign url = article.url
+  assign date = article.published_at | date: '%B %d, %Y'
+%}
+
+{% if title != blank and url != blank %}
+  <div class="{{ class | append: '  tw-overflow-hidden tw-group' }}">
+    <!-- Image -->
+    <a href="{{ url }}" class="tw-block tw-aspect-photo tw-overflow-hidden">
+      {% if image %}
+        {{
+          image
+          | image_url: width: 800
+          | image_tag:
+            class: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105'
+        }}
+      {% endif %}
+    </a>
+
+    <!-- Content -->
+    <div class="tw-pt-4">
+      {% if article.tags.size > 0 or show_date %}
+        <div class="tw-flex tw-text-neutral-6 tw-mb-2">
+          <!-- Tags -->
+          {% if article.tags.size > 0 %}
+            <div class="tw-flex tw-flex-wrap tw-gap-2 {% if show_date %} tw-pr-2 tw-mr-2 tw-border-r tw-border-neutral-8 {% endif %}">
+              <span class="text-overline tw-uppercase">
+                {{ article.tags | join: ', ' }}
+              </span>
+            </div>
+          {% endif %}
+
+          <!-- Date -->
+          {% if show_date %}
+            <p class="text-subtitle3">{{ date }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <!-- Title -->
+      <h3 class="text-title1 tw-text-primary-velvet-black tw-uppercase tw-leading-tight">
+        <a href="{{ url }}" class="tw-inline-flex">
+          {{ title }}
+
+          {% render 'icon',
+            icon: 'arrow-right',
+            class: 'tw-w-5 tw-h-5 tw-ml-1 tw-translate-y-[1px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1'
+          %}
+        </a>
+      </h3>
+
+      <!-- Excerpt -->
+      {% if show_excerpt and excerpt != blank %}
+        <p class="text-subtitle1 tw-mt-1 tw-text-neutral-4">
+          {{ excerpt }}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,24 @@
+/**
+ * Main Search Page Component Styles
+ * Styles for search page tabs, product grid, and load more functionality
+ */
+
+.main-search__tab {
+  @apply tw-border tw-border-solid tw-border-neutral-8 tw-px-4 tw-py-3 tw-uppercase tw-text-neutral-6 tw-transition-all tw-duration-300 tw-ease-in-out;
+
+  &--active {
+    @apply tw-border-neutral-1 tw-bg-primary-velvet-black tw-text-primary-white;
+  }
+}
+
+.main-search__tab-button {
+  @apply tw-uppercase;
+}
+
+.main-search__tab-content {
+  @apply tw-hidden;
+
+  &--active {
+    @apply tw-block;
+  }
+}

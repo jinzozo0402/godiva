@@ -1,0 +1,61 @@
+{% doc %}
+  Renders a product card with hover effect (image swap + Add to Cart button).
+
+  @param {object} product - The product object to render.
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+
+  @example
+  {% render 'product-card-search', product: product %}
+  @example
+  {% render 'product-card-search', product: product, class: 'tw-mb-10' %}
+{% enddoc %}
+
+{% liquid
+  assign custom_title = product.metafields.custom.custom_title
+
+  if product.images.size > 1
+    assign image_class = 'tw-w-full tw-transition-opacity group-hover:tw-opacity-0'
+  else
+    assign image_class = 'tw-w-full'
+  endif
+%}
+
+<div class="{{ class | prepend: ' tw-relative tw-flex tw-gap-4'}}">
+  <div class="tw-group tw-relative tw-max-w-[64px]">
+    <a
+      href="{{ product.url }}"
+      class="tw-block tw-relative tw-overflow-hidden tw-bg-secondary-product-gradient"
+    >
+      {{ product.featured_image | image_url: width: 120 | image_tag: class: image_class }}
+
+      {% if product.images.size > 1 %}
+        {{
+          product.images[1]
+          | image_url: width: 120
+          | image_tag:
+            class: 'tw-w-full tw-absolute tw-top-0 tw-left-0 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity'
+        }}
+      {% endif %}
+    </a>
+  </div>
+  <div class="tw-flex tw-flex-col tw-justify-center">
+    <div class="relative">
+      <h3 class="text-title3 tw-text-primary-velvet-black tw-uppercase">
+        <a href="{{ product.url }}">{{ custom_title | default: product.title }}</a>
+      </h3>
+    </div>
+
+    <div class="relative tw-mt-2 tw-flex tw-flex-col">
+      <div class="tw-w-full tw-flex tw-justify-between tw-items-end tw-gap-3">
+        <div class="tw-flex tw-items-center tw-gap-2">
+          <span class="text-title3">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="text-title3 tw-line-through tw-text-neutral-6">
+              {{- product.compare_at_price | money -}}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

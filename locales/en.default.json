@@ -1,1 +1,163 @@
-{}
+{
+  "general": {
+    "search": {
+      "search": "Search",
+      "placeholder": "Search products...",
+      "no_results": "No Results Found",
+      "no_results_description": "Check your spelling and filter options, or search a different keyword.",
+      "loading": "Loading...",
+      "product_results_title": "Products ({{ count }})",
+      "recipe_results_title": "Recipes ({{ count }})",
+      "media_results_title": "Media ({{ count }})",
+      "other_results_title": "Other ({{ count }})",
+      "clear_search": "Clear search",
+      "contact_us": "Contact Us"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}",
+      "load_more": "Load more"
+    },
+    "search_nav": {
+      "popular_searches": "POPULAR SEARCHES",
+      "products": "PRODUCTS",
+      "show_all_results": "SHOW ALL RESULTS",
+      "placeholder": "Search Godiva.com",
+      "close": "Close search",
+      "description": "Search for products, brands, and more",
+      "no_results": "No results found",
+      "loading": "Loading..."
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Header",
+      "settings": {
+        "general": {
+          "header": "General Settings"
+        },
+        "enabled": {
+          "label": "Enable Header",
+          "info": "Toggle to show or hide the entire header"
+        },
+        "sticky": {
+          "label": "Sticky Header",
+          "info": "When enabled: header stays at top when scrolling. When disabled: header hides on scroll down, shows on scroll up"
+        },
+        "vue_mode": {
+          "label": "Use Vue Component",
+          "info": "Enable Vue.js enhanced functionality (advanced users only)"
+        },
+        "logo": {
+          "header": "Logo Settings",
+          "image": {
+            "label": "Logo Image",
+            "info": "Upload your site logo. Supports SVG, PNG, and JPEG formats"
+          },
+          "alt": {
+            "label": "Logo Alt Text",
+            "info": "Alternative text for accessibility and SEO",
+            "placeholder": "Your store name"
+          },
+          "width": {
+            "label": "Logo Width",
+            "info": "Set the display width of your logo in pixels"
+          },
+          "height": {
+            "label": "Logo Height", 
+            "info": "Set the display height of your logo in pixels"
+          },
+          "url": {
+            "label": "Logo Link URL",
+            "info": "Where the logo should link to (usually homepage)"
+          }
+        },
+        "navigation": {
+          "header": "Navigation Settings",
+          "main_menu": {
+            "label": "Main Menu",
+            "info": "Select the menu to display in the header navigation"
+          }
+        },
+        "features": {
+          "header": "Feature Settings",
+          "search": {
+            "label": "Show Search",
+            "info": "Display search icon in header actions"
+          },
+          "announcement_bar": {
+            "label": "Account for Announcement Bar",
+            "info": "Adjust header positioning when announcement bar is present"
+          }
+        }
+      },
+      "presets": {
+        "default": {
+          "name": "Default Header"
+        }
+      },
+      "navigation": {
+        "toggle_menu": "Toggle navigation menu",
+        "toggle_submenu": "Toggle {{ title }} submenu",
+        "main_navigation": "Main navigation"
+      }
+    },
+    "promobar": {
+      "name": "Promotional Bar",
+      "settings": {
+        "general": "General Settings",
+        "enabled": "Enable Promobar",
+        "enabled_info": "Toggle to show or hide the entire promotional bar",
+        "show_on_scroll_up": "Show on scroll up only",
+        "show_on_scroll_up_info": "Hide promobar when scrolling down, show when scrolling up",
+        "carousel": "Carousel Settings",
+        "autoplay_speed": "Autoplay Speed",
+        "autoplay_speed_info": "Time between slides in milliseconds (only applies when multiple items exist)",
+        "styling": "Styling",
+        "background_color": "Background Color",
+        "background_color_info": "Background color of the promotional bar",
+        "text_color": "Text Color",
+        "text_color_info": "Text color for the promotional content"
+      },
+      "blocks": {
+        "promo_item": {
+          "name": "Promo Item",
+          "enabled": "Enable this item",
+          "enabled_info": "Toggle to show or hide this specific promotional item",
+          "content": "Promotional Content",
+          "content_info": "Rich text content supporting bold, italic, and links. Keep it concise for better readability."
+        }
+      }
+    }
+  },
+  "carousel": {
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "slide": "Slide {{ number }}",
+    "autoplay_start": "Autoplay started",
+    "autoplay_stop": "Autoplay stopped"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "open": "Open"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "add": "Add",
+      "sale": "Sale",
+      "bestseller": "Bestseller"
+    }
+  },
+  "footer": {
+    "copyright": "{{ year }} {{ shop_name }}. All Rights Reserved"
+  },
+  "newsletter": {
+    "sign_up": "Sign up",
+    "thank_you": "Thank you for signing up!",
+    "placeholder": "Your Email Address"
+  }
+}

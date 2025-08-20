@@ -1,0 +1,68 @@
+{% doc %}
+  Promobar component
+
+  @param {boolean} [enabled] - Enable/disable promobar (default: true)
+  @param {object} [items] - Blocks array from section
+  @param {number} [autoplay_speed] - Carousel autoplay speed in ms (default: 3000)
+  @param {string} [background_color] - Background color hex/rgba (default: #000000)
+  @param {string} [text_color] - Text color hex/rgba (default: #ffffff)
+  @param {string} [class] - Additional CSS classes
+
+  @example
+  {% render 'promobar', enabled: true, items: promo_items_array, autoplay_speed: 3000, background_color: '#000000' %}
+{% enddoc %}
+
+{%- liquid
+  assign enabled = enabled | default: true
+  assign autoplay_speed = autoplay_speed | default: 3000
+  assign background_color = background_color | default: '#F1BBC0'
+  assign text_color = text_color | default: '#000000'
+  assign items_count = 0
+
+  for block in items
+    if block.settings.enabled
+      assign items_count = items_count | plus: 1
+    endif
+  endfor
+
+  if items_count <= 1
+    assign enabled = false
+  endif
+-%}
+
+{%- capture props -%}
+  {
+    "enabled": {{ enabled | json }},
+    "autoplaySpeed": {{ autoplay_speed | json }}
+  }
+{%- endcapture -%}
+
+<section-promobar
+  class="promobar-section tw-block {{ class }}"
+  style="background-color: {{ background_color }}; --promobar-text-color: {{ text_color }};"
+  data-props="{{- props | url_encode -}}"
+>
+  <div class="promobar-container tw-container tw-mx-auto tw-py-2">
+    <div class="promobar-content swiper" data-carousel>
+      {%- if items_count > 1 -%}
+        <div class="swiper-button-prev promobar-button" data-carousel-button-prev role="button">
+          {% render 'icon' with 'chev-left', class: 'tw-w-4 tw-h-4' %}
+        </div>
+      {%- endif -%}
+      <div class="swiper-wrapper promobar-wrapper" role="list">
+        {%- for block in items -%}
+          {%- if block.settings.enabled -%}
+            <div class="promobar-item swiper-slide text-link3 tw-text-center" role="listitem">
+              {{ block.settings.content }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if items_count > 1 -%}
+        <div class="swiper-button-next promobar-button" data-carousel-button-next role="button">
+          {% render 'icon' with 'chev-right', class: 'tw-w-4 tw-h-4' %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section-promobar>

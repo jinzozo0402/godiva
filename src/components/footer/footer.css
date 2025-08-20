@@ -1,0 +1,9 @@
+.footer-section {
+  @apply tw-block tw-border-t tw-border-solid tw-border-neutral-4 tw-bg-[var(--footer-background-color)] tw-text-[var(--footer-text-color)];
+}
+
+.newsletter__info {
+  a {
+    @apply tw-underline;
+  }
+}

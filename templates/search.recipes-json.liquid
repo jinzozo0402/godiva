@@ -1,0 +1,9 @@
+{%- layout none -%}
+{%- paginate search.results by 12 -%}
+  {% for article in search.results %}
+    {% assign article_handle = article.handle | split: '/' %}
+    {% if article.object_type == 'article' and article_handle[0] contains 'recipes' %}
+      {% render 'card-recipe', article: article, show_excerpt: true, show_date: false %}
+    {% endif %}
+  {% endfor %}
+{%- endpaginate -%}

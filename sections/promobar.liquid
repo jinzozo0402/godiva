@@ -1,0 +1,104 @@
+{%- render '_entry', path: 'sections/promobar' -%}
+
+{%- liquid
+  assign enabled = section.settings.enabled
+  assign promo_blocks = section.blocks | where: 'type', 'promo_item'
+
+  assign should_render = false
+  if enabled and promo_blocks.size > 0
+    assign should_render = true
+  endif
+-%}
+
+{%- if should_render -%}
+  {%- render 'promobar',
+    enabled: enabled,
+    items: promo_blocks,
+    autoplay_speed: section.settings.autoplay_speed,
+    background_color: section.settings.background_color,
+    text_color: section.settings.text_color,
+    class: 'promobar'
+  -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.promobar.name",
+  "tag": "section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.promobar.settings.general"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:sections.promobar.settings.enabled",
+      "default": true,
+      "info": "t:sections.promobar.settings.enabled_info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.promobar.settings.carousel"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 1000,
+      "max": 9000,
+      "step": 500,
+      "unit": "ms",
+      "label": "t:sections.promobar.settings.autoplay_speed",
+      "default": 3000,
+      "info": "t:sections.promobar.settings.autoplay_speed_info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.promobar.settings.styling"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.promobar.settings.background_color",
+      "default": "#F1BBC0",
+      "info": "t:sections.promobar.settings.background_color_info"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.promobar.settings.text_color",
+      "default": "#212121",
+      "info": "t:sections.promobar.settings.text_color_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_item",
+      "name": "t:sections.promobar.blocks.promo_item.name",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "t:sections.promobar.blocks.promo_item.enabled",
+          "default": true,
+          "info": "t:sections.promobar.blocks.promo_item.enabled_info"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.promobar.blocks.promo_item.content",
+          "info": "t:sections.promobar.blocks.promo_item.content_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.promobar.name",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

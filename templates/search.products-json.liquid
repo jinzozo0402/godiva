@@ -1,0 +1,6 @@
+{%- layout none -%}
+{%- paginate search.results by 12 -%}
+  {% for product in search.results %}
+    {% render 'product-card', product: product %}
+  {% endfor %}
+{%- endpaginate -%}

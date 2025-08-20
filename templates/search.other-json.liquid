@@ -1,0 +1,6 @@
+{%- layout none -%}
+{%- paginate search.results by 12 -%}
+  {% for page in search.results %}
+    {% render 'card-page', page: page %}
+  {% endfor %}
+{%- endpaginate -%}

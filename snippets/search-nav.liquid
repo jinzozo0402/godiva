@@ -1,0 +1,135 @@
+{% doc %}
+  Predictive Search Nav Overlay
+
+  @param class - : string
+{% enddoc %}
+
+{%- render '_entry', path: 'sections/search-nav' -%}
+{%- liquid
+  assign popular_searches = 'general.search_nav.popular_searches' | t
+  assign products = 'general.search_nav.products' | t
+  assign show_all_results = 'general.search_nav.show_all_results' | t
+  assign search_placeholder = 'general.search_nav.placeholder' | t
+  assign close_search = 'general.search_nav.close' | t
+  assign loading_text = 'general.search_nav.loading' | t
+  assign no_results = 'general.search_nav.no_results' | t
+-%}
+
+{%- capture input_search_attributes -%}
+  data-search-nav-input
+  aria-describedby="search-nav-description"
+  role="combobox"
+  aria-expanded="false"
+  aria-owns="predictive-search-results"
+  aria-controls="predictive-search-results"
+  aria-haspopup="listbox"
+  aria-autocomplete="list"
+  autocorrect="off"
+  autocomplete="off"
+  autocapitalize="off"
+  spellcheck="false"
+{%- endcapture -%}
+
+<section-search-nav
+  data-search-nav-overlay
+  class="search-nav {{ class }}"
+  aria-modal="true"
+  role="dialog"
+  aria-labelledby="search-nav-title"
+  aria-describedby="search-nav-description"
+>
+  <div class="search-nav__container">
+    <!-- Header -->
+    <div class="search-nav__header tw-flex tw-items-center tw-h-16 tw-w-full tw-border-y tw-border-neutral-10">
+      <form
+        data-search-nav-form
+        class="search-nav__form tw-flex tw-items-center tw-justify-between tw-w-full tw-mx-auto tw-px-5 xl:tw-container"
+        autocomplete="off"
+        role="search"
+        aria-label="{{ search_placeholder }}"
+      >
+        {% render 'input-field',
+          name: 'q',
+          type: 'text',
+          id: 'search-nav-input',
+          class: 'input-field--rounded tw-w-full',
+          placeholder: search_placeholder,
+          has_icon: true,
+          icon_name: 'search',
+          input_attrs: input_search_attributes
+        %}
+        <button
+          data-search-nav-close
+          class="search-nav__close tw-w-6 tw-h-6"
+          aria-label="{{ close_search }}"
+          type="button"
+        >
+          {% render 'icon', icon: 'close', class: 'tw-w-6 tw-h-6' %}
+        </button>
+      </form>
+    </div>
+
+    <!-- Hidden accessibility elements -->
+    <div class="tw-sr-only">
+      <h2 id="search-nav-title">{{ search_placeholder }}</h2>
+      <p id="search-nav-description">{{ 'general.search_nav.description' | t }}</p>
+    </div>
+
+    <!-- Results -->
+    <div
+      class="search-nav__results tw-flex tw-flex-col tw-w-full tw-mt-[18px] xl:tw-flex-row tw-gap-8 tw-mx-auto tw-px-5 xl:tw-container xl:tw-max-h-[376px] xl:tw-overflow-hidden"
+      aria-live="polite"
+      aria-atomic="false"
+    >
+      <div class="search-nav__suggestions tw-w-full xl:tw-w-[232px] xl:tw-shrink-0">
+        <h3 class="search-nav__suggestions-title text-overline tw-mb-4 tw-text-neutral-6">{{ popular_searches }}</h3>
+        <ul
+          data-search-nav-suggestions
+          class="search-nav__suggestions tw-text-neutral-4 tw-flex tw-flex-col tw-gap-2"
+          role="list"
+        >
+          <!-- JS render popular searches here -->
+        </ul>
+      </div>
+      <div class="search-nav__products tw-w-full xl:tw-grow xl:tw-overflow-hidden">
+        <h3 class="search-nav__products-title text-overline tw-mb-4 tw-text-neutral-6">{{ products }}</h3>
+        <ul
+          data-search-nav-products
+          class="search-nav__products tw-flex tw-flex-col tw-gap-4 tw-h-[240px] tw-overflow-y-auto xl:tw-h-auto xl:tw-gap-6"
+          role="list"
+        >
+          <!-- JS render product results here -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Show all results -->
+    <div class="search-nav__footer tw-text-left tw-w-full tw-mx-auto tw-mt-8 tw-px-5 xl:tw-container xl:tw-mb-12">
+      {%- render 'button',
+        content: show_all_results,
+        button_style: 'tertiary',
+        icon_right: true,
+        class: 'search-nav__all-results text-link2 tw-uppercase tw-inline-flex tw-items-center tw-gap-2 tw-no-underline tw-hidden',
+        data_attribute: 'data-search-nav-all-results'
+      -%}
+    </div>
+
+    <!-- Loading/Empty state -->
+    <div
+      data-search-nav-loading
+      class="search-nav__loading tw-absolute tw-left-0 tw-top-12 tw-items-center tw-justify-center tw-text-center tw-bg-white tw-z-10 tw-w-full tw-h-full tw-hidden text-body1 tw-py-5 tw-mx-auto xl:tw-container"
+      aria-live="polite"
+      aria-label="{{ loading_text }}"
+    >
+      <span>{{ loading_text }}</span>
+    </div>
+    <div
+      data-search-nav-empty
+      class="search-nav__empty tw-absolute tw-left-0 tw-top-12 tw-items-center tw-justify-center tw-text-center tw-bg-white tw-z-10 tw-h-full tw-hidden tw-container text-body1 tw-py-5 tw-mx-auto xl:tw-container"
+      aria-live="polite"
+      aria-label="{{ no_results }}"
+    >
+      <span>{{ no_results }}</span>
+    </div>
+  </div>
+</section-search-nav>

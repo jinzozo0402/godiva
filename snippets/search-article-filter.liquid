@@ -1,0 +1,39 @@
+{% doc %}
+  Article Filter Helper
+  Filters and renders articles based on handle prefix
+
+  @param articles - : array of articles to filter
+  @param prefix - : handle prefix to filter by (e.g., 'recipes', 'media')
+  @param card_type - : type of card to render ('recipe' or 'media')
+  @param limit - : maximum number of articles to render
+  @param show_excerpt - : whether to show excerpt
+  @param show_date - : whether to show date
+  @param class - : additional CSS classes
+{% enddoc %}
+
+{%- liquid
+  assign articles = articles | default: blank
+  assign prefix = prefix | default: ''
+  assign card_type = card_type | default: 'recipe'
+  assign limit = limit | default: 12
+  assign show_excerpt = show_excerpt | default: true
+  assign show_date = show_date | default: false
+  assign class = class | default: ''
+
+  assign rendered_count = 0
+
+  for article in articles
+    assign article_handle = article.handle | split: '/'
+    assign handle_prefix = article_handle[0]
+
+    if handle_prefix contains prefix and rendered_count < limit
+      case card_type
+        when 'recipe'
+          render 'card-recipe', article: article, show_excerpt: show_excerpt, show_date: show_date
+        when 'media'
+          render 'card-media', article: article, class: class, show_excerpt: show_excerpt
+      endcase
+      assign rendered_count = rendered_count | plus: 1
+    endif
+  endfor
+-%}

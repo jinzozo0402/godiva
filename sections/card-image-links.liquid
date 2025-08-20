@@ -1,0 +1,155 @@
+{% comment %}
+  Card grid with modular blocks.
+{% endcomment %}
+
+{% assign title = section.settings.title %}
+
+<div
+  class="spacing-block-general"
+  style="
+    --space-block-general-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --space-block-general-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --space-block-general-top: {{ section.settings.padding_top }}px;
+    --space-block-general-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="tw-container tw-mx-auto">
+    {% if title != blank %}
+      <h2 class="text-t2 tw-uppercase tw-mb-8 sm:tw-mb-12">{{ title }}</h2>
+    {% endif %}
+    <div
+      class="
+        tw-grid tw-gap-8
+        {% case section.settings.columns %}
+          {% when 1 %} tw-grid-cols-1
+          {% when 2 %} tw-grid-cols-1 sm:tw-grid-cols-2
+          {% when 3 %} tw-grid-cols-1 sm:tw-grid-cols-2 md:tw-grid-cols-3
+          {% when 4 %} tw-grid-cols-1 sm:tw-grid-cols-2 md:tw-grid-cols-4
+        {% endcase %}
+      "
+    >
+      {% for block in section.blocks %}
+        {% liquid
+          assign image = block.settings.image
+          assign title = block.settings.title
+          assign description = block.settings.description
+          assign cta_url = block.settings.cta_url
+        %}
+        {% render 'card-image-link', image: image, title: title, description: description, cta_url: cta_url %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Card Image Links",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Dive into our collections"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Cards per Row",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top Mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom Mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Truffles"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Lorem ipsum dolor sit amet, consectetur."
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "Card Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Card Image Links",
+      "category": "Card Blocks",
+      "settings": {
+        "title": "Dive into our collections",
+        "columns": 3,
+        "padding_top": 80,
+        "padding_bottom": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 64
+      }
+    }
+  ]
+}
+{% endschema %}

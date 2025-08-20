@@ -1,0 +1,52 @@
+/**
+ * Promobar Component Styles
+ * 
+ * Main promotional banner component with carousel functionality
+ */
+
+.promobar-section {
+  .promobar-container {
+    @apply tw-relative tw-overflow-hidden;
+  }
+
+  .promobar-content {
+    @apply tw-relative tw-mx-auto;
+  }
+
+  .promobar-wrapper {
+    @apply tw-flex tw-items-center;
+  }
+
+  .promobar-item {
+    @apply tw-flex tw-items-center tw-justify-center tw-px-9 tw-text-center;
+
+    * {
+      @apply tw-mx-auto tw-my-0 tw-text-link3 tw-text-[var(--promobar-text-color)];
+    }
+  }
+
+  .promobar-button {
+    @apply tw-pointer-events-auto tw-absolute tw-top-1/2 tw-z-20 tw-flex tw-h-4 tw-w-4 tw--translate-y-1/2 tw-transform tw-cursor-pointer tw-items-center tw-justify-center tw-border-none tw-bg-transparent;
+
+    &.swiper-button-next,
+    &.swiper-button-prev {
+      @apply tw-m-0 tw-p-0 tw-text-[var(--promobar-text-color)];
+
+      &::after {
+        @apply tw-content-none;
+      }
+
+      svg {
+        @apply tw-text-[var(--promobar-text-color)];
+      }
+    }
+
+    &.swiper-button-prev {
+      @apply -tw-left-1;
+    }
+
+    &.swiper-button-next {
+      @apply -tw-right-1;
+    }
+  }
+}

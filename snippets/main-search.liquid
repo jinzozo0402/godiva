@@ -1,0 +1,14 @@
+{% doc %}
+  Main search page
+{% enddoc %}
+
+{%- render '_entry', path: 'sections/main-search' -%}
+
+<div class="main-search">
+  <div class="main-search__container tw-container tw-mx-auto">
+    <!-- Search Bar -->
+    {%- render 'main-search-bar' -%}
+
+    {%- render 'main-search-page' -%}
+  </div>
+</div>

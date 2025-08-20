@@ -26,6 +26,9 @@
   <body>
     {% render 'skip-to-content-link', href: '#MainContent' %}
 
+    {%- comment -%} Header Section Group {%- endcomment -%}
+    {% sections 'header-group' %}
+
     <main
       id="MainContent"
       role="main"
@@ -33,5 +36,8 @@
     >
       {{ content_for_layout }}
     </main>
+
+    {%- comment -%} Footer Section Group {%- endcomment -%}
+    {% sections 'footer-group' %}
   </body>
 </html>

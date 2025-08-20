@@ -1,0 +1,77 @@
+{% doc %}
+  Render a content card with image, title, optional description, and a clickable link.
+
+  @param {string} title - Main heading of the card. Required.
+  @param {object} [image] - Optional image object. If blank, renders a placeholder.
+  @param {string} [description] - Optional description text.
+  @param {string} [cta_url] - Optional link. If provided, renders an invisible link over the entire card.
+  @param {string} [class] - Additional wrapper classes (if used inside another block/snippet).
+
+  @example
+  {% render 'card-image-link',
+      title: 'Summer Collection',
+      image: section.settings.card_image,
+      description: 'Explore limited-time pieces for warm weather.',
+      cta_url: '/collections/summer'
+    %}
+{% enddoc %}
+{% if title != blank %}
+  <div class="tw-relative tw-overflow-hidden tw-group {{ class }}">
+    <!-- Image -->
+    {% if cta_url != blank %}
+      <a href="{{ cta_url }}" class="tw-block tw-aspect-square tw-overflow-hidden">
+    {% else %}
+      <div class="tw-block tw-aspect-square tw-overflow-hidden">
+    {% endif %}
+    {% if image != blank %}
+      {% assign image_alt = image.alt | default: title %}
+      {{
+        image
+        | image_url: width: 800
+        | image_tag:
+          class: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105',
+          alt: image_alt
+      }}
+    {% else %}
+      {{
+        'image'
+        | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105',
+          alt: 'placeholder svg image'
+      }}
+    {% endif %}
+
+    {% if cta_url != blank %}
+      </a>
+    {% else %}
+      </div>
+    {% endif %}
+
+    <!-- Content -->
+    <div class="tw-pt-4">
+      <h3 class="text-title1 tw-text-primary-velvet-black tw-uppercase tw-leading-tight">
+        {% if cta_url != blank %}
+          <a href="{{ cta_url }}" class="tw-block">
+        {% else %}
+          <div class="tw-block">
+        {% endif %}
+        {{ title }}
+
+        {% render 'icon',
+          icon: 'arrow-right',
+          class: 'tw-w-5 tw-h-5 tw-ml-1 tw-translate-y-[2px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1'
+        %}
+        {% if cta_url != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      </h3>
+
+      {% if description != blank %}
+        <p class="text-subtitle1 tw-mt-1 tw-text-neutral-4">
+          {{ description }}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

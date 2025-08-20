@@ -28,5 +28,35 @@
         "info": "Sentry DSN for error reporting. Leave blank to disable."
       }
     ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "linkedin_url",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "text",
+        "id": "youtube_url",
+        "label": "Youtube URL"
+      },
+      {
+        "type": "text",
+        "id": "tiktok_url",
+        "label": "TikTok URL"
+      }
+    ]
   }
 ]

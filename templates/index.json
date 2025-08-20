@@ -9,33 +9,54 @@
  */
 {
   "sections": {
-    "example-counter-0": {
-      "type": "example-counter",
+    "card_image_links": {
+      "type": "card-image-links",
+      "blocks": {
+        "card_QP7yNg": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_2.png",
+            "title": "Gold Collection",
+            "description": "Our most treasured chocolates with classic fillings",
+            "cta_url": "/"
+          }
+        },
+        "card_cxhEaJ": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_1_72e317c5-af07-41b0-b8d2-417746d390d9.png",
+            "title": "Truffles",
+            "description": "Lorem ipsum dolor sit amet, consectetur.",
+            "cta_url": "/"
+          }
+        },
+        "card_tbYU83": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_7ef89d96-5568-4ff0-8a20-2a6bcf3732e4.png",
+            "title": "Wrapped Chocolates",
+            "description": "Lorem ipsum dolor sit amet, consectetur.",
+            "cta_url": "/"
+          }
+        }
+      },
+      "block_order": [
+        "card_QP7yNg",
+        "card_cxhEaJ",
+        "card_tbYU83"
+      ],
+      "name": "Card Image Links",
       "settings": {
-        "is_vue": false,
-        "title": "Dummy Counter 1",
-        "min_value": 5,
-        "max_value": 15,
-        "touched_max_message": "✋ Hey there, you have reached the max value!"
+        "title": "DIVE INTO OUR COLLECTIONS",
+        "columns": 3,
+        "padding_top": 80,
+        "padding_bottom": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 64
       }
-    },
-    "example-counter-1": {
-      "type": "example-counter",
-      "settings": {
-        "is_vue": true,
-        "title": "Dummy Counter 2",
-        "min_value": 0,
-        "max_value": 10,
-        "touched_max_message": "☠️ Hoho, you got the end!"
-      }
-    },
-    "example-api-playground": {
-      "type": "example-api-playground"
     }
   },
   "order": [
-    "example-counter-0",
-    "example-counter-1",
-    "example-api-playground"
+    "card_image_links_cwRqdw"
   ]
 }

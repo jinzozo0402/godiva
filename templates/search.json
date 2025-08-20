@@ -1,10 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "main-search": {
+      "type": "main-search",
+      "settings": {}
+    },
+    "card_image_links_mCVHn3": {
+      "type": "card-image-links",
+      "blocks": {
+        "card_NGcz8q": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_2.png",
+            "title": "Gold Collection",
+            "description": "Our most treasured chocolates with classic fillings",
+            "cta_url": "/"
+          }
+        },
+        "card_G3A8UV": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_1_72e317c5-af07-41b0-b8d2-417746d390d9.png",
+            "title": "Truffles",
+            "description": "Known worldwide for their exceptional quality and taste",
+            "cta_url": "shopify://products/assorted-chocolate-gold-gift-box-72pieces-copy"
+          }
+        },
+        "card_3gVLDD": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Media-1_1_7ef89d96-5568-4ff0-8a20-2a6bcf3732e4.png",
+            "title": "Wrapped Chocolates",
+            "description": "Our smooth and luscious chocolate is the perfect indulgence",
+            "cta_url": "shopify://policies/privacy-policy"
+          }
+        }
+      },
+      "block_order": [
+        "card_NGcz8q",
+        "card_G3A8UV",
+        "card_3gVLDD"
+      ],
+      "name": "Card Image Links",
+      "settings": {
+        "title": "DIVE INTO OUR COLLECTIONS",
+        "columns": 3,
+        "padding_top": 80,
+        "padding_bottom": 96,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 64
+      }
     }
   },
   "order": [
-    "placeholder"
+    "main-search",
+    "card_image_links_mCVHn3"
   ]
 }

@@ -1,0 +1,235 @@
+{% doc %}
+  Unified Navigation Component
+
+  @param {object} section - The section object containing navigation settings and blocks
+
+  @example
+  {% render 'navigation', section: section %}
+{% enddoc %}
+
+<!-- Desktop Navigation -->
+<section-navigation
+  class="navigation navigation--page-load"
+>
+  <ul class="navigation__list">
+    {%- for link in linklists[section.settings.menu].links -%}
+      {%- liquid
+        assign has_submenu = false
+        assign has_mega_menu = false
+        assign index_link = forloop.index
+        assign no_child_link = false
+
+        if link.links.size > 0
+          assign has_submenu = true
+        endif
+
+        for block in section.blocks
+          if block.settings.enabled and block.settings.menu_item_id == index_link
+            assign has_mega_menu = true
+          endif
+        endfor
+
+        if link.title contains '[no-child-link]'
+          assign no_child_link = true
+        endif
+        assign link_title = link.title | remove: '[no-child-link]'
+      -%}
+
+      <li
+        class="navigation__item {% if has_submenu %}has-submenu{% endif %}{% if no_child_link %} no-child-link{% endif %}"
+        data-nav-item="{{ index_link }}"
+      >
+        <h3 class="navigation__item-header">
+          <a href="{{ link.url }}" class="navigation__item-link text-nav2 tw-uppercase">
+            {{- link_title -}}
+          </a>
+          {%- if has_submenu or has_mega_menu -%}
+            <button
+              class="navigation__dropdown-toggle"
+              data-dropdown-toggle
+              aria-label="Toggle {{ link_title }} submenu"
+            >
+              {% render 'icon', icon: 'nav-right', class: 'tw-w-6 tw-h-6 xl:tw-w-4 xl:tw-h-4' %}
+            </button>
+          {%- endif -%}
+        </h3>
+        <div class="navigation__item-submenu [.navigation--page-load_&]:tw-hidden{% if has_submenu %} has-submenu{% endif %}{% unless has_mega_menu %} no-mega-menu{% endunless %}">
+          <div class="navigation__item-submenu-wrapper">
+            <ul
+              class="navigation__item-submenu-content"
+              data-submenu="{{ index_link }}"
+            >
+              <li class="navigation__item-submenu-header">
+                <button type="button" class="navigation__item-submenu-back text-nav2 tw-uppercase" data-menu-back>
+                  {% render 'icon', icon: 'nav-left', class: 'tw-w-5 tw-h-5' %}
+                  <span>Back</span>
+                </button>
+                <h4 class="text-nav2 tw-uppercase">
+                  {{ link_title }}
+                </h4>
+              </li>
+              {%- for child_link in link.links -%}
+                <li class="navigation__item-submenu-item{% unless child_link.links %} no-children{% endunless %}">
+                  <h5 class="tw-mb-4 {% if child_link.links.size > 0 %}text-overline tw-uppercase tw-text-neutral-6{% else %}text-nav1 xl:tw-mb-0 tw-capitalize{% endif %}">
+                    {%- liquid
+                      assign link_url = child_link.url
+                      assign is_disabled = false
+                      if child_link.url == '#'
+                        assign is_disabled = true
+                      endif
+                    -%}
+                    {% if is_disabled %}
+                      <span class="navigation__item-submenu-link is-disabled">{{ child_link.title }}</span>
+                    {% else %}
+                      <a href="{{ link_url }}" class="navigation__item-submenu-link">{{ child_link.title }}</a>
+                    {% endif %}
+                  </h5>
+                  {%- if child_link.links.size > 0 -%}
+                    <ul class="navigation__item-submenu-list" data-parent-title="{{ link_title }}">
+                      {%- for grandchild_link in child_link.links -%}
+                        {%- liquid
+                          assign grandchild_url = grandchild_link.url
+                          assign is_disabled_grandchild = false
+                          if grandchild_link.url == '#'
+                            assign is_disabled_grandchild = true
+                          endif
+                        -%}
+                        <li class="navigation__item-submenu-child">
+                          {%- if is_disabled_grandchild -%}
+                            <span class="navigation__item-submenu-child-link is-disabled">
+                              {{- grandchild_link.title -}}
+                            </span>
+                          {%- else -%}
+                            <a
+                              href="{{ grandchild_url }}"
+                              class="navigation__item-submenu-child-link link--hover-underline text-nav1"
+                            >
+                              {{ grandchild_link.title }}
+                            </a>
+                          {%- endif -%}
+                          {%- if grandchild_link.links.size > 0 -%}
+                            <ul
+                              class="site-nav__submenu tw-fixed tw-inset-0 tw-z-50 tw-bg-white tw-transition-all tw-duration-300 tw-transform tw-translate-x-full tw-opacity-0 lg:tw-hidden"
+                              data-submenu
+                              data-parent-title="{{ child_link.title }}"
+                            >
+                              {%- for greatgrandchild_link in grandchild_link.links -%}
+                                {%- liquid
+                                  assign greatgrandchild_url = greatgrandchild_link.url
+                                  assign is_disabled_greatgrandchild = false
+                                  if greatgrandchild_link.url == '#'
+                                    assign is_disabled_greatgrandchild = true
+                                  endif
+                                -%}
+                                <li class="navigation__item-submenu-item-child">
+                                  {%- if is_disabled_greatgrandchild -%}
+                                    <span class="navigation__item-submenu-child-link is-disabled">
+                                      {{- greatgrandchild_link.title -}}
+                                    </span>
+                                  {%- else -%}
+                                    <a
+                                      href="{{ greatgrandchild_url }}"
+                                      class="navigation__item-submenu-child-link text-nav1"
+                                    >
+                                      {{ greatgrandchild_link.title }}
+                                    </a>
+                                  {%- endif -%}
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- for block in section.blocks -%}
+              {%- if block.settings.enabled and block.settings.menu_item_id == index_link -%}
+                <div class="navigation__mega-menu">
+                  <ul class="navigation__mega-menu-content">
+                    {%- if block.settings.image_1 != blank -%}
+                      <li class="navigation__mega-menu-item">
+                        {%- if block.settings.link_1 != blank -%}
+                          <a
+                            href="{{ block.settings.link_1 }}"
+                            class="tw-absolute tw-inset-0 tw-z-10"
+                            aria-label="Link to {{ block.settings.title_1 }}"
+                          ></a>
+                        {%- endif -%}
+                        {%- render 'image-responsive',
+                          image: block.settings.image_1,
+                          class: 'navigation__mega-menu-item-image',
+                          aspect_ratio: 'tw-aspect-square'
+                        -%}
+                        {%- if block.settings.title_1 != blank -%}
+                          {% render 'button',
+                            content: block.settings.title_1,
+                            href: block.settings.link_1,
+                            button_style: 'tertiary',
+                            size: 'small',
+                            class: 'navigation__mega-menu-item-link',
+                            icon_right: true,
+                            icon_class: 'navigation__mega-menu-item-icon'
+                          %}
+                        {%- endif -%}
+                        {%- if block.settings.subtext_1 != blank -%}
+                          <div class="text-subtitle2 tw-mt-2">
+                            {{- block.settings.subtext_1 -}}
+                          </div>
+                        {%- endif -%}
+                      </li>
+                    {%- endif -%}
+                    {%- if block.settings.image_2 != blank -%}
+                      <li class="navigation__mega-menu-item">
+                        {%- if block.settings.link_2 != blank -%}
+                          <a
+                            href="{{ block.settings.link_2 }}"
+                            class="tw-absolute tw-inset-0 tw-z-10"
+                            aria-label="Link to {{ block.settings.title_2 }}"
+                          ></a>
+                        {%- endif -%}
+                        {%- render 'image-responsive',
+                          image: block.settings.image_2,
+                          class: 'navigation__mega-menu-item-image',
+                          aspect_ratio: 'tw-aspect-square'
+                        %}
+                        {%- if block.settings.title_2 != blank -%}
+                          {% render 'button',
+                            content: block.settings.title_2,
+                            href: block.settings.link_2,
+                            button_style: 'tertiary',
+                            size: 'small',
+                            class: 'navigation__mega-menu-item-link',
+                            icon_right: true,
+                            icon_class: 'navigation__mega-menu-item-icon'
+                          %}
+                        {%- endif -%}
+                        {%- if block.settings.subtext_2 != blank -%}
+                          <div class="text-subtitle2 tw-mt-2">
+                            {{- block.settings.subtext_2 -}}
+                          </div>
+                        {%- endif -%}
+                      </li>
+                    {%- endif -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </li>
+    {%- endfor -%}
+    <li class="navigation__item-login">
+      <a
+        href="{{ routes.account_login_url }}"
+        class="site-nav__link text-nav2 tw-uppercase tw-flex tw-items-center tw-gap-2"
+        aria-label="Login"
+      >
+        {%- render 'icon', icon: 'account-2', class: 'tw-w-6 tw-h-6' -%}
+        <span>Log In</span>
+      </a>
+    </li>
+  </ul>
+</section-navigation>

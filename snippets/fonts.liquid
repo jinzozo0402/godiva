@@ -1,4 +1,50 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://use.typekit.net/xdf3owu.css">
+{%- comment -%}
+  Dynamic font import, preload, and @font-face from metaobject web_fonts
+{%- endcomment -%}
+{%- assign preconnect_domains = '' -%}
+{%- for web_font in shop.metaobjects.web_fonts.values -%}
+  {%- if web_font.font_href -%}
+    {%- assign font_domain = web_font.font_href | split: '/' | slice: 2, 1 | first -%}
+    {%- unless preconnect_domains contains font_domain -%}
+      <link rel="preconnect" href="https://{{ font_domain }}">
+      {%- assign preconnect_domains = preconnect_domains | append: ',' | append: font_domain -%}
+    {%- endunless -%}
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="{{- web_font.font_href -}}">
+  {%- endif -%}
+{%- endfor -%}
+
+{%- for web_font in shop.metaobjects.web_fonts.values -%}
+  {%- if web_font.preload -%}
+    {%- assign font_file = web_font.font_file | file_url -%}
+    {%- assign font_file_extension = font_file | split: '.' | last | split: '?' | first -%}
+    <link rel="preload" href="{{- font_file -}}" as="font" type="font/{{- font_file_extension -}}" crossorigin>
+  {%- endif -%}
+{%- endfor -%}
+
+<style>
+  {%- for web_font in shop.metaobjects.web_fonts.values -%}
+    {%- if web_font.preload -%}
+      {%- assign font_file = web_font.font_file | file_url -%}
+      {%- assign font_file_extension = font_file | split: '.' | last | split: '?' | first -%}
+      {%- assign font_format = '' -%}
+      {%- case font_file_extension -%}
+        {%- when 'woff2' -%}{%- assign font_format = 'woff2' -%}
+        {%- when 'woff' -%}{%- assign font_format = 'woff' -%}
+        {%- when 'ttf' -%}{%- assign font_format = 'truetype' -%}
+        {%- when 'otf' -%}{%- assign font_format = 'opentype' -%}
+        {%- when 'svg' -%}{%- assign font_format = 'svg' -%}
+        {%- else -%}{%- assign font_format = font_file_extension -%}
+      {%- endcase -%}
+      @font-face {
+        font-family: '{{- web_font.font_family -}}';
+        src: url('{{- font_file -}}') format('{{- font_format -}}');
+        font-style: {{- web_font.font_style | default: 'normal' }};
+        font-weight: {{- web_font.font_weight -}};
+        font-display: swap;
+        {%- if web_font.unicode_range != blank -%}
+          unicode-range: {{- web_font.unicode_range -}};
+        {%- endif -%}
+      }
+    {%- endif -%}
+  {%- endfor -%}
+</style>

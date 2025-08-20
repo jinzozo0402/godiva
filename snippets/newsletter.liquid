@@ -1,0 +1,70 @@
+{% doc %}
+  Newsletter snippet
+
+  @param {string} class - (optional) The class
+  @param {string} id - (optional) The id
+
+  @example
+  {% render 'newsletter', class: 'footer-section__newsletter' %}
+{% enddoc %}
+
+{%- liquid
+  assign sign_up_text = 'newsletter.sign_up' | t
+  assign thank_you_text = 'newsletter.thank_you' | t
+  assign placeholder_text = 'newsletter.placeholder' | t
+-%}
+
+<div class="newsletter {{ class }}">
+  {%- form 'customer', class: 'newsletter__form' -%}
+    {% capture attrs %}
+      autocorrect="off"
+      autocapitalize="off"
+      autocomplete="email"
+      {% if form.errors %}
+        autofocus
+        aria-invalid="true"
+        aria-describedby="Newsletter__message-error-{{ id }}"
+      {% elsif form.posted_successfully? %}
+        aria-describedby="Newsletter__message-success-{{ id }}"
+      {% endif %}
+    {% endcapture %}
+    <div class="newsletter__input-group tw-relative">
+      {%- render 'input-field',
+        type: 'email',
+        name: 'contact[email]',
+        placeholder: placeholder_text,
+        required: true,
+        class: 'input-field--newsletter text-subtitle2',
+        input_attrs: attrs
+      -%}
+      <button
+        type="submit"
+        class="newsletter__submit tw-absolute tw-right-3 tw-top-1/2 tw-h-4 tw-w-4 -tw-translate-y-1/2 tw-appearance-none tw-border-0 tw-bg-transparent tw-z-10"
+        aria-label="{{- sign_up_text -}}"
+      >
+        {%- render 'icon', icon: 'arrow-right', class: 'tw-w-4 tw-h-4' -%}
+      </button>
+    </div>
+    {%- if form.errors -%}
+      <div
+        id="Newsletter__message-error-{{ id }}"
+        class="newsletter__message newsletter__message--error text-subtitle2 tw-flex tw-items-center tw-gap-2 tw-flex-wrap tw-mt-2"
+        tabindex="-1"
+      >
+        {% render 'icon', icon: 'error', class: 'tw-w-5 tw-h-5' %}
+        {{- form.errors.translated_fields.email | capitalize }}
+        {{- form.errors.messages.email -}}
+      </div>
+    {%- endif -%}
+    {%- if form.posted_successfully? -%}
+      <div
+        id="Newsletter__message-success-{{ id }}"
+        class="newsletter__message newsletter__message--success text-subtitle2 tw-flex tw-items-center tw-gap-2 tw-mt-2"
+        tabindex="-1"
+      >
+        {%- render 'icon', icon: 'check', class: 'tw-w-5 tw-h-5' -%}
+        <p class="newsletter__message-text">{{- thank_you_text }}</p>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+</div>

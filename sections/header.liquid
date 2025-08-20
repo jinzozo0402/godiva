@@ -1,0 +1,103 @@
+{%- render 'header', section: section -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:sections.header.settings.sticky.label",
+      "default": false,
+      "info": "t:sections.header.settings.sticky.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.logo.header"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.image.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.navigation.header"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.navigation.main_menu.label",
+      "default": "main-menu",
+      "info": "t:sections.header.settings.navigation.main_menu.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "t:sections.header.blocks.mega_menu.name",
+      "settings": [
+        {
+          "type": "number",
+          "id": "menu_item_id",
+          "label": "t:sections.header.blocks.mega_menu.settings.menu_item_id.label",
+          "info": "t:sections.header.blocks.mega_menu.settings.menu_item_id.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "t:sections.header.blocks.mega_menu.settings.enabled.label",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "t:sections.header.blocks.mega_menu.settings.image_1.label"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "t:sections.header.blocks.mega_menu.settings.title_1.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext_1",
+          "label": "t:sections.header.blocks.mega_menu.settings.subtext_1.label"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "t:sections.header.blocks.mega_menu.settings.link_1.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "t:sections.header.blocks.mega_menu.settings.image_2.label"
+        },
+        {
+          "type": "text",
+          "id": "title_2",
+          "label": "t:sections.header.blocks.mega_menu.settings.title_2.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext_2",
+          "label": "t:sections.header.blocks.mega_menu.settings.subtext_2.label"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "t:sections.header.blocks.mega_menu.settings.link_2.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.presets.name"
+    }
+  ]
+}
+{% endschema %}

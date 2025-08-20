@@ -1,0 +1,116 @@
+{% doc %}
+  Renders a product card with hover effect (image swap + Add to Cart button).
+
+  @param {object} product - The product object to render.
+  @param {boolean} [show_badges] - Whether to show "Bestseller" and "Sale" badges.
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+
+  @example
+  {% render 'product-card', product: product %}
+  @example
+  {% render 'product-card', product: product, show_badges: false, class: 'tw-mb-10' %}
+{% enddoc %}
+
+{% liquid
+  assign custom_title = product.metafields.custom.custom_title
+  assign subtitle = product.metafields.custom.subtitle
+
+  if product.images.size > 1
+    assign image_class = 'tw-w-full tw-transition-opacity group-hover:md:tw-opacity-0'
+  else
+    assign image_class = 'tw-w-full'
+  endif
+
+  assign add_to_cart_text = 'products.product.add_to_cart' | t
+  assign add_text = 'products.product.add' | t
+  assign sale_text = 'products.product.sale' | t
+  assign bestseller_text = 'products.product.bestseller' | t
+%}
+
+<div class="{{ class | prepend: ' tw-relative'}}">
+  <div class="tw-group tw-relative">
+    <div class="tw-pt-8 md:tw-pt-0 tw-relative tw-bg-secondary-product-gradient">
+      {% if show_badges != false %}
+        <!-- Badges -->
+        <div class="tw-pointer-events-none">
+          {% if product.tags contains 'Bestseller' %}
+            <span class="tw-absolute tw-top-2 md:tw-top-3 tw-left-2 md:tw-left-3 tw-flex tw-bg-primary-warm-gold tw-text-primary-velvet-black text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[1]">
+              {{- bestseller_text -}}
+            </span>
+          {% endif %}
+          {% if product.compare_at_price > product.price %}
+            <span class="tw-absolute tw-top-2 md:tw-top-3 tw-right-2 md:tw-right-3 tw-flex tw-bg-primary-white tw-text-semantic-error text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[1]">
+              {{- sale_text -}}
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+      <a
+        href="{{ product.url }}"
+        class="tw-block tw-relative tw-overflow-hidden"
+      >
+        {{ product.featured_image | image_url: width: 600 | image_tag: class: image_class }}
+
+        {% if product.images.size > 1 %}
+          {{
+            product.images[1]
+            | image_url: width: 600
+            | image_tag:
+              class: 'tw-w-full tw-absolute tw-top-0 tw-left-0 tw-opacity-0 group-hover:md:tw-opacity-100 tw-transition-opacity'
+          }}
+        {% endif %}
+      </a>
+    </div>
+
+    <!-- Add to Cart Button (hover only) -->
+    <form
+      method="post"
+      action="{{ routes.cart_add_url }}"
+      data-theme="dark"
+      class="tw-hidden tw-absolute tw-w-full tw-bottom-0 tw-left-0 lg:tw-flex tw-items-end tw-justify-center tw-py-5 tw-px-4 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity"
+    >
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      {% render 'button', content: add_to_cart_text, type: 'submit', stretch: true %}
+    </form>
+  </div>
+  <!-- Product Info -->
+  <div class="tw-mt-3 md:tw-mt-4">
+    <div class="relative">
+      <h3 class="text-title3 md:text-title1 tw-text-primary-velvet-black tw-uppercase">
+        <a href="{{ product.url }}">{{ custom_title | default: product.title }}</a>
+      </h3>
+      {% if subtitle != blank %}
+        <p class="text-subtitle2 md:text-subtitle1 tw-mt-1 tw-text-neutral-4">{{ subtitle }}</p>
+      {% endif %}
+    </div>
+
+    <div class="relative tw-mt-4 tw-flex tw-flex-col">
+      <!-- Price + Rating -->
+      <div class="tw-w-full tw-flex tw-justify-between tw-items-end tw-gap-3">
+        <div class="tw-flex tw-flex-col md:tw-flex-row tw-items-start md:tw-items-center tw-gap-0.5 md:tw-gap-2">
+          <span class="text-title3 md:text-title1">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="text-title3 md:text-title1 tw-line-through tw-text-neutral-6">
+              {{- product.compare_at_price | money -}}
+            </span>
+          {% endif %}
+        </div>
+
+        <div class="tw-flex tw-items-center">
+          <span class="text-subtitle3 tw-text-neutral-4 tw-bg-secondary-warm-gold-tint-3 tw-rounded-[12px] tw-px-2 tw-py-1 tw-flex tw-items-center">
+            <span class="tw-text-secondary-warm-gold-shade tw-pr-1">★</span> 4.8 | 2.4k
+          </span>
+        </div>
+      </div>
+      <!-- Add to Cart Button (mobile) -->
+      <form
+        method="post"
+        action="{{ routes.cart_add_url }}"
+        class="tw-mt-3 tw-w-full tw-flex lg:tw-hidden tw-items-end tw-justify-center"
+      >
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+        {% render 'button', content: add_text, type: 'submit', stretch: true, size: 'small' %}
+      </form>
+    </div>
+  </div>
+</div>
