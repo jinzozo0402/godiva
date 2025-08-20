@@ -1,0 +1,59 @@
+{% doc %}
+  Cart Add-Ons
+
+  @param {string} class - The class to add to the cart add-ons
+  @param {object} cart_items - The cart items
+
+  @example
+  {%- render 'cart-add-ons', product: product, is_show_atc: true -%}
+{% enddoc %}
+
+{%- if settings.discounted_add_ons_product != blank and settings.discounted_add_ons_product.items.value != blank -%}
+  {%- for item in settings.discounted_add_ons_product.items.value -%}
+    {%- liquid
+      assign variant = item.variant.value
+      assign product_title = item.display_name.value | default: variant.title
+      assign discounted_price = item.discounted_price.value | times: 100 | money
+      assign product_in_cart = cart_items | where: 'id', variant.id
+      assign is_show_atc = true
+
+      if product_in_cart.size > 0
+        assign is_show_atc = false
+      endif
+
+      assign add_to_cart_text = 'cart.general.add_to_cart' | t
+    -%}
+    <cart-add-ons class="cart-add-ons {{ class }}" data-product-id="{{ variant.id }}">
+      <h3 class="cart-add-ons__title text-overline tw-text-neutral-4 tw-uppercase">
+        {{ 'cart.general.card_add_ons' | t }}
+      </h3>
+      <div class="cart-add-ons__products">
+        <div class="cart-add-ons__product">
+          <a href="{{ variant.url }}" class="cart-add-ons__product-link" aria-label="{{- product_title -}}"></a>
+          {%- render 'image-responsive',
+            image: variant.featured_image,
+            wrapper_class: 'cart-add-ons__product-image-wrapper',
+            class: 'cart-add-ons__product-image',
+            aspect_ratio: 'tw-aspect-square',
+            object_fit: 'cover'
+          -%}
+          <div class="cart-add-ons__product-content">
+            <div class="cart-add-ons__product-title text-title3">{{- product_title -}}</div>
+            <div class="cart-add-ons__product-price text-title3">
+              <span class="cart-add-ons__product-price-original">{{ discounted_price -}}</span>
+              <span class="cart-add-ons__product-price-discounted">{{ variant.price | money -}}</span>
+            </div>
+          </div>
+        </div>
+        {%- if variant.available and is_show_atc -%}
+          {%- render 'button',
+            content: add_to_cart_text,
+            class: 'cart-add-ons__product-atc',
+            data_attribute: 'data-atc-btn',
+            type: 'button'
+          -%}
+        {%- endif -%}
+      </div>
+    </cart-add-ons>
+  {%- endfor -%}
+{%- endif -%}

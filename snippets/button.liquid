@@ -20,6 +20,7 @@
   @param {string} [rounded] - Set to "full" for fully rounded button
   @param {boolean} [disabled] - Disabled button
   @param {string} [data_attribute] - Data attribute
+  @param {string} [content_html] - Content HTML
 
   @example
   {% render 'button', content: 'Add to cart', type: 'submit', button_style: 'secondary', stretch: true %}
@@ -119,6 +120,9 @@
 
       {% if icon != blank %}
         {%- render 'icon', icon: icon, class: icon_class -%}
+      {% endif %}
+      {% if content_html != blank %}
+        {{- content_html -}}
       {% endif %}
     </div>
   {%- else -%}

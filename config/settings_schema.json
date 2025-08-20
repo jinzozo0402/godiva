@@ -106,5 +106,34 @@
         "default": "saving"
       }
     ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_cart_notes",
+        "label": "Show Cart Notes",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free Shipping Threshold",
+        "default": 150,
+        "info": "The amount of money in the cart that will trigger the free shipping bar."
+      },
+      {
+        "type": "header",
+        "content": "Discounted Add-Ons Unlocked!"
+      },
+      {
+        "type": "metaobject",
+        "id": "discounted_add_ons_product",
+        "label": "Discounted Add-Ons Product",
+        "info": "Select the products that will be displayed in the discounted add-ons section.",
+        "metaobject_type": "purchase_with_purchase"
+      }
+    ]
   }
 ]

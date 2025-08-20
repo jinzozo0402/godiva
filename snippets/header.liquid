@@ -9,6 +9,24 @@
 
 {%- render '_entry', path: 'sections/header' -%}
 
+{%- liquid
+  assign cart_url = routes.cart_url
+  assign data_cart_toggle = ''
+  if section.settings.enable_cart_drawer
+    assign cart_url = 'javascript:void(0)'
+    assign data_cart_toggle = 'data-cart-toggle'
+  endif
+-%}
+
+{%- capture cart_content_html -%}
+  <span
+    data-cart-count
+    class="tw-absolute tw-right-1 tw-bottom-1 tw-bg-primary-velvet-black tw-text-primary-white tw-text-[10px] tw-border tw-border-solid tw-border-neutral-11 tw-rounded-full tw-size-4 tw-flex tw-items-center tw-justify-center tw-p-0.5"
+  >
+    {{- cart.item_count -}}
+  </span>
+{%- endcapture -%}
+
 {%- capture header_props -%}
   {
     "sticky": {{ section.settings.sticky | json }}
@@ -75,9 +93,10 @@
       </button>
 
       <a
-        href="{{ routes.cart_url }}"
+        href="{{- cart_url -}}"
         class="tw-flex tw-items-center tw-justify-center tw-w-10 tw-p-2 xl:tw-hidden"
         aria-label="Shopping cart"
+        {{ data_cart_toggle }}
       >
         {% render 'icon', icon: 'shopping-bag', class: 'tw-w-6 tw-h-6' %}
       </a>
@@ -92,7 +111,7 @@
 
       {% render 'button',
         button_style: 'tertiary',
-        href: routes.cart_url,
+        href: routes.account_url,
         rounded: 'full',
         class: 'tw-p-2 tw-bg-neutral-11 tw-hidden xl:tw-block hover:tw-bg-neutral-10 disabled:tw-bg-neutral-9',
         icon: 'account-2'
@@ -100,10 +119,12 @@
 
       {% render 'button',
         button_style: 'tertiary',
-        href: routes.cart_url,
+        href: cart_url,
         rounded: 'full',
-        class: 'tw-p-2 tw-bg-neutral-11 tw-hidden xl:tw-block hover:tw-bg-neutral-10 disabled:tw-bg-neutral-9',
-        icon: 'shopping-bag'
+        class: 'tw-relative tw-p-2 tw-bg-neutral-11 tw-hidden tw-no-underline xl:tw-block hover:tw-bg-neutral-10 disabled:tw-bg-neutral-9',
+        icon: 'shopping-bag',
+        data_attribute: data_cart_toggle,
+        content_html: cart_content_html
       %}
     </div>
   </div>

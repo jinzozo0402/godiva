@@ -73,6 +73,10 @@
             "label": "Account for Announcement Bar",
             "info": "Adjust header positioning when announcement bar is present"
           }
+        },
+        "enable_cart_drawer": {
+          "label": "Enable Cart Drawer",
+          "info": "Toggle to show or hide the cart drawer"
         }
       },
       "blocks": {
@@ -582,6 +586,103 @@
             "image": "Image",
             "cta_text": "CTA Text",
             "cta_url": "CTA URL"
+          }
+        }
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart Drawer",
+      "settings": {
+        "empty_logo": {
+          "label": "Empty Logo",
+          "info": "Upload an image for the empty cart"
+        },
+        "empty_url": {
+          "label": "Empty URL",
+          "info": "Enter the URL of the empty cart"
+        },
+        "gift_title": {
+          "label": "Gift Title",
+          "info": "Enter the title of the gift"
+        },
+        "gift_description": {
+          "label": "Gift Description",
+          "info": "Enter the description of the gift"
+        },
+        "gift_cta_text": {
+          "label": "Gift CTA Text",
+          "info": "Enter the text of the gift CTA"
+        },
+        "gift_cta_url": {
+          "label": "Gift CTA URL",
+          "info": "Enter the URL of the gift CTA"
+        }
+      }
+    },
+    "free_shipping_bar": {
+      "name": "Free Shipping Bar",
+      "settings": {
+        "general": {
+          "header": "General Settings"
+        },
+        "enable": {
+          "label": "Enable Free Shipping Bar",
+          "info": "Toggle to show or hide the free shipping bar"
+        },
+        "threshold": {
+          "label": "Free Shipping Threshold",
+          "info": "Minimum order amount required for free shipping",
+          "unit": "USD"
+        }
+      },
+      "presets": {
+        "default": {
+          "name": "Free Shipping Bar"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Main Cart",
+      "settings": {
+        "cta": {
+          "label": "CTA",
+          "cta_label": "CTA Label",
+          "cta_url": "CTA URL"
+        },
+        "empty_url": {
+          "label": "Empty URL",
+          "info": "Enter the URL of the empty cart"
+        },
+        "gift": {
+          "label": "Gift",
+          "gift_background_image": {
+            "label": "Gift Background Image",
+            "info": "Upload an image for the gift"
+          },
+          "gift_title": {
+            "label": "Gift Title",
+            "info": "Enter the title of the gift"
+          },
+          "gift_description": {
+            "label": "Gift Description",
+            "info": "Enter the description of the gift"
+          },
+          "gift_cta_text": {
+            "label": "Gift CTA Text",
+            "info": "Enter the text of the gift CTA"
+          },
+          "gift_cta_url": {
+            "label": "Gift CTA URL",
+            "info": "Enter the URL of the gift CTA"
+          }
+        }
+      },
+      "blocks": {
+        "note": {
+          "name": "Note",
+          "settings": {
+            "note_title": "Note Title",
+            "note_content": "Note Content"
           }
         }
       }

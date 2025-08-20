@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "t:sections.header.name",
@@ -27,21 +36,32 @@
           }
         }
       },
-      "block_order": [
-        "promo_item_1",
-        "promo_item_2",
-        "promo_item_3"
-      ],
+      "block_order": ["promo_item_1", "promo_item_2", "promo_item_3"],
       "settings": {
         "enabled": true,
         "autoplay_speed": 6000,
         "background_color": "#f1bbc0",
-        "text_color": "#000000"
+        "text_color": "#212121"
       }
     },
     "header": {
       "type": "header",
       "blocks": {
+        "mega_menu_BLkb4K": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item_id": 1,
+            "enabled": true,
+            "image_1": "shopify://shop_images/Media.jpg",
+            "title_1": "Shop Mother's Day Cards",
+            "subtext_1": "<p>A special gift for every moment</p>",
+            "link_1": "/",
+            "image_2": "shopify://shop_images/Media-16_9.jpg",
+            "title_2": "Discover Gift Wrapping",
+            "subtext_2": "<p>Complete the moment with ribbon wrapping</p>",
+            "link_2": ""
+          }
+        },
         "mega_menu_UVrDKp": {
           "type": "mega_menu",
           "settings": {
@@ -76,31 +96,26 @@
           "settings": {
             "menu_item_id": 5,
             "enabled": true,
-            "image_1": "shopify://shop_images/Media-16_9.png",
-            "title_1": "",
-            "subtext_1": "",
-            "link_1": "",
-            "image_2": "shopify://shop_images/Media-16_9_1.png",
+            "image_1": "shopify://shop_images/Media-16_9_29bd1405-29a1-4aa9-85cb-ec2c504cb4f0.png",
+            "title_1": "Find in Stores",
+            "subtext_1": "<p>Discover delicious chocolates in the chocolate aisle</p>",
+            "link_1": "/",
             "title_2": "",
             "subtext_2": "",
             "link_2": ""
           }
         }
       },
-      "block_order": [
-        "mega_menu_UVrDKp",
-        "mega_menu_BDgFbV",
-        "mega_menu_a3PVLk"
-      ],
+      "block_order": ["mega_menu_BLkb4K", "mega_menu_UVrDKp", "mega_menu_BDgFbV", "mega_menu_a3PVLk"],
       "settings": {
         "sticky": true,
         "logo": "shopify://shop_images/godiva-new.png",
         "menu": "main-menu"
       }
+    },
+    "cart_drawer": {
+      "type": "cart-drawer"
     }
   },
-  "order": [
-    "promobar",
-    "header"
-  ]
+  "order": ["promobar", "header", "cart_drawer"]
 }

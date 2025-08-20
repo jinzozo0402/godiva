@@ -167,8 +167,10 @@
     "skip_to_content": "Skip to content",
     "menu": "Menu",
     "close": "Close",
-    "open": "Open"
+    "open": "Open",
+    "close_cart": "Close cart"
   },
+
   "products": {
     "product": {
       "add_to_cart": "Add to cart",
@@ -197,5 +199,63 @@
     "sign_up": "Sign up",
     "thank_you": "Thank you for signing up!",
     "placeholder": "Your Email Address"
+  },
+  "cart": {
+    "general": {
+      "title": "Cart",
+      "items": "Items",
+      "order_summary": "Order Summary",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "checkout": "Checkout",
+      "view_cart": "View Cart",
+      "continue_shopping": "Continue Shopping",
+      "empty_title": "Your cart is empty",
+      "empty_message": "Your shopping cart is craving a treat! Add something delicious now.",
+      "remove_item": "Remove item",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "quantity": "Quantity",
+      "discounts": "Discounts",
+      "taxes_included": "Taxes included",
+      "note": "Order notes",
+      "note_placeholder": "How can we help you? We'll note this in your cart.",
+      "empty_button": "Shop All Chocolate",
+      "free_shipping": "Free shipping!",
+      "free_shipping_remaining_html": "You are {{ remaining_amount }} away from free shipping",
+      "card_add_ons": "Discounted Add-Ons Unlocked!",
+      "add_to_cart": "Add to cart"
+    }
+  },
+  "templates": {
+    "cart": {
+      "cart_heading": "Cart",
+      "summary": "Order Summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "taxes": "Incl. Taxes",
+      "calculated_at_checkout": "Calculated at checkout",
+      "total": "Total",
+      "items": "items",
+      "checkout": "Login to Checkout",
+      "checkout_as_guest": "Checkout as Guest",
+      "price": "Price",
+      "quantity": "QTY"
+    }
+  },
+  "customer": {
+    "account_login": {
+      "email": "Email Address",
+      "password": "Password",
+      "login": "Login",
+      "forgot_password": "Forgot Password?",
+      "remember_me": "Remember Me"
+    },
+    "recover_password": {
+      "title": "Forgot Password",
+      "reset_password": "Reset Password",
+      "cancel": "Cancel",
+      "success": "We've sent you an email with a link to update your password."
+    }
   }
 }

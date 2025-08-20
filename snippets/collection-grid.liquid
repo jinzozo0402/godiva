@@ -26,7 +26,7 @@
       assign current_index = forloop.index0
 
       for promo_block in promo_blocks
-        assign promo_position = promo_block.settings.position | default: 0
+        assign promo_position = promo_block.settings.position | plus: 0 | default: 0
         assign position_key = promo_position | append: ','
 
         if promo_position == current_index and promo_position < product_size
@@ -44,7 +44,7 @@
   {%- comment -%} Second pass: Render remaining promo cards that couldn't be placed {%- endcomment -%}
   {%- for promo_block in promo_blocks -%}
     {%- liquid
-      assign promo_position = promo_block.settings.position | default: 0
+      assign promo_position = promo_block.settings.position | plus: 0 | default: 0
       assign position_key = promo_position | append: ','
 
       if promo_position >= product_size

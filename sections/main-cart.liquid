@@ -1,0 +1,317 @@
+{%- render '_entry', path: 'sections/main-cart' -%}
+
+{%- liquid
+  assign section_id = 'main-cart-' | append: section.id
+  assign cart_heading = 'templates.cart.cart_heading' | t
+  assign cart_summary = 'templates.cart.summary' | t
+  assign subtotal = 'templates.cart.subtotal' | t
+  assign shipping = 'templates.cart.shipping' | t
+  assign taxes = 'templates.cart.taxes' | t
+  assign calculated_at_checkout = 'templates.cart.calculated_at_checkout' | t
+  assign total = 'templates.cart.total' | t
+  assign checkout_label = 'templates.cart.checkout' | t
+  assign checkout_as_guest_label = 'templates.cart.checkout_as_guest' | t
+
+  assign cta_url = section.settings.cta_url
+  assign cta_label = section.settings.cta_label
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+<main-cart
+  id="{{ section_id }}"
+  class="main-cart spacing-block-general"
+  data-section-id="{{ section.id }}"
+  data-cart-count="{{ cart.item_count }}"
+>
+  <div class="h-stack main-cart__container{% if cart.empty? %} tw-container main-cart__container--empty{% endif %}">
+    <div class="main-cart__heading-wrapper{% unless cart.empty? %} tw-container lg:tw-hidden{% endunless %}">
+      <h2 class="main-cart__heading tw-uppercase text-t2">{{- cart_heading -}}</h2>
+    </div>
+    {%- if cart.empty? -%}
+      <div class="main-cart__empty tw-pt-8 tw-mt-6 tw-border-t tw-border-solid tw-border-neutral-8 lg:tw-mt-8">
+        <p class="main-cart__empty-message text-body1 tw-mb-8">{{ 'cart.general.empty_message' | t }}</p>
+        {%- if cta_label != blank and cta_url != blank -%}
+          {%- render 'button',
+            content: cta_label,
+            href: cta_url,
+            class: 'main-cart__cta-button',
+            button_style: 'secondary',
+            size: 'small',
+            icon_left: true
+          -%}
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="main-cart__form">
+        <div class="main-cart__content">
+          <div class="main-cart__summary tw-bg-primary-white tw-px-5 tw-pt-8 tw-pb-12 lg:tw-px-8">
+            <h3 class="main-cart__summary-title text-title1 tw-uppercase tw-mb-6">{{- cart_summary -}}</h3>
+            {%- render 'free-shipping-bar' -%}
+            <div class="main-cart__subtotal tw-flex tw-flex-row tw-justify-between tw-mt-6">
+              <span class="main-cart__subtotal-label text-t6 tw-uppercase">
+                {{- subtotal }} ({{ cart.item_count }}
+                {{ 'cart.general.items' | t }})</span
+              >
+              <span class="main-cart__subtotal-value text-subtitle1-alt">{{ cart.items_subtotal_price | money }}</span>
+            </div>
+            <div class="main-cart__shipping tw-flex tw-flex-row tw-justify-between tw-my-2">
+              <span class="main-cart__shipping-label text-t6 tw-uppercase">
+                {{- shipping }}
+              </span>
+              <span class="main-cart__shipping-value text-subtitle1-alt">{{- calculated_at_checkout -}}</span>
+            </div>
+            <div class="main-cart__taxes tw-flex tw-flex-row tw-justify-between">
+              <span class="main-cart__taxes-label text-t6 tw-uppercase">
+                {{- taxes }}
+              </span>
+              <span class="main-cart__taxes-value text-subtitle1-alt">{{- calculated_at_checkout -}}</span>
+            </div>
+            <div class="main-cart__total text-t3 tw-uppercase tw-flex tw-flex-row tw-justify-between tw-mt-12 tw-pt-6 tw-border-t tw-border-solid tw-border-neutral-8 lg:tw-mt-16">
+              <span class="main-cart__total-label">{{- total -}}</span>
+              <span class="main-cart__total-value">{{ cart.total_price | money }}</span>
+            </div>
+            <div class="main-cart__footer-desktop-content tw-hidden lg:tw-flex tw-flex-col tw-gap-4 tw-mt-8">
+              {%- render 'button',
+                content: checkout_label,
+                href: routes.account_login_url,
+                class: 'main-cart__checkout-button tw-w-full'
+              -%}
+              {%- render 'button',
+                content: checkout_as_guest_label,
+                name: 'checkout',
+                type: 'submit',
+                button_style: 'secondary',
+                class: 'main-cart__checkout-as-guest-button tw-w-full'
+              -%}
+            </div>
+          </div>
+          <div class="main-cart__items-wrapper">
+            <div class="main-cart__heading-wrapper tw-hidden lg:tw-block tw-border-b tw-border-solid tw-border-neutral-8">
+              <h2 class="main-cart__heading tw-uppercase text-t2 tw-mb-1">{{- cart_heading -}}</h2>
+              <ul class="main-cart__heading-list tw-flex tw-flex-row tw-justify-end tw-mb-2">
+                <li></li>
+                <li class="text-overline tw-uppercase tw-text-neutral-6 tw-min-w-16 tw-mr-4 tw-text-center">
+                  {{- 'templates.cart.price' | t -}}
+                </li>
+                <li class="text-overline tw-uppercase tw-text-neutral-6 tw-w-[128px] tw-mr-8 tw-text-center">
+                  {{- 'templates.cart.quantity' | t -}}
+                </li>
+                <li class="text-overline tw-uppercase tw-text-neutral-6 tw-w-[116px]">
+                  {{- 'templates.cart.subtotal' | t -}}
+                </li>
+              </ul>
+            </div>
+            <div class="h-stack main-cart__items">
+              {%- for item in cart.items -%}
+                {%- render 'cart-item', item: item -%}
+              {%- endfor -%}
+            </div>
+
+            {%- render 'cart-add-ons', cart_items: cart.items, class: 'cart-add-ons--cart-template' -%}
+
+            {%- if section.blocks.size > 0 -%}
+              <ul class="main-cart__blocks tw-mt-6">
+                {%- for block in section.blocks -%}
+                  <li class="main-cart__block-item">
+                    <h4 class="main-cart__block-item-title text-title3">{{- block.settings.note_title -}}</h4>
+                    <div class="main-cart__block-item-content text-subtitle2">
+                      {{- block.settings.note_content -}}
+                    </div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            {%- if section.settings.gift_background_image != blank -%}
+              <div class="main-cart__gift tw-my-12 lg:tw-my-[72px]">
+                {%- if section.settings.gift_background_image != blank -%}
+                  {%- render 'image-responsive',
+                    image: section.settings.gift_background_image,
+                    class: 'main-cart__gift-image',
+                    wrapper_class: 'main-cart__gift-image-wrapper',
+                    aspect_ratio: 'tw-aspect-[335/168] lg:tw-aspect-[760/168]',
+                    object_fit: 'cover'
+                  -%}
+                {%- endif -%}
+                <div class="main-cart__gift-content">
+                  {%- if section.settings.gift_title != blank -%}
+                    <h3 class="main-cart__gift-title text-t3">{{- section.settings.gift_title | newline_to_br -}}</h3>
+                  {%- endif -%}
+                  {%- if section.settings.gift_description != blank -%}
+                    <div class="main-cart__gift-description text-subtitle2">
+                      {{- section.settings.gift_description | newline_to_br -}}
+                    </div>
+                  {%- endif -%}
+                  {%- if section.settings.gift_cta_text != blank -%}
+                    {%- render 'button',
+                      content: section.settings.gift_cta_text,
+                      type: 'submit',
+                      name: 'view_custom_gift_cards',
+                      class: 'main-cart__gift-cta-button card-isle-button',
+                      size: 'small',
+                      icon: 'maximize'
+                    -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+            {%- if cta_label != blank and cta_url != blank -%}
+              {%- render 'button',
+                content: cta_label,
+                href: cta_url,
+                class: 'main-cart__cta-button',
+                button_style: 'secondary',
+                size: 'small',
+                icon_left: true
+              -%}
+            {%- endif -%}
+          </div>
+        </div>
+
+        <form
+          action="{{ routes.cart_url }}"
+          method="post"
+          data-form
+          novalidate
+          class="main-cart__footer-mobile tw-container tw-sticky tw-bottom-0 tw-left-0 tw-z-10 tw-w-full tw-bg-primary-white tw-mx-auto tw-py-4 tw-shadow-[0_0_8px_0_rgba(10,10,10,0.12)] lg:tw-hidden"
+        >
+          <div class="main-cart__footer-mobile-content tw-flex tw-flex-col tw-gap-4">
+            <div class="main-cart__total text-t3 tw-uppercase tw-flex tw-flex-row tw-justify-between">
+              <span class="main-cart__total-label">{{- total -}}</span>
+              <span class="main-cart__total-value">{{ cart.total_price | money }}</span>
+            </div>
+            {%- render 'button',
+              content: checkout_label,
+              href: routes.account_login_url,
+              class: 'main-cart__checkout-button tw-w-full'
+            -%}
+            {%- render 'button',
+              content: checkout_as_guest_label,
+              name: 'checkout',
+              type: 'submit',
+              button_style: 'secondary',
+              class: 'main-cart__checkout-as-guest-button tw-w-full'
+            -%}
+          </div>
+        </form>
+      </div>
+    {%- endif -%}
+  </div>
+</main-cart>
+
+{%- render 'card-isle' -%}
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.main_cart.settings.cta.cta_label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "t:sections.main_cart.settings.cta.cta_url"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_cart.settings.gift.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "gift_background_image",
+      "label": "t:sections.main_cart.settings.gift.gift_background_image.label",
+      "info": "t:sections.main_cart.settings.gift.gift_background_image.info"
+    },
+    {
+      "type": "textarea",
+      "id": "gift_title",
+      "label": "t:sections.main_cart.settings.gift.gift_title.label",
+      "info": "t:sections.main_cart.settings.gift.gift_title.info"
+    },
+    {
+      "type": "textarea",
+      "id": "gift_description",
+      "label": "t:sections.main_cart.settings.gift.gift_description.label",
+      "info": "t:sections.main_cart.settings.gift.gift_description.info"
+    },
+    {
+      "type": "text",
+      "id": "gift_cta_text",
+      "label": "t:sections.main_cart.settings.gift.gift_cta_text.label",
+      "info": "t:sections.main_cart.settings.gift.gift_cta_text.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "note",
+      "name": "t:sections.main_cart.blocks.note.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "note_title",
+          "label": "t:sections.main_cart.blocks.note.settings.note_title"
+        },
+        {
+          "type": "textarea",
+          "id": "note_content",
+          "label": "t:sections.main_cart.blocks.note.settings.note_content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

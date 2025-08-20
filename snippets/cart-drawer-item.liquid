@@ -1,0 +1,77 @@
+{% doc %}
+  Cart Drawer Item
+
+  @param item - : object - The item object
+{% enddoc %}
+
+<div
+  class="cart-drawer-item line-item"
+  data-cart-item
+  data-line-item-key="{{ item.key }}"
+  data-id="{{ item.variant.id }}"
+>
+  <div class="cart-drawer-item__image-container">
+    <a href="{{ item.url }}" class="cart-drawer-item__link" aria-label="{{ item.title }}"></a>
+    {%- if item.image -%}
+      {%- render 'image-responsive',
+        image: item.image,
+        wrapper_class: 'cart-drawer-item__image-wrapper',
+        class: 'cart-drawer-item__image',
+        aspect_ratio: 'tw-aspect-square',
+        object_fit: 'cover'
+      -%}
+    {%- else -%}
+      {{- 'product-1' | placeholder_svg_tag: 'cart-drawer-item__image tw-w-[96px] tw-h-[96px]' -}}
+    {%- endif -%}
+  </div>
+
+  <div class="cart-drawer-item__content">
+    <div class="cart-drawer-item__details">
+      <h3 class="cart-drawer-item__title text-title3">
+        <a href="{{ item.url }}">
+          {{- item.title -}}
+        </a>
+      </h3>
+      {%- if item.properties.size > 0 -%}
+        <div class="cart-drawer-item__properties tw-mt-2">
+          {%- for property in item.properties -%}
+            {%- unless property.first == '_' -%}
+              <p class="text-body2">{{ property.first }}: {{ property.last }}</p>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer-item__actions">
+      {%- render 'number-field',
+        class: 'cart-drawer-item__quantity-input',
+        name: 'updates[]',
+        id: item.id,
+        min: 0,
+        max: item.product.max_quantity,
+        value: item.quantity
+      -%}
+
+      <div class="cart-drawer-item__price text-title3">
+        <span class="cart-drawer-item__price-current">
+          {{ item.price | money }}
+        </span>
+        {%- if item.variant.compare_at_price > item.price -%}
+          <span class="cart-drawer-item__price-original">
+            {{ item.variant.compare_at_price | money }}
+          </span>
+        {%- endif -%}
+      </div>
+      <button
+        type="button"
+        class="cart-drawer-item__remove"
+        data-cart-remove
+        data-line-item-key="{{ item.key }}"
+        aria-label="{{ 'cart.general.remove_item' | t }}"
+      >
+        {% render 'icon', icon: 'delete', class: 'tw-w-6 tw-h-6' %}
+      </button>
+    </div>
+  </div>
+</div>

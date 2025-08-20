@@ -1,0 +1,17 @@
+{% doc %}
+  Cart Footer
+{% enddoc %}
+
+{%- assign view_cart_text = 'cart.general.view_cart' | t -%}
+
+<div class="cart-drawer-footer tw-pt-6 tw-border-t tw-border-solid tw-border-neutral-8 tw-flex-shrink-0">
+  <div class="cart-drawer-footer__total text-title1 tw-uppercase tw-flex tw-justify-between tw-items-center">
+    <span>{{ 'cart.general.total' | t }}</span>
+    <span data-cart-total>
+      {{ cart.total_price | money }}
+    </span>
+  </div>
+  <div class="cart-drawer-footer__actions tw-mt-6">
+    {%- render 'button', content: view_cart_text, href: routes.cart_url, class: 'tw-w-full' -%}
+  </div>
+</div>

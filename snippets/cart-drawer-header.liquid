@@ -1,0 +1,19 @@
+{% doc %}
+  Cart Header
+{% enddoc %}
+
+<div class="tw-flex tw-flex-row tw-items-center tw-justify-between">
+  <h2 class="text-t3 tw-uppercase tw-flex tw-flex-row tw-items-center tw-gap-2">
+    {{ 'cart.general.title' | t }}
+    <span class="cart-drawer-header__count" data-cart-count>({{ cart.item_count }})</span>
+  </h2>
+
+  <button
+    type="button"
+    class="cart-drawer-header__close"
+    data-cart-close
+    aria-label="{{ 'accessibility.close_cart' | t }}"
+  >
+    {%- render 'icon', icon: 'close', class: 'tw-w-6 tw-h-6' -%}
+  </button>
+</div>

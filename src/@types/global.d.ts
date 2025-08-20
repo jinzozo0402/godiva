@@ -34,6 +34,9 @@ interface Window {
     sentryDsn: string
     customApiBaseUrl: string
   }
+
+  // Card Isle third-party integration
+  initiate_card_isle_widget?: (reinit?: boolean) => void
 }
 
 interface CustomEventParams {

@@ -25,7 +25,7 @@
 }
 
 .accordion-side-image__content-title {
-  @apply tw-flex tw-items-center tw-justify-between tw-uppercase tw-text-neutral-5;
+  @apply tw-flex tw-cursor-pointer tw-items-center tw-justify-between tw-uppercase tw-text-neutral-5;
 
   .is-active & {
     @apply tw-text-primary-velvet-black;

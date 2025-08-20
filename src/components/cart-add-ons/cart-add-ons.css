@@ -1,0 +1,73 @@
+.cart-add-ons {
+  @apply tw-relative tw-flex tw-flex-col tw-gap-4 tw-bg-secondary-warm-gold-tint-3 tw-p-4;
+
+  &.cart-add-ons--cart-template {
+    @apply tw-border-b tw-border-solid tw-border-neutral-8 tw-py-8;
+
+    @screen lg {
+      @apply tw-gap-3 tw-px-4;
+    }
+  }
+}
+
+.cart-add-ons__title {
+  @apply tw-uppercase tw-text-neutral-4;
+}
+
+.cart-add-ons__product {
+  @apply tw-relative tw-flex tw-flex-row tw-items-start tw-gap-4;
+
+  .cart-add-ons--cart-template & {
+    @screen lg {
+      @apply tw-w-full tw-flex-row tw-items-center;
+    }
+  }
+}
+
+.cart-add-ons__product-link {
+  @apply tw-absolute tw-inset-0 tw-z-10 tw-size-full;
+}
+
+.cart-add-ons__product-image-wrapper {
+  @apply tw-size-[96px] tw-flex-shrink-0;
+}
+
+.cart-add-ons__product-content {
+  .cart-add-ons--cart-template & {
+    @screen lg {
+      @apply tw-flex tw-w-full tw-flex-row tw-gap-8;
+    }
+  }
+}
+
+.cart-add-ons__product-title {
+  @apply tw-mb-2 tw-uppercase;
+
+  .cart-add-ons--cart-template & {
+    @screen lg {
+      @apply tw-mb-0 tw-w-full tw-flex-grow;
+    }
+  }
+}
+
+.cart-add-ons__product-price-discounted {
+  @apply tw-text-neutral-6 tw-line-through;
+}
+
+.cart-add-ons__product-atc {
+  @apply tw-mt-4 tw-w-full;
+
+  .cart-add-ons--cart-template & {
+    @screen lg {
+      @apply tw-mt-0 tw-h-fit tw-w-[190px] tw-flex-shrink-0;
+    }
+  }
+}
+
+.cart-add-ons__products {
+  .cart-add-ons--cart-template & {
+    @screen lg {
+      @apply tw-flex tw-flex-row tw-items-center tw-gap-8;
+    }
+  }
+}

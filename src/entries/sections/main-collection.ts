@@ -1,2 +1,3 @@
 import '#components/checkbox-field'
-import '#components/main-collection/index.ts'
+import '#components/main-collection'
+import '#components/product-card'

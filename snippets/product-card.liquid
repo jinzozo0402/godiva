@@ -20,17 +20,35 @@
     assign image_wrapper_class = 'tw-transition-opacity group-hover:md:tw-opacity-0 product-card__image-primary-wrapper'
   endif
 
-  assign add_to_cart_text = 'products.product.add_to_cart' | t
-  assign add_text = 'products.product.add' | t
   assign sale_text = 'products.product.sale' | t
   assign bestseller_text = 'products.product.bestseller' | t
   assign badge_available = false
   if product.tags contains 'Bestseller' or product.compare_at_price > product.price
     assign badge_available = true
   endif
+
+  assign add_text = 'products.product.add' | t
+  assign add_to_cart_text = 'products.product.add_to_cart' | t
+
+  if product.available == false
+    assign add_text = 'products.product.sold_out' | t
+    assign add_to_cart_text = 'products.product.sold_out' | t
+  endif
 %}
 
-<div class="{{ class | prepend: 'tw-relative '}} tw-flex tw-flex-col" {{ attributes }}>
+{% capture atc_attrs %}
+  {% if product.selected_or_first_available_variant.available == false
+    or product.selected_or_first_available_variant == null
+  %}
+    disabled
+  {% endif %}
+{% endcapture %}
+
+<product-card
+  class="{{ class | prepend: 'tw-relative '}} tw-flex tw-flex-col"
+  {{ attributes }}
+  data-product-available="{{ product.available | json }}"
+>
   <div class="tw-group tw-relative">
     <div class="{% if show_badges != false and badge_available %}tw-pt-8{% endif %} md:tw-pt-0 tw-relative tw-bg-secondary-product-gradient">
       {% if show_badges != false and badge_available %}
@@ -84,9 +102,10 @@
       action="{{ routes.cart_add_url }}"
       data-theme="dark"
       class="tw-hidden tw-absolute tw-w-full tw-bottom-0 tw-left-0 lg:tw-flex tw-items-end tw-justify-center tw-py-5 tw-px-4 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity product-card__form"
+      data-product-card-form
     >
       <input type="hidden" name="id" value="{{ product.variants.first.id }}">
-      {% render 'button', content: add_to_cart_text, type: 'submit', stretch: true %}
+      {% render 'button', content: add_to_cart_text, type: 'submit', stretch: true, data_attribute: atc_attrs %}
     </form>
   </div>
   <!-- Product Info -->
@@ -123,10 +142,17 @@
         method="post"
         action="{{ routes.cart_add_url }}"
         class="tw-mt-3 tw-w-full tw-flex lg:tw-hidden tw-items-end tw-justify-center"
+        data-product-card-form
       >
         <input type="hidden" name="id" value="{{ product.variants.first.id }}">
-        {% render 'button', content: add_text, type: 'submit', stretch: true, size: 'small' %}
+        {% render 'button',
+          content: add_text,
+          type: 'submit',
+          stretch: true,
+          size: 'small',
+          data_attribute: atc_attrs
+        %}
       </form>
     </div>
   </div>
-</div>
+</product-card>

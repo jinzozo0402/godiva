@@ -1,0 +1,28 @@
+{%- doc -%}
+  Free Shipping Bar
+
+  @example {% render 'free-shipping-bar' %}
+{%- enddoc -%}
+
+{%- if settings.free_shipping_threshold != blank -%}
+  {%- liquid
+    assign free_shipping_threshold = settings.free_shipping_threshold | times: 100.0
+    assign remaining_amount = free_shipping_threshold | minus: cart.total_price | money_without_trailing_zeros
+    if cart.total_price >= free_shipping_threshold
+      assign free_shipping_message = 'cart.general.free_shipping' | t
+    else
+      assign free_shipping_message = 'cart.general.free_shipping_remaining_html' | t: remaining_amount: remaining_amount
+    endif
+    assign progress_width = cart.total_price | times: 1.0 | divided_by: free_shipping_threshold | times: 100.0
+  -%}
+
+  <div class="free-shipping-bar tw-flex-shrink-0">
+    <div class="free-shipping-bar__bar tw-relative tw-w-full tw-h-1 tw-bg-neutral-9 tw-overflow-hidden">
+      <span
+        class="free-shipping-bar__bar-progress tw-absolute tw-left-0 tw-top-0 tw-h-full tw-bg-primary-warm-gold"
+        style="width: {{ progress_width }}%"
+      ></span>
+    </div>
+    <h4 class="free-shipping-bar__message text-subtitle3 tw-mt-4 tw-text-neutral-4">{{- free_shipping_message -}}</h4>
+  </div>
+{%- endif -%}
