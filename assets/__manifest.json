@@ -1,0 +1,738 @@
+{
+  "___asset-a11y.css": {
+    "file": "__asset-a11y.css",
+    "src": "___asset-a11y.css"
+  },
+  "___asset-cart-add-ons.css": {
+    "file": "__asset-cart-add-ons.css",
+    "src": "___asset-cart-add-ons.css"
+  },
+  "___asset-choice-field.css": {
+    "file": "__asset-choice-field.css",
+    "src": "___asset-choice-field.css"
+  },
+  "___asset-effect-fade.css": {
+    "file": "__asset-effect-fade.css",
+    "src": "___asset-effect-fade.css"
+  },
+  "___asset-input-field.css": {
+    "file": "__asset-input-field.css",
+    "src": "___asset-input-field.css"
+  },
+  "___asset-navigation.css": {
+    "file": "__asset-navigation.css",
+    "src": "___asset-navigation.css"
+  },
+  "___asset-number-field.css": {
+    "file": "__asset-number-field.css",
+    "src": "___asset-number-field.css"
+  },
+  "___asset-pagination.css": {
+    "file": "__asset-pagination.css",
+    "src": "___asset-pagination.css"
+  },
+  "___asset-pagination2.css": {
+    "file": "__asset-pagination2.css",
+    "src": "___asset-pagination2.css"
+  },
+  "___chunk-a11y.js": {
+    "file": "__chunk-a11y.js",
+    "name": "a11y",
+    "css": [
+      "__asset-a11y.css"
+    ]
+  },
+  "___chunk-autoplay.js": {
+    "file": "__chunk-autoplay.js",
+    "name": "autoplay",
+    "imports": [
+      "___chunk-a11y.js"
+    ]
+  },
+  "___chunk-build-component.js": {
+    "file": "__chunk-build-component.js",
+    "name": "build-component",
+    "imports": [
+      "___chunk-lodash.js"
+    ]
+  },
+  "___chunk-cart-add-ons.module.js": {
+    "file": "__chunk-cart-add-ons.module.js",
+    "name": "cart-add-ons.module",
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-product-form.js"
+    ],
+    "css": [
+      "__asset-cart-add-ons.css"
+    ]
+  },
+  "___chunk-create-element-if-not-defined.js": {
+    "file": "__chunk-create-element-if-not-defined.js",
+    "name": "create-element-if-not-defined",
+    "imports": [
+      "___chunk-a11y.js"
+    ]
+  },
+  "___chunk-effect-fade.js": {
+    "file": "__chunk-effect-fade.js",
+    "name": "effect-fade",
+    "imports": [
+      "___chunk-a11y.js"
+    ],
+    "css": [
+      "__asset-effect-fade.css"
+    ]
+  },
+  "___chunk-header.utils.js": {
+    "file": "__chunk-header.utils.js",
+    "name": "header.utils",
+    "imports": [
+      "___chunk-lodash.js"
+    ]
+  },
+  "___chunk-input-field.module.js": {
+    "file": "__chunk-input-field.module.js",
+    "name": "input-field.module",
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-input-field.css"
+    ]
+  },
+  "___chunk-lodash.js": {
+    "file": "__chunk-lodash.js",
+    "name": "lodash"
+  },
+  "___chunk-navigation2.js": {
+    "file": "__chunk-navigation2.js",
+    "name": "navigation",
+    "imports": [
+      "___chunk-create-element-if-not-defined.js",
+      "___chunk-a11y.js"
+    ]
+  },
+  "___chunk-number-field.module.js": {
+    "file": "__chunk-number-field.module.js",
+    "name": "number-field.module",
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-number-field.css"
+    ]
+  },
+  "___chunk-pagination2.js": {
+    "file": "__chunk-pagination2.js",
+    "name": "pagination",
+    "imports": [
+      "___chunk-a11y.js",
+      "___chunk-create-element-if-not-defined.js"
+    ]
+  },
+  "___chunk-pagination3.js": {
+    "file": "__chunk-pagination3.js",
+    "name": "pagination",
+    "css": [
+      "__asset-pagination2.css"
+    ]
+  },
+  "___chunk-product-card.module.js": {
+    "file": "__chunk-product-card.module.js",
+    "name": "product-card.module",
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-product-form.js",
+      "___chunk-build-component.js"
+    ]
+  },
+  "___chunk-product-form.js": {
+    "file": "__chunk-product-form.js",
+    "name": "product-form"
+  },
+  "___chunk-search-nav.utils.js": {
+    "file": "__chunk-search-nav.utils.js",
+    "name": "search-nav.utils"
+  },
+  "src/entries/card-isle.ts": {
+    "file": "__entry-card-isle.js",
+    "name": "card-isle",
+    "src": "src/entries/card-isle.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js"
+    ]
+  },
+  "src/entries/sections/accordion-side-image.ts": {
+    "file": "__entry-sections_accordion-side-image.js",
+    "name": "sections_accordion-side-image",
+    "src": "src/entries/sections/accordion-side-image.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-sections_accordion-side-image.css"
+    ]
+  },
+  "src/entries/sections/account-activate-account.ts": {
+    "file": "__entry-sections_account-activate-account.js",
+    "name": "sections_account-activate-account",
+    "src": "src/entries/sections/account-activate-account.ts",
+    "isEntry": true,
+    "imports": [
+      "src/entries/sections/account-reset-password.ts"
+    ]
+  },
+  "src/entries/sections/account-login.ts": {
+    "file": "__entry-sections_account-login.js",
+    "name": "sections_account-login",
+    "src": "src/entries/sections/account-login.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "src/entries/sections/account-reset-password.ts"
+    ],
+    "css": [
+      "__asset-choice-field.css"
+    ]
+  },
+  "src/entries/sections/account-register.ts": {
+    "file": "__entry-sections_account-register.js",
+    "name": "sections_account-register",
+    "src": "src/entries/sections/account-register.ts",
+    "isEntry": true,
+    "imports": [
+      "src/entries/sections/account-reset-password.ts"
+    ],
+    "css": [
+      "__asset-choice-field.css"
+    ]
+  },
+  "src/entries/sections/account-reset-password.ts": {
+    "file": "__entry-sections_account-reset-password.js",
+    "name": "sections_account-reset-password",
+    "src": "src/entries/sections/account-reset-password.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_account-reset-password.css"
+    ]
+  },
+  "src/entries/sections/card-chocolate.ts": {
+    "file": "__entry-sections_card-chocolate.js",
+    "name": "sections_card-chocolate",
+    "src": "src/entries/sections/card-chocolate.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_card-chocolate.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/card-text-link.ts": {
+    "file": "__entry-sections_card-text-link.js",
+    "name": "sections_card-text-link",
+    "src": "src/entries/sections/card-text-link.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_card-text-link.css"
+    ]
+  },
+  "src/entries/sections/cart-drawer.ts": {
+    "file": "__entry-sections_cart-drawer.js",
+    "name": "sections_cart-drawer",
+    "src": "src/entries/sections/cart-drawer.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-cart-add-ons.module.js",
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-number-field.module.js",
+      "___chunk-product-form.js"
+    ],
+    "css": [
+      "__asset-sections_cart-drawer.css"
+    ]
+  },
+  "src/entries/sections/content-chef-profile.ts": {
+    "file": "__entry-sections_content-chef-profile.js",
+    "name": "sections_content-chef-profile",
+    "src": "src/entries/sections/content-chef-profile.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-autoplay.js",
+      "___chunk-effect-fade.js"
+    ],
+    "css": [
+      "__asset-sections_content-chef-profile.css"
+    ]
+  },
+  "src/entries/sections/content-chocolates.ts": {
+    "file": "__entry-sections_content-chocolates.js",
+    "name": "sections_content-chocolates",
+    "src": "src/entries/sections/content-chocolates.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_content-chocolates.css"
+    ]
+  },
+  "src/entries/sections/content-mosaic.ts": {
+    "file": "__entry-sections_content-mosaic.js",
+    "name": "sections_content-mosaic",
+    "src": "src/entries/sections/content-mosaic.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_content-mosaic.css"
+    ]
+  },
+  "src/entries/sections/content-recipe.ts": {
+    "file": "__entry-sections_content-recipe.js",
+    "name": "sections_content-recipe",
+    "src": "src/entries/sections/content-recipe.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_content-recipe.css"
+    ]
+  },
+  "src/entries/sections/content-slideshow.ts": {
+    "file": "__entry-sections_content-slideshow.js",
+    "name": "sections_content-slideshow",
+    "src": "src/entries/sections/content-slideshow.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-pagination2.js",
+      "___chunk-autoplay.js",
+      "___chunk-effect-fade.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_content-slideshow.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/content-text-image-column.ts": {
+    "file": "__entry-sections_content-text-image-column.js",
+    "name": "sections_content-text-image-column",
+    "src": "src/entries/sections/content-text-image-column.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_content-text-image-column.css"
+    ]
+  },
+  "src/entries/sections/example-api-playground.ts": {
+    "file": "__entry-sections_example-api-playground.js",
+    "name": "sections_example-api-playground",
+    "src": "src/entries/sections/example-api-playground.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ]
+  },
+  "src/entries/sections/example-counter.ts": {
+    "file": "__entry-sections_example-counter.js",
+    "name": "sections_example-counter",
+    "src": "src/entries/sections/example-counter.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-sections_example-counter.css"
+    ]
+  },
+  "src/entries/sections/footer.ts": {
+    "file": "__entry-sections_footer.js",
+    "name": "sections_footer",
+    "src": "src/entries/sections/footer.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_footer.css"
+    ]
+  },
+  "src/entries/sections/header.ts": {
+    "file": "__entry-sections_header.js",
+    "name": "sections_header",
+    "src": "src/entries/sections/header.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-header.utils.js"
+    ],
+    "css": [
+      "__asset-sections_header.css"
+    ]
+  },
+  "src/entries/sections/hero-archive-media.ts": {
+    "file": "__entry-sections_hero-archive-media.js",
+    "name": "sections_hero-archive-media",
+    "src": "src/entries/sections/hero-archive-media.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-header.utils.js"
+    ],
+    "css": [
+      "__asset-sections_hero-archive-media.css"
+    ]
+  },
+  "src/entries/sections/hero-slideshow.ts": {
+    "file": "__entry-sections_hero-slideshow.js",
+    "name": "sections_hero-slideshow",
+    "src": "src/entries/sections/hero-slideshow.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-autoplay.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_hero-slideshow.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/main-account-address.ts": {
+    "file": "__entry-sections_main-account-address.js",
+    "name": "sections_main-account-address",
+    "src": "src/entries/sections/main-account-address.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-input-field.module.js",
+      "src/entries/sections/main-account.ts",
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-choice-field.css"
+    ]
+  },
+  "src/entries/sections/main-account.ts": {
+    "file": "__entry-sections_main-account.js",
+    "name": "sections_main-account",
+    "src": "src/entries/sections/main-account.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_main-account.css"
+    ]
+  },
+  "src/entries/sections/main-article.ts": {
+    "file": "__entry-sections_main-article.js",
+    "name": "sections_main-article",
+    "src": "src/entries/sections/main-article.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_main-article.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/main-blog-media.ts": {
+    "file": "__entry-sections_main-blog-media.js",
+    "name": "sections_main-blog-media",
+    "src": "src/entries/sections/main-blog-media.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-pagination3.js"
+    ]
+  },
+  "src/entries/sections/main-blog.ts": {
+    "file": "__entry-sections_main-blog.js",
+    "name": "sections_main-blog",
+    "src": "src/entries/sections/main-blog.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-sections_main-blog.css",
+      "__asset-choice-field.css"
+    ]
+  },
+  "src/entries/sections/main-cart.ts": {
+    "file": "__entry-sections_main-cart.js",
+    "name": "sections_main-cart",
+    "src": "src/entries/sections/main-cart.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-cart-add-ons.module.js",
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-number-field.module.js",
+      "___chunk-product-form.js"
+    ],
+    "css": [
+      "__asset-sections_main-cart.css"
+    ]
+  },
+  "src/entries/sections/main-collection.ts": {
+    "file": "__entry-sections_main-collection.js",
+    "name": "sections_main-collection",
+    "src": "src/entries/sections/main-collection.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-pagination3.js",
+      "___chunk-product-card.module.js",
+      "___chunk-product-form.js"
+    ],
+    "css": [
+      "__asset-sections_main-collection.css",
+      "__asset-choice-field.css"
+    ]
+  },
+  "src/entries/sections/main-product.ts": {
+    "file": "__entry-sections_main-product.js",
+    "name": "sections_main-product",
+    "src": "src/entries/sections/main-product.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-product-form.js",
+      "___chunk-build-component.js",
+      "___chunk-number-field.module.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_main-product.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/main-search.ts": {
+    "file": "__entry-sections_main-search.js",
+    "name": "sections_main-search",
+    "src": "src/entries/sections/main-search.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-search-nav.utils.js",
+      "___chunk-product-card.module.js",
+      "___chunk-product-form.js"
+    ],
+    "css": [
+      "__asset-sections_main-search.css"
+    ]
+  },
+  "src/entries/sections/promobar.ts": {
+    "file": "__entry-sections_promobar.js",
+    "name": "sections_promobar",
+    "src": "src/entries/sections/promobar.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-autoplay.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_promobar.css",
+      "__asset-navigation.css"
+    ]
+  },
+  "src/entries/sections/related-news.ts": {
+    "file": "__entry-sections_related-news.js",
+    "name": "sections_related-news",
+    "src": "src/entries/sections/related-news.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_related-news.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/related-products.ts": {
+    "file": "__entry-sections_related-products.js",
+    "name": "sections_related-products",
+    "src": "src/entries/sections/related-products.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-product-card.module.js",
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-product-form.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_related-products.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/related-recipe.ts": {
+    "file": "__entry-sections_related-recipe.js",
+    "name": "sections_related-recipe",
+    "src": "src/entries/sections/related-recipe.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_related-recipe.css"
+    ]
+  },
+  "src/entries/sections/related-trends.ts": {
+    "file": "__entry-sections_related-trends.js",
+    "name": "sections_related-trends",
+    "src": "src/entries/sections/related-trends.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_related-trends.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/search-nav.ts": {
+    "file": "__entry-sections_search-nav.js",
+    "name": "sections_search-nav",
+    "src": "src/entries/sections/search-nav.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-input-field.module.js",
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-search-nav.utils.js"
+    ],
+    "css": [
+      "__asset-sections_search-nav.css"
+    ]
+  },
+  "src/entries/sections/stat-simple.ts": {
+    "file": "__entry-sections_stat-simple.js",
+    "name": "sections_stat-simple",
+    "src": "src/entries/sections/stat-simple.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js"
+    ],
+    "css": [
+      "__asset-sections_stat-simple.css"
+    ]
+  },
+  "src/entries/sections/styleguide.ts": {
+    "file": "__entry-sections_styleguide.js",
+    "name": "sections_styleguide",
+    "src": "src/entries/sections/styleguide.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-input-field.module.js",
+      "___chunk-number-field.module.js",
+      "src/entries/sections/main-account.ts"
+    ],
+    "css": [
+      "__asset-sections_styleguide.css",
+      "__asset-choice-field.css"
+    ]
+  },
+  "src/entries/sections/tab-timeline.ts": {
+    "file": "__entry-sections_tab-timeline.js",
+    "name": "sections_tab-timeline",
+    "src": "src/entries/sections/tab-timeline.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-navigation2.js",
+      "___chunk-pagination2.js",
+      "___chunk-effect-fade.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_tab-timeline.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/sections/testimonial-scroll.ts": {
+    "file": "__entry-sections_testimonial-scroll.js",
+    "name": "sections_testimonial-scroll",
+    "src": "src/entries/sections/testimonial-scroll.ts",
+    "isEntry": true,
+    "imports": [
+      "___chunk-lodash.js",
+      "___chunk-build-component.js",
+      "___chunk-a11y.js",
+      "___chunk-pagination2.js",
+      "___chunk-autoplay.js",
+      "___chunk-create-element-if-not-defined.js"
+    ],
+    "css": [
+      "__asset-sections_testimonial-scroll.css",
+      "__asset-navigation.css",
+      "__asset-pagination.css"
+    ]
+  },
+  "src/entries/theme.ts": {
+    "file": "__entry-theme.js",
+    "name": "theme",
+    "src": "src/entries/theme.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-theme.css"
+    ]
+  }
+}
