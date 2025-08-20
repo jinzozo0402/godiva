@@ -3,15 +3,35 @@
 
   {%- liquid
     assign section_id = 'main-blog-media-' | append: section.id
-    assign list_class = 'tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-3'
 
-    if current_tags contains 'stories' or current_tags contains 'trends'
-      assign list_class = list_class | append: ' tw-gap-8 lg:tw-gap-y-14'
-    elsif current_tags contains 'news'
-      assign list_class = list_class | append: ' tw-gap-8'
-    elsif current_tags contains 'press'
-      assign list_class = 'tw-grid tw-grid-cols-1'
-    endif
+    # Base grid classes
+    assign base_grid_class = 'tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-3'
+    assign gap_class = 'tw-gap-8'
+
+    # Initialize list class with base grid
+    assign list_class = base_grid_class
+
+    # Apply specific styling based on tag type
+    case current_tags[0]
+      when 'stories'
+        assign list_class = base_grid_class | append: ' ' | append: gap_class | append: ' lg:tw-gap-y-14'
+      when 'trends'
+        assign list_class = base_grid_class | append: ' ' | append: gap_class | append: ' lg:tw-grid-cols-4 lg:tw-gap-y-14'
+      when 'news'
+        assign list_class = base_grid_class | append: ' ' | append: gap_class
+      when 'press'
+        assign list_class = 'tw-grid tw-grid-cols-1'
+    endcase
+
+    # Set articles per page based on tag type
+    case current_tags[0]
+      when 'trends'
+        assign article_per_page = 16
+      when 'press'
+        assign article_per_page = 8
+      else
+        assign article_per_page = 12
+    endcase
   -%}
 
   {%- render 'spacing',
@@ -22,7 +42,7 @@
     padding_bottom_mobile: section.settings.padding_bottom_mobile
   -%}
 
-  {%- paginate blog.articles by section.settings.article_per_page -%}
+  {%- paginate blog.articles by article_per_page -%}
     <main-blog-media
       id="{{ section_id }}"
       class="main-blog-media spacing-block-general tw-relative tw-block tw-transition-opacity tw-duration-300 [&.is-loading_]:tw-pointer-events-none [&.is-loading_]:tw-opacity-60"
@@ -68,16 +88,6 @@
 {
   "name": "t:sections.main_blog_media.name",
   "settings": [
-    {
-      "type": "range",
-      "id": "article_per_page",
-      "label": "t:sections.main_blog_media.settings.article_per_page.label",
-      "info": "t:sections.main_blog_media.settings.article_per_page.info",
-      "min": 1,
-      "max": 50,
-      "step": 1,
-      "default": 12
-    },
     {
       "type": "header",
       "content": "t:sections.spacing.name"
