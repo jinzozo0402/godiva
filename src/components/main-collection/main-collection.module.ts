@@ -977,6 +977,26 @@ export const MainCollection = buildComponent({
     }
 
     /**
+     * Handles focus events (Tab key navigation).
+     *
+     * Called via `focusin` on `document`. Runs after DOM updates to
+     * account for newly added filter items.
+     *
+     * @param e - The focus event triggered when an element gains focus
+     */
+    function handleFocusIn(e: FocusEvent) {
+      const openFilterItems = document.querySelectorAll<HTMLDetailsElement>('[data-filter-item]')
+
+      if (!openFilterItems.length) return
+      openFilterItems.forEach((item) => {
+        if (!(e.target instanceof Node)) return
+        if (item.hasAttribute('open') && !item.contains(e.target)) {
+          item.removeAttribute('open')
+        }
+      })
+    }
+
+    /**
      * Attach all event listeners to DOM elements
      * Called after DOM updates to ensure events work on new content
      */
@@ -984,6 +1004,10 @@ export const MainCollection = buildComponent({
       // Global popup close handler
       document.removeEventListener('click', handleGlobalPopupClose)
       document.addEventListener('click', handleGlobalPopupClose)
+
+      // Focus (Tab key) events
+      document.removeEventListener('focusin', handleFocusIn)
+      document.addEventListener('focusin', handleFocusIn)
 
       // Facets form events
       if (facetsForm) {

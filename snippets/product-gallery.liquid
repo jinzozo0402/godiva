@@ -60,7 +60,11 @@
       <div class="product-gallery__thumbs swiper" data-carousel-thumbs>
         <div class="product-gallery__thumbs-wrapper swiper-wrapper">
           {%- for media in product.media -%}
-            <div class="product-gallery__thumb swiper-slide" data-carousel-thumb>
+            <button
+              class="product-gallery__thumb swiper-slide"
+              data-carousel-thumb
+              data-slide-index="{{ forloop.index0}}"
+            >
               {%- case media.media_type -%}
                 {%- when 'image' -%}
                   {%- render 'image-responsive',
@@ -76,7 +80,7 @@
                 {%- when 'model' -%}
                   {{- media | model_viewer_tag: class: 'product-gallery__model' -}}
               {%- endcase -%}
-            </div>
+            </button>
           {%- endfor -%}
         </div>
       </div>

@@ -22,10 +22,14 @@ export const ProductGallery = buildComponent({
 
     if (swiperThumbsElement) {
       swiperThumbs = new Swiper(swiperThumbsElement, {
+        modules: [A11y],
         spaceBetween: 9,
         slidesPerView: 'auto',
         freeMode: true,
-        watchSlidesProgress: true
+        watchSlidesProgress: true,
+        a11y: {
+          enabled: true
+        }
       })
     }
 
@@ -41,11 +45,29 @@ export const ProductGallery = buildComponent({
           nextEl: navigationNextElement,
           prevEl: navigationPrevElement
         },
+        a11y: {
+          enabled: true
+        },
         ...(swiperThumbs && {
           thumbs: {
             swiper: swiperThumbs
           }
         })
+      })
+
+      swiperThumbs?.el.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+
+        const target = e.target as HTMLElement | null
+
+        if (!target) return
+
+        const slideIndex = target.dataset.slideIndex
+
+        if (!slideIndex) return
+
+        swiper?.slideTo(Number(slideIndex))
+        e.preventDefault()
       })
     }
 

@@ -16,22 +16,23 @@
 %}
 
 {% if title != blank and url != blank %}
-  <div class="card-trend tw-relative tw-w-full tw-h-full {{ class | append: ' tw-overflow-hidden tw-group' }}">
+  <div class="card-trend tw-relative tw-w-full tw-h-full tw-p-1 {{ class | append: ' tw-overflow-hidden tw-group' }}">
     <!-- Image -->
     <a
       href="{{ url }}"
-      class="tw-absolute tw-inset-0 tw-w-full tw-h-full tw-z-10"
+      class="tw-block tw-aspect-photo tw-overflow-hidden tw-w-full"
       aria-label="{{ title }}"
-    ></a>
-    {% if image %}
-      {%- render 'image-responsive',
-        image: image,
-        class: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105',
-        aspect_ratio: 'tw-aspect-square',
-        object_fit: 'cover',
-        sizes: '(max-width: 767px) 50vw, (max-width: 990px) 33vw, 700px'
-      -%}
-    {% endif %}
+    >
+      {%- if image -%}
+        {%- render 'image-responsive',
+          image: image,
+          class: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105',
+          aspect_ratio: 'tw-aspect-square',
+          object_fit: 'cover',
+          sizes: '(max-width: 767px) 50vw, (max-width: 990px) 33vw, 700px'
+        -%}
+      {%- endif -%}
+    </a>
 
     <!-- Content -->
     <div class="tw-flex tw-flex-col tw-gap-2 tw-mt-4">
@@ -49,20 +50,22 @@
 
       <!-- Title -->
       <h3 class="tw-text-primary-velvet-black tw-uppercase tw-flex-grow text-title1 tw-inline-block">
-        {{- title -}}
-        {%- if external_link != blank -%}
-          {% render 'icon',
-            icon: 'arrow-external',
-            class: 'tw-size-6 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1',
-            is_inline: true
-          %}
-        {%- else -%}
-          {% render 'icon',
-            icon: 'arrow-right',
-            class: 'tw-size-6 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1',
-            is_inline: true
-          %}
-        {%- endif -%}
+        <a href="{{ url }}" class="tw-inline-block" aria-label="{{ title }}">
+          {{- title -}}
+          {%- if external_link != blank -%}
+            {% render 'icon',
+              icon: 'arrow-external',
+              class: 'tw-size-6 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1',
+              is_inline: true
+            %}
+          {%- else -%}
+            {% render 'icon',
+              icon: 'arrow-right',
+              class: 'tw-size-6 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1',
+              is_inline: true
+            %}
+          {%- endif -%}
+        </a>
       </h3>
     </div>
   </div>

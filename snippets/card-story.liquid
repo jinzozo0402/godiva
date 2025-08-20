@@ -16,7 +16,7 @@
   assign excerpt = article.excerpt_or_content | strip_html | truncate: 100
   assign url = article.url
 
-  assign wrapper_class = 'tw-flex tw-flex-col tw-gap-4 tw-overflow-hidden tw-group'
+  assign wrapper_class = 'tw-flex tw-flex-col tw-gap-4 tw-group'
   assign content_class = 'tw-flex tw-flex-col tw-gap-2'
   assign icon_class = 'tw-size-6 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1'
 

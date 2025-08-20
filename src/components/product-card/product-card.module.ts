@@ -1,5 +1,5 @@
 import { buildComponent } from '#components/base'
-import { PRODUCT_CARD_SELECTORS, formHandlers } from './product-card.utils'
+import { PRODUCT_CARD_CLASSES, PRODUCT_CARD_SELECTORS, formHandlers } from './product-card.utils'
 
 // Types
 interface ProductCardElement extends HTMLElement {
@@ -21,6 +21,36 @@ export const ProductCard = buildComponent({
       cleanupFunctions.push(() => {
         form.removeEventListener('submit', formHandlers.handleFormSubmit)
       })
+    })
+
+    // Focusin / focusout handlers
+    const handleFocusIn = (e: FocusEvent) => {
+      const target = e.target as HTMLElement
+
+      if (
+        target.matches(PRODUCT_CARD_SELECTORS.productCardImage) ||
+        target.matches(PRODUCT_CARD_SELECTORS.productCardButton)
+      ) {
+        element.classList.add(PRODUCT_CARD_CLASSES.isFocus)
+      }
+    }
+
+    const handleFocusOut = (e: FocusEvent) => {
+      const nextFocused = e.relatedTarget as HTMLElement | null
+
+      // Only remove isFocus if focus leaves the card completely
+      if (!nextFocused || !element.contains(nextFocused)) {
+        element.classList.remove(PRODUCT_CARD_CLASSES.isFocus)
+      }
+    }
+
+    element.addEventListener('focusin', handleFocusIn)
+    element.addEventListener('focusout', handleFocusOut)
+
+    // Add cleanup for focus listeners
+    cleanupFunctions.push(() => {
+      element.removeEventListener('focusin', handleFocusIn)
+      element.removeEventListener('focusout', handleFocusOut)
     })
 
     // Store cleanup functions

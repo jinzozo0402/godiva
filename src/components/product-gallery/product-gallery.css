@@ -44,6 +44,10 @@
   .product-gallery__thumb {
     @apply tw-size-20 tw-cursor-pointer;
 
+    @screen lg {
+      @apply tw-p-[1px];
+    }
+
     &.swiper-slide-thumb-active {
       @apply tw-border tw-border-solid tw-border-primary-velvet-black;
     }

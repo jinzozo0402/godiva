@@ -34,7 +34,7 @@
                 data-accordion-content-item
                 data-accordion-content-index="{{ tab_index }}"
               >
-                <div
+                <button
                   class="accordion-side-image__content-title text-t2"
                   role="tab"
                   id="accordion-tab-{{ tab_index }}"
@@ -45,7 +45,7 @@
                 >
                   {{- block.settings.title -}}
                   {%- render 'icon', icon: 'chev-expand', class: 'accordion-side-image__content-title-icon' -%}
-                </div>
+                </button>
                 <div
                   class="accordion-side-image__content-content text-subtitle1"
                   role="tabpanel"

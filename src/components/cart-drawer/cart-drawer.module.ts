@@ -1,4 +1,5 @@
 import { buildComponent } from '#components/base'
+import { createFocusTrap } from 'focus-trap'
 import {
   CART_DRAWER_CLASSES,
   CART_DRAWER_SELECTORS,
@@ -51,6 +52,10 @@ export const CartDrawer = buildComponent({
     const closeButtons = element.querySelectorAll<HTMLElement>(CART_DRAWER_SELECTORS.CLOSE_BUTTON)
     const overlay = document.querySelector<HTMLElement>(CART_DRAWER_SELECTORS.OVERLAY)
 
+    const cartTrap = createFocusTrap(element, {
+      allowOutsideClick: true
+    })
+
     const cleanupFunctions: Array<() => void> = []
 
     // Cart drawer state management
@@ -59,11 +64,15 @@ export const CartDrawer = buildComponent({
         element.classList.remove(CART_DRAWER_CLASSES.isOpen)
         overlay?.classList.remove('is-active')
         document.body.classList.remove(CART_DRAWER_CLASSES.bodyLocked)
+
+        cartTrap.deactivate()
       },
       open: () => {
         element.classList.add(CART_DRAWER_CLASSES.isOpen)
         overlay?.classList.add('is-active')
         document.body.classList.add(CART_DRAWER_CLASSES.bodyLocked)
+
+        cartTrap.activate()
       }
     }
 

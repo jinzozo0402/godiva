@@ -22,7 +22,7 @@
   @apply tw-relative tw-border-b tw-border-solid tw-border-neutral-10 tw-p-5 last:tw-border-b-0;
 
   @screen xl {
-    @apply tw-border-0 tw-border-none tw-px-0 tw-py-[30px];
+    @apply tw-border-0 tw-border-none tw-px-0 tw-py-[30px] first:tw-pl-[2px];
   }
 
   &:hover {

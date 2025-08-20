@@ -13,8 +13,14 @@
   }
 }
 
+.cart-drawer.is-open {
+  .cart-drawer__container {
+    @apply tw-visible;
+  }
+}
+
 .cart-drawer__container {
-  @apply tw-relative tw-z-50 tw-flex tw-h-full tw-flex-col tw-bg-white;
+  @apply tw-invisible tw-relative tw-z-50 tw-flex tw-h-full tw-flex-col tw-bg-white;
 }
 
 .cart-drawer__items {

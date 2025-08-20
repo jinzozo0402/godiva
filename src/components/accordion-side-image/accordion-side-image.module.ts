@@ -24,7 +24,6 @@ export const AccordionSideImage = buildComponent({
 
       if (title && content) {
         title.setAttribute('role', 'tab')
-        title.setAttribute('tabindex', idx === 0 ? '0' : '-1')
         title.setAttribute('aria-selected', idx === 0 ? 'true' : 'false')
         title.setAttribute('aria-controls', `accordion-panel-${idx}`)
         title.setAttribute('id', `accordion-tab-${idx}`)
@@ -49,7 +48,6 @@ export const AccordionSideImage = buildComponent({
         li.classList.toggle(C.active, isActive)
         if (t && c) {
           t.setAttribute('aria-selected', isActive ? 'true' : 'false')
-          t.setAttribute('tabindex', isActive ? '0' : '-1')
           c.setAttribute('aria-hidden', isActive ? 'false' : 'true')
           c.setAttribute('hidden', isActive ? 'false' : 'true')
         }

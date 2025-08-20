@@ -15,6 +15,10 @@
     @screen lg {
       @apply tw-pb-12;
     }
+
+    .accordion-side-image__content-content {
+      @apply tw-block;
+    }
   }
 
   &:not(.is-active) {
@@ -25,7 +29,7 @@
 }
 
 .accordion-side-image__content-title {
-  @apply tw-flex tw-cursor-pointer tw-items-center tw-justify-between tw-uppercase tw-text-neutral-5;
+  @apply tw-flex tw-w-full tw-cursor-pointer tw-items-center tw-justify-between tw-uppercase tw-text-neutral-5;
 
   .is-active & {
     @apply tw-text-primary-velvet-black;

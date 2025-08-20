@@ -7,6 +7,7 @@
   @param {number} [value] - (optional) The initial value of the input
   @param {boolean} [required] - (optional) Required, default `false`
   @param {string} [class] - (optional) Additional class
+  @param {string} [class_label] - (optional) Additional class label
   @param {string} [input_attrs] - (optional) Additional attributes
   @param {number} [min] - (optional) Min value
   @param {number} [max] - (optional) Max value
@@ -66,7 +67,7 @@
 {%- if name != blank -%}
   <number-field class="{{- classes -}}" data-props="{{- props | url_encode -}}">
     {%- if label != blank -%}
-      <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+      <div class="tw-flex tw-items-center tw-justify-between text-subtitle2 {{ class_label }}">
         <label
           {% if id != blank %}
             for="{{- id -}}"

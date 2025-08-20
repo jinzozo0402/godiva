@@ -4,6 +4,10 @@
   @param item - : object - The item object
 {% enddoc %}
 
+{%- liquid
+  assign quantity_label = 'cart.general.quantity' | t
+-%}
+
 <div
   class="cart-drawer-item line-item"
   data-cart-item
@@ -50,7 +54,9 @@
         id: item.id,
         min: 0,
         max: item.product.max_quantity,
-        value: item.quantity
+        value: item.quantity,
+        label: quantity_label,
+        class_label: 'tw-sr-only'
       -%}
 
       <div class="cart-drawer-item__price text-title3">

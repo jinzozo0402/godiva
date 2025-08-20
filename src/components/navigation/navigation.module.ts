@@ -91,11 +91,23 @@ function setupNavigation(element: HTMLElement) {
         item.classList.remove(NAVIGATION_CLASSES.isOpen)
       }
 
+      const handleFocusIn = (e: FocusEvent) => {
+        if (!(e.target instanceof Node)) return
+        if (item.classList.contains(NAVIGATION_CLASSES.isOpen) && !item.contains(e.target)) {
+          handleMouseLeave()
+        }
+      }
+
       item.addEventListener('mouseenter', handleMouseEnter)
       item.addEventListener('mouseleave', handleMouseLeave)
+
+      // Focus (Tab key) events
+      document.addEventListener('focusin', handleFocusIn)
+
       cleanupFunctions.push(() => {
         item.removeEventListener('mouseenter', handleMouseEnter)
         item.removeEventListener('mouseleave', handleMouseLeave)
+        document.removeEventListener('focusin', handleFocusIn)
       })
     })
 

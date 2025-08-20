@@ -42,6 +42,7 @@
   %}
     disabled
   {% endif %}
+  data-product-card-button
 {% endcapture %}
 
 <product-card
@@ -101,7 +102,7 @@
       method="post"
       action="{{ routes.cart_add_url }}"
       data-theme="dark"
-      class="tw-hidden tw-absolute tw-w-full tw-bottom-0 tw-left-0 lg:tw-flex tw-items-end tw-justify-center tw-py-5 tw-px-4 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity product-card__form"
+      class="tw-hidden tw-absolute tw-w-full tw-bottom-0 tw-left-0 lg:tw-flex tw-items-end tw-justify-center tw-py-5 tw-px-4 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity product-card__form [.is-focus_&]:tw-opacity-100"
       data-product-card-form
     >
       <input type="hidden" name="id" value="{{ product.variants.first.id }}">
