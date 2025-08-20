@@ -14,7 +14,7 @@
   }
 
   h2 {
-    @apply text-t2 tw-mb-4;
+    @apply tw-mb-4 tw-font-primary tw-text-t2 tw-font-medium tw-leading-t2 tw-tracking-large;
 
     @screen lg {
       @apply tw-mb-6;
@@ -26,11 +26,11 @@
   }
 
   h5 {
-    @apply text-title1 tw-mb-4;
+    @apply tw-mb-4 tw-font-primary tw-text-title1 tw-font-bold tw-leading-title1 tw-tracking-large;
   }
 
   p {
-    @apply text-body1 tw-text-neutral-4;
+    @apply tw-font-secondary tw-text-body1 tw-font-normal tw-leading-body1 tw-text-neutral-4;
 
     &:empty {
       @apply tw-hidden;
