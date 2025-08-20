@@ -1,0 +1,64 @@
+{% doc %}
+  content-mosaic-block
+
+  @param {String} [block_id] - Unique identifier for the content mosaic block
+  @param {object} [image] - Optional image object
+  @param {String} [layout_style] - Layout style defining image and text positioning: 'image_left', 'image_right', or 'full_width_background'
+  @param {String} [title] - The title of the content mosaic block
+  @param {String} [description] - The description of the content mosaic block
+  @param {string} [background_color] - Background color hex/rgba (default: #F5EDE1)
+  @param {string} [text_color] - Text color hex/rgba (default: #212121)
+
+  @example
+  {%- render 'content-mosaic-block',
+    block_id: block.id,
+    layout_style: 'image_left',
+    image: block.settings.image,
+    title: 'Taste & Craftsmanship',
+    description: 'Description',
+    background_color: '#F5EDE1',
+    text_color: '#212121'
+  -%}
+{% enddoc %}
+
+{%- liquid
+  assign block_id = 'content-mosaic-block-' | append: block_id
+  assign class = 'content-mosaic-block--image-right'
+  assign aspect_ratio = 'tw-w-full tw-h-full tw-aspect-[375/182] lg:tw-aspect-[1153/561]'
+
+  if layout_style == 'image_left'
+    assign class = 'content-mosaic-block--image-left'
+  endif
+
+  if layout_style == 'full_width_background'
+    assign class = 'content-mosaic-block--image-full-width'
+  endif
+-%}
+
+<div id="{{ block_id }}" class="content-mosaic-block {{ class }}">
+  <div class="content-mosaic-block__container">
+    <div
+      class="content-mosaic-block__content"
+      style="color: {{ text_color }}; background-color: {{ background_color }}"
+    >
+      {%- if title != blank -%}
+        <h2 class="content-mosaic-block__content-title md:text-t2 text-t1">
+          {{- title -}}
+        </h2>
+      {%- endif -%}
+      {%- if description != blank -%}
+        <div class="content-mosaic-block__content-description text-body1">
+          {{- description -}}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="content-mosaic-block__content-media">
+      {%- render 'image-responsive',
+        image: image,
+        wrapper_class: 'tw-shrink-0',
+        class: 'tw-w-full tw-h-full tw-object-cover',
+        aspect_ratio: aspect_ratio
+      -%}
+    </div>
+  </div>
+</div>

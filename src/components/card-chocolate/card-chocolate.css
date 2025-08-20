@@ -1,0 +1,95 @@
+.card-chocolate {
+  @apply tw-relative tw-mb-[var(--space-block-general-bottom-mobile)] tw-mt-[var(--space-block-general-top-mobile)] tw-block tw-overflow-hidden lg:tw-mb-[var(--space-block-general-bottom)] lg:tw-mt-[var(--space-block-general-top)];
+
+  &.show-prev-button {
+    &:hover {
+      .card-chocolate__navigation-prev {
+        @apply !tw-opacity-100;
+
+        &.swiper-button-disabled {
+          @apply !tw-opacity-50;
+        }
+      }
+    }
+  }
+
+  &.show-next-button {
+    &:hover {
+      .card-chocolate__navigation-next {
+        @apply !tw-opacity-100;
+
+        &.swiper-button-disabled {
+          @apply !tw-opacity-50;
+        }
+      }
+    }
+  }
+
+  .card-chocolate__pagination {
+    @apply tw-relative tw-inset-0 tw-mt-8 tw-flex tw-justify-center tw-gap-2;
+
+    @screen lg {
+      @apply tw-hidden;
+    }
+
+    .swiper-pagination-bullet {
+      @apply !tw-m-0 tw-size-2 tw-bg-neutral-8;
+
+      &.swiper-pagination-bullet-active {
+        @apply tw-mx-0 tw-bg-primary-velvet-black;
+      }
+    }
+  }
+
+  .card-chocolate__navigation-button {
+    @apply tw-bottom-[calc(var(--card-chocolate-height)-20px)] tw-top-auto tw-h-10 tw-w-[49px] tw-bg-secondary-warm-gold-transparent tw-py-2 tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+
+    &:hover {
+      @apply tw-bg-primary-velvet-black !tw-opacity-100;
+
+      .card-chocolate__navigation-button-icon {
+        @apply tw-text-primary-white;
+      }
+    }
+
+    &::after {
+      @apply tw-content-[''];
+    }
+
+    &.card-chocolate__navigation-next {
+      @apply tw-right-0 tw-rounded-bl-[20px] tw-rounded-tl-[20px] tw-pl-[13px] tw-pr-1.5;
+    }
+
+    &.card-chocolate__navigation-prev {
+      @apply tw-left-0 tw-rounded-br-[20px] tw-rounded-tr-[20px] tw-pl-1.5 tw-pr-[13px];
+    }
+  }
+
+  .card-chocolate__navigation-button-icon {
+    @apply tw-h-6 tw-w-[30px] tw-text-primary-velvet-black;
+  }
+}
+
+.card-chocolate-item__content {
+  @apply tw-absolute tw-bottom-0 tw-w-full tw-bg-cream-fade-gradient tw-p-4 tw-text-center lg:tw-px-[52px] lg:tw-py-8 xl:tw-translate-y-[calc(var(--card-description-height)+4px)] xl:tw-transition-transform xl:tw-duration-500;
+}
+
+.card-chocolate-item__description {
+  @apply xl:tw-opacity-0 xl:tw-transition-all;
+}
+
+.card-chocolate-item:hover .card-chocolate-item__content {
+  @apply xl:tw-translate-y-0;
+}
+
+.card-chocolate-item:hover .card-chocolate-item__description {
+  @apply xl:tw-opacity-100;
+}
+
+.card-chocolate-item__image-mobile {
+  @apply tw-absolute tw-inset-0 tw-block tw-h-full tw-w-full tw-object-cover;
+
+  @screen lg {
+    @apply tw-hidden;
+  }
+}

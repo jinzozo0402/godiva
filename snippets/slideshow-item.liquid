@@ -10,6 +10,8 @@
     assign image_desktop = block.settings.image_desktop
     assign image_mobile = block.settings.image_mobile
     assign block_id = 'slideshow-item-' | append: block.id
+    assign text_color = block.settings.text_color | default: 'rgb(var(--color-primary-velvet-black))'
+    assign title_color = block.settings.title_color | default: 'rgb(var(--color-primary-velvet-black))'
   -%}
 
   {%- render 'spacing',
@@ -23,7 +25,7 @@
   <div
     id="{{ block_id }}"
     class="slideshow-item spacing-block-general {{ class }}"
-    style="--background-color: {{ block.settings.background_color }};"
+    style="--background-color: {{ block.settings.background_color }}; --text-color: {{ text_color }}; --title-color: {{ title_color }};"
   >
     <div class="slideshow-item__container{% if block.settings.image_mode == 'full' %} tw-container{% endif %} slideshow-item--{{ block.settings.image_mode }} slideshow-item--content-{{ block.settings.content_alignment }}">
       <div class="slideshow-item__content">
@@ -33,15 +35,20 @@
           </p>
         {%- endif -%}
         {%- if block.settings.heading != blank -%}
-          <h2 class="slideshow-item__heading text-display tw-uppercase tw-mb-7 xl:tw-mb-12">
+          <h2 class="slideshow-item__heading text-display tw-uppercase">
             {{ block.settings.heading }}
           </h2>
+        {%- endif -%}
+        {%- if block.settings.copy != blank -%}
+          <p class="slideshow-item__copy text-body1 tw-mt-2 xl:tw-mt-4">
+            {{ block.settings.copy | newline_to_br }}
+          </p>
         {%- endif -%}
         {%- if block.settings.cta_text != blank and block.settings.cta_url != blank -%}
           {%- render 'button',
             content: block.settings.cta_text,
             href: block.settings.cta_url,
-            class: 'slideshow-item__cta',
+            class: 'slideshow-item__cta tw-mt-7 xl:tw-mt-12',
             button_style: 'primary'
           -%}
         {%- endif -%}

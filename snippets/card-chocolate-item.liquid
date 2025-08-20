@@ -1,0 +1,48 @@
+{% doc %}
+  Card Chocolate Item
+
+  @param {String} [title] - The title of the chocolate card item.
+  @param {String} [description] - The description of the chocolate card item.
+  @param {Object} [image] - The image object for the chocolate card item.
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+  @param {string} [attributes] - Additional custom attributes to apply to the wrapper.
+
+  @example
+  {%- render 'card-chocolate-item'
+    title: 'Almond Marquise',
+    description: 'Description',
+    image: block.settings.image
+  -%}
+{% enddoc %}
+
+<div class="card-chocolate-item {{ class }}" {{ attributes }}>
+  <div class="tw-relative">
+    {%- render 'image-responsive',
+      wrapper_class: 'card-chocolate-item__image-desktop',
+      image: image,
+      aspect_ratio: 'tw-aspect-square',
+      object_fit: 'cover'
+    -%}
+    {%- if image_mobile != blank -%}
+      {%- render 'image-responsive',
+        image: image_mobile,
+        wrapper_class: 'card-chocolate-item__image-mobile',
+        aspect_ratio: 'tw-aspect-square',
+        object_fit: 'cover'
+      -%}
+    {%- endif -%}
+    {%- if title != blank -%}
+      <div class="card-chocolate-item__content" data-content>
+        <h3 class="text-title1 tw-uppercase">{{- title -}}</h3>
+        {%- if description != blank -%}
+          <div
+            class="card-chocolate-item__description text-subtitle2 tw-mt-1 tw-text-primary-velvet-black-tint"
+            data-description
+          >
+            {{- description -}}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

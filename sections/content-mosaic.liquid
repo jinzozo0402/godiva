@@ -1,0 +1,150 @@
+{%- render '_entry', path: 'sections/content-mosaic' -%}
+
+{%- liquid
+  assign section_id = 'content-mosaic-' | append: section.id
+-%}
+
+{%- if section.blocks.size > 0 -%}
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+
+  <div id="{{ section_id }}" class="content-mosaic tw-relative spacing-block-general">
+    <div class="tw-flex tw-flex-col tw-gap-2 md:tw-gap-3">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.image != blank -%}
+          {%- render 'content-mosaic-block',
+            block_id: block.id,
+            layout_style: block.settings.layout_style,
+            image: block.settings.image,
+            title: block.settings.title,
+            description: block.settings.description,
+            background_color: block.settings.background_color,
+            text_color: block.settings.text_color
+          -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.content_mosaic.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content_block",
+      "name": "t:sections.content_mosaic.blocks.content_block.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "layout_style",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.layout_style.label",
+          "options": [
+            {
+              "value": "image_left",
+              "label": "t:sections.content_mosaic.blocks.content_block.settings.layout_style.image_left"
+            },
+            {
+              "value": "image_right",
+              "label": "t:sections.content_mosaic.blocks.content_block.settings.layout_style.image_right"
+            },
+            {
+              "value": "full_width_background",
+              "label": "t:sections.content_mosaic.blocks.content_block.settings.layout_style.full_width_background"
+            }
+          ],
+          "default": "image_right"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.title",
+          "default": "Taste & Craftsmanship"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.description"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.content_mosaic.blocks.content_block.settings.styling"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.background_color",
+          "default": "#F5EDE1"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.text_color",
+          "default": "#3D3D3D"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.content_mosaic.name"
+    }
+  ]
+}
+{% endschema %}

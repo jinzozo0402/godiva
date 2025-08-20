@@ -264,6 +264,9 @@
           "settings": {
             "header_background": "Header Background",
             "background_color": "Background Color",
+            "colors": "Colors",
+            "text_color": "Text Color",
+            "title_color": "Title Color",
             "image_desktop": "Image (Desktop)",
             "image_mobile": "Image (Mobile)",
             "image_mode": {
@@ -274,6 +277,7 @@
             },
             "tagline": "Tagline",
             "heading": "Heading",
+            "copy": "Content",
             "cta_text": "CTA Text",
             "cta_url": "CTA URL",
             "content_alignment": {
@@ -683,6 +687,67 @@
           "settings": {
             "note_title": "Note Title",
             "note_content": "Note Content"
+          }
+        }
+      }
+    },
+    "content_mosaic": {
+      "name": "Content Mosaic",
+      "blocks": {
+        "content_block": {
+          "name": "Content Block",
+          "settings": {
+            "layout_style": {
+              "label": "Layout Style",
+              "image_left": "Image on the Left",
+              "image_right": "Image on the Right",
+              "full_width_background": "Full-Width Background Image"
+            },
+            "title": "Title",
+            "description": "Description",
+            "image": "Image",
+            "background_color": "Background Color",
+            "text_color": "Text Color",
+            "styling": "Styling"
+          }
+        }
+      }
+    },
+    "card_chocolate": {
+      "name": "Card Chocolate",
+      "settings": {
+        "title": "Title"
+      },
+      "blocks": {
+        "chocolate": {
+          "name": "Chocolate",
+          "settings": {
+            "title": "Title",
+            "description": "Description",
+            "image": "Image",
+            "image_mobile": "Image Mobile"
+          }
+        }
+      }
+    },
+    "featured_products": {
+      "name": "Featured Products",
+      "settings": {
+        "contents": {
+          "header": "Contents",
+          "title": "Title",
+          "description": "Description"
+        },
+        "products": {
+          "header": "Products",
+          "source": {
+            "label": "Data source",
+            "collection": "Collection",
+            "list": "Product List"
+          },
+          "limit": {
+            "label": "Limit",
+            "info": "Maximum number of products to display"
           }
         }
       }

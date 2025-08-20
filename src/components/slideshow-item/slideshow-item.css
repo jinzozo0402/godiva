@@ -95,3 +95,12 @@
     @apply tw-w-fit;
   }
 }
+
+.slideshow-item__heading {
+  @apply tw-text-[var(--title-color)];
+}
+
+.slideshow-item__tagline,
+.slideshow-item__copy {
+  @apply tw-text-[var(--text-color)];
+}

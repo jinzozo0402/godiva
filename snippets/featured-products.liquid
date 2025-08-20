@@ -1,0 +1,42 @@
+{% doc %}
+  Spacing
+
+  @param {string} [title] - The title
+  @param {string} [description] - The description
+  @param {product[]} product_list - The product list
+  @param {number} [limit] - The maximum number of products to display
+  @param {string} [class] - The class
+  @param {string} [id] - The id
+
+  @example
+  {% render 'featured-products',
+    product_list: products
+  %}
+{% enddoc %}
+
+{%- capture classes -%}
+  featured-products tw-container tw-flex tw-flex-col tw-gap-8 tw-mx-auto{% if class != blank %} {{ class }}{% endif %}
+{%- endcapture -%}
+
+{%- if product_list != blank -%}
+  <div
+    class="{{- classes -}}"
+    {% if id != blank %}
+      id="{{- id -}}"
+    {% endif %}
+  >
+    {%- if title != blank -%}
+      <div class="tw-flex tw-flex-col tw-gap-6 lg:tw-flex-row lg:tw-justify-between lg:tw-gap-0">
+        <h2 class="text-t2 tw-uppercase lg:tw-w-1/2 lg:tw-max-w-[630px]">{{- title -}}</h2>
+        {%- if description != blank -%}
+          <div class="text-body1 lg:tw-w-1/2 lg:tw-pl-2 xl:tw-pl-4">{{- description -}}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="tw-grid tw-grid-cols-2 tw-gap-x-4 tw-gap-y-12 lg:tw-grid-cols-4 xl:tw-gap-x-8 xl:tw-gap-y-14">
+      {%- for item in product_list limit: limit -%}
+        {%- render 'product-card', product: item, class: 'tw-col-span-1' -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

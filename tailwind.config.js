@@ -165,7 +165,8 @@ module.exports = {
       },
       backgroundImage: {
         'secondary-product-gradient': 'radial-gradient(50% 50% at 50% 50%, #faf4eb 75.48%, #f7f0e6 100%)',
-        'fullwidth-gradient': 'linear-gradient(90deg, rgba(31, 30, 28, 0.85) 25%, rgba(31, 30, 28, 0.00) 100%)'
+        'fullwidth-gradient': 'linear-gradient(90deg, rgba(31, 30, 28, 0.85) 25%, rgba(31, 30, 28, 0.00) 100%)',
+        'cream-fade-gradient': 'linear-gradient(180deg, rgba(250, 244, 235, 0.00) 0%, #FAF4EB 100%)'
       }
     }
   },
