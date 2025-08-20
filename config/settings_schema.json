@@ -69,5 +69,42 @@
         "label": "TikTok URL"
       }
     ]
+  },
+  {
+    "name": "Product",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_sold_out_badge",
+        "label": "Show Sold Out Badge",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount",
+        "label": "Show Discount Badge",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "discount_mode",
+        "label": "Show Discount As",
+        "options": [
+          {
+            "value": "percentage",
+            "label": "Percentage"
+          },
+          {
+            "value": "saving",
+            "label": "Saving"
+          },
+          {
+            "value": "sale",
+            "label": "Sale text only"
+          }
+        ],
+        "default": "saving"
+      }
+    ]
   }
 ]

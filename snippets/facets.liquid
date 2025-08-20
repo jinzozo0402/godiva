@@ -1,0 +1,77 @@
+{% doc %}
+  Facets
+
+  Renders a comprehensive filtering and sorting interface for collection pages.
+  Supports mobile modal and desktop dropdown layouts with AJAX functionality.
+
+  @param {object} collection - (required) The collection object containing filters and sort options
+  @param {string} class - (optional) Additional CSS classes for the facets container
+  @param {string} price_ranges - (optional) Pipe-separated price range options (e.g., "$25 + Under|$50 + Under")
+  @param {string} sort_by_options - (optional) Pipe-separated sort by options with format "Display Name:shopify_sort_value" (e.g., "Best Selling:best-selling|Price: Low to High:price-asc")
+
+  @example
+  {% render 'facets', collection: collection, price_ranges: section.settings.price_ranges %}
+{% enddoc %}
+
+{%- liquid
+  assign clear_all_label = 'general.facets.clear_all' | t
+  assign filter_by_label = 'general.facets.filter_by' | t
+  assign filter_heading_label = 'general.facets.filter_heading' | t
+  assign apply_label = 'general.facets.apply' | t
+-%}
+
+<facets class="facets {{ class }}">
+  {%- render 'button',
+    content: filter_by_label,
+    button_style: 'secondary',
+    class: 'facets__filter-btn',
+    data_attribute: 'data-facets-filter-trigger',
+    size: 'small'
+  -%}
+  <form
+    class="facets__form"
+    data-facets-form
+  >
+    <div class="facets__heading-container">
+      <h2 class="facets__heading text-title1">{{- filter_heading_label -}}</h2>
+      {% render 'button',
+        icon: 'close',
+        button_style: 'close',
+        rounded: 'full',
+        class: 'facets__close-btn',
+        data_attribute: 'data-facets-close-btn'
+      %}
+    </div>
+    <div class="facets__list" data-facets-list>
+      {%- for filter in collection.filters -%}
+        {%- render 'filter-item', filter: filter, price_ranges: price_ranges -%}
+      {%- endfor -%}
+      {%- render 'sort-by-dropdown', collection: collection, is_mobile: true, sort_by_options: sort_by_options -%}
+    </div>
+    <div class="facets__submit">
+      {%- render 'button',
+        type: 'submit',
+        content: apply_label,
+        class: 'facets__submit-btn',
+        data_attribute: 'data-facets-submit'
+      -%}
+    </div>
+  </form>
+  <div class="facets__sort-by-container">
+    <div class="facets__sort-by-container-inner" data-sort-by-container-inner>
+      <div class="facets__sort-by-results-count tw-shrink-0 text-subtitle2 tw-mt-0.5" data-sort-by-results-count>
+        {%- if collection.results_count > 0 -%}
+          {{ 'general.facets.results_count' | t: count: collection.results_count }}
+        {%- else -%}
+          {{ 'general.facets.results_count' | t: count: collection.products_count }}
+        {%- endif -%}
+      </div>
+      {%- render 'active-filters',
+        collection: collection,
+        clear_all_label: clear_all_label,
+        price_ranges: price_ranges
+      -%}
+    </div>
+    {%- render 'sort-by-dropdown', collection: collection, sort_by_options: sort_by_options -%}
+  </div>
+</facets>

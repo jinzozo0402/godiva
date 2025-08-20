@@ -39,8 +39,9 @@
       {%- if featured_image != blank -%}
         {%- render 'image-responsive',
           image: featured_image,
-          class: 'tw-w-full tw-h-full tw-object-cover',
-          wrapper_class: 'tw-aspect-square tw-size-[72px] tw-shrink-0 xl:tw-size-[144px]'
+          class: 'tw-absolute tw-inset-0 tw-h-full tw-w-full tw-object-cover',
+          wrapper_class: 'tw-size-[72px] tw-shrink-0 xl:tw-size-[144px]',
+          aspect_ratio: 'tw-aspect-square'
         -%}
       {%- endif -%}
     </div>

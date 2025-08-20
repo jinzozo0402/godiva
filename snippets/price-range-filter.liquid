@@ -1,0 +1,86 @@
+{% doc %}
+  Price Range Filter
+
+  Renders price range filter options with predefined ranges or custom input fields.
+
+  @param {object} filter - (required) The price range filter object
+  @param {string} price_ranges - (optional) Pipe-separated price range options
+  @param {string} class - (optional) Additional CSS classes
+
+  @example
+  {% render 'price-range-filter', filter: filter, price_ranges: section.settings.price_ranges %}
+{% enddoc %}
+
+{%- if price_ranges != blank -%}
+  {%- assign price_ranges = price_ranges | split: '|' -%}
+  {%- assign price_name = 'filter.v.price.lte' -%}
+  <ul class="facets__item-content-inner-list">
+    {% for range in price_ranges %}
+      {%- liquid
+        assign range = range | strip
+        assign filter_label = range | split: '-' | first
+        assign filter_value = range | split: '-' | last
+        assign is_checked = false
+        assign filter_value_max = filter.max_value.value | money
+
+        if filter_label == 'Luxury Gifts'
+          assign price_name = 'filter.v.price.gte'
+        endif
+      -%}
+
+      {% if filter_value != blank %}
+        {%- assign id_checkbox = filter_label | append: '-' | append: filter_value | append: forloop.index -%}
+        {% capture input_attributes %}
+          data-facet-input-price
+        {% endcapture %}
+        <li class="price-filter-item">
+          {%- render 'checkbox-field',
+            class: 'facets__item-checkbox',
+            name: price_name,
+            id: id_checkbox,
+            label: filter_label,
+            value: filter_value,
+            checked: is_checked,
+            input_attrs: input_attributes
+          -%}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{%- else -%}
+  <div class="facets__item-content-inner-price-range">
+    <div class="facets__item-content-inner-price-range-inputs">
+      <div class="facets__item-content-inner-price-range-input">
+        <span class="tw-text-sm tw-mr-1">{{ cart.currency.symbol }}</span>
+        <input
+          name="{{ filter.min_value.param_name }}"
+          {% if filter.min_value.value %}
+            value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+          {% endif %}
+          type="number"
+          placeholder="0"
+          min="0"
+          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+          class="tw-w-20 tw-px-2 tw-py-1 tw-border tw-rounded tw-text-sm"
+          data-facet-input
+        >
+      </div>
+      <span class="tw-text-sm">to</span>
+      <div class="facets__item-content-inner-price-range-input">
+        <span class="tw-text-sm tw-mr-1">{{ cart.currency.symbol }}</span>
+        <input
+          name="{{ filter.max_value.param_name }}"
+          {% if filter.max_value.value %}
+            value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+          {% endif %}
+          type="number"
+          placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+          min="0"
+          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+          class="tw-w-20 tw-px-2 tw-py-1 tw-border tw-rounded tw-text-sm"
+          data-facet-input
+        >
+      </div>
+    </div>
+  </div>
+{%- endif -%}

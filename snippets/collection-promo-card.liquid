@@ -1,0 +1,63 @@
+{% doc %}
+  Collection Promo Card
+
+  Renders a promotional card that can be positioned within the collection grid.
+
+  @param {object} promo_block - (required) The promo block object containing settings
+  @param {string} class - (optional) Additional CSS classes
+
+  @example
+  {% render 'collection-promo-card', promo_block: promo_blocks[0] %}
+{% enddoc %}
+
+{%- liquid
+  assign has_title = false
+  assign has_cta = false
+
+  if promo_block.settings.title != blank
+    assign has_title = true
+  endif
+
+  if promo_block.settings.cta_url != blank and promo_block.settings.cta_text != blank
+    assign has_cta = true
+  endif
+-%}
+
+<div class="collection-promo-card {{ class }}" data-promo-card>
+  {%- if promo_block.settings.image != blank -%}
+    {%- render 'image-responsive',
+      image: promo_block.settings.image,
+      class: 'collection-promo-card__image',
+      wrapper_class: 'collection-promo-card__image-wrapper collection-promo-card__image-wrapper--desktop',
+      aspect_ratio: 'tw-aspect-[760/476]',
+      object_fit: 'cover'
+    -%}
+  {%- endif -%}
+
+  {%- if promo_block.settings.image_mobile != blank -%}
+    {%- render 'image-responsive',
+      image: promo_block.settings.image_mobile,
+      class: 'collection-promo-card__image-mobile',
+      wrapper_class: 'collection-promo-card__image-wrapper collection-promo-card__image-wrapper--mobile',
+      aspect_ratio: 'tw-aspect-[335/443]',
+      object_fit: 'cover'
+    -%}
+  {%- endif -%}
+  {%- if has_title or has_cta -%}
+    <div class="collection-promo-card__content">
+      {%- if has_title -%}
+        <h3 class="collection-promo-card__title text-t2">
+          {{- promo_block.settings.title | newline_to_br -}}
+        </h3>
+      {%- endif -%}
+
+      {%- if has_cta -%}
+        {%- render 'button',
+          href: promo_block.settings.cta_url,
+          content: promo_block.settings.cta_text,
+          class: 'collection-promo-card__button'
+        -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

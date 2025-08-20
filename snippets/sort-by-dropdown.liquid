@@ -1,0 +1,173 @@
+{% doc %}
+  Sort By Dropdown
+
+  Renders a dropdown for sorting collection products with desktop and mobile variants.
+  Supports custom sort options mapped to native Shopify sort values.
+
+  @param {object} collection - (required) The collection object containing sort options
+  @param {string} class - (optional) Additional CSS classes
+  @param {boolean} is_mobile - (optional) Whether to render mobile variant (default: false)
+  @param {string} sort_by_options - (optional) Pipe-separated sort by options with format "Display Name:shopify_sort_value" (e.g., "Best Selling:best-selling|Price: Low to High:price-asc")
+
+  @example
+  {% render 'sort-by-dropdown', collection: collection, sort_by_options: "Best Selling:best-selling|Newest First:created-desc|Price: High to Low:price-desc" %}
+{% enddoc %}
+
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign is_mobile = is_mobile | default: false
+
+  # Parse custom sort options if provided
+  assign custom_sort_options = null
+  if sort_by_options != blank
+    assign custom_sort_options = sort_by_options | split: '|'
+  endif
+
+  # Create mapping of custom options to native Shopify sort values
+  assign sort_options_mapping = null
+  assign current_display_name = sort_by
+  if custom_sort_options
+    assign sort_options_mapping = ''
+    for option in custom_sort_options
+      assign option_parts = option | split: '~'
+      if option_parts.size == 2
+        assign display_name = option_parts[0] | strip
+        assign sort_value = option_parts[1] | strip
+        assign sort_options_mapping = sort_options_mapping | append: display_name | append: '~' | append: sort_value
+        unless forloop.last
+          assign sort_options_mapping = sort_options_mapping | append: '|'
+        endunless
+        # Find current display name
+        if sort_value == sort_by
+          assign current_display_name = display_name
+        endif
+      endif
+    endfor
+  endif
+-%}
+
+{%- if is_mobile -%}
+  {%- comment -%} Mobile sort by (inside modal) {%- endcomment -%}
+  <details class="facets__item facets__item--sort-by {{ class }}">
+    <summary class="facets__item-title text-link1">
+      <span class="facets__item-title-label">
+        {{ 'general.sort_by.label' | t }}
+      </span>
+      {% render 'icon', icon: 'chev-expand', class: 'facets__item-title-label-icon' %}
+    </summary>
+    <div class="facets__item-content">
+      <ul class="facets__item-content-inner-list">
+        {%- if custom_sort_options -%}
+          {%- for option in custom_sort_options -%}
+            {%- assign option_parts = option | split: '~' -%}
+            {%- if option_parts.size == 2 -%}
+              {%- assign display_name = option_parts[0] | strip -%}
+              {%- assign sort_value = option_parts[1] | strip -%}
+              {%- assign id_radio = 'sort_by' | append: '-' | append: sort_value -%}
+              {%- assign is_checked = false -%}
+              {% capture input_attributes %}
+                data-facet-sort-by-input
+              {% endcapture %}
+              {%- if sort_value == sort_by -%}
+                {%- assign is_checked = true -%}
+              {%- endif -%}
+              <li class="facets__item-content-inner-list-item">
+                {%- render 'radio-field',
+                  class: 'facets__item-checkbox',
+                  name: 'sort_by',
+                  id: id_radio,
+                  label: display_name,
+                  value: sort_value,
+                  checked: is_checked,
+                  input_attrs: input_attributes
+                -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for option in collection.sort_options -%}
+            {%- assign id_radio = 'sort_by' | append: '-' | append: option.value -%}
+            {%- assign is_checked = false -%}
+            {% capture input_attributes %}
+              data-facet-sort-by-input
+            {% endcapture %}
+            {%- if option.value == sort_by -%}
+              {%- assign is_checked = true -%}
+            {%- endif -%}
+            <li class="facets__item-content-inner-list-item">
+              {%- render 'radio-field',
+                class: 'facets__item-checkbox',
+                name: 'sort_by',
+                id: id_radio,
+                label: option.name,
+                value: option.value,
+                checked: is_checked,
+                input_attrs: input_attributes
+              -%}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </details>
+{%- else -%}
+  {%- comment -%} Desktop sort by dropdown {%- endcomment -%}
+  <div class="facets__sort-by {{ class }}">
+    <button type="button" class="facets__sort-by-trigger" data-sort-by-trigger>
+      <span class="facets__sort-by-title-label text-title3 tw-uppercase">
+        {{ 'general.sort_by.label' | t }}:
+        <span class="tw-flex tw-flex-row tw-items-center tw-gap-0.5 text-subtitle2 tw-capitalize">
+          <span data-sort-by-value>{{- current_display_name -}}</span>
+          {% render 'icon', icon: 'chev-expand', class: 'facets__sort-by-title-label-icon' %}
+        </span>
+      </span>
+    </button>
+
+    <div class="facets__sort-by-list-container" data-sort-by-list-container>
+      <ul class="facets__sort-by-list">
+        {%- if custom_sort_options -%}
+          {%- for option in custom_sort_options -%}
+            {%- assign option_parts = option | split: '~' -%}
+            {%- if option_parts.size == 2 -%}
+              {%- assign display_name = option_parts[0] | strip -%}
+              {%- assign sort_value = option_parts[1] | strip -%}
+              {%- assign id_radio = 'sort_by' | append: '-' | append: sort_value | append: '-desktop' -%}
+              {% capture input_attributes %}
+                data-facet-sort-by-input
+                {% if sort_value == sort_by %}checked{% endif %}
+              {% endcapture %}
+              <li class="facets__sort-by-list-item">
+                {%- render 'radio-field',
+                  class: 'facets__sort-by-checkbox',
+                  name: 'sort_by',
+                  id: id_radio,
+                  label: display_name,
+                  value: sort_value,
+                  input_attrs: input_attributes
+                -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for option in collection.sort_options -%}
+            {%- assign id_radio = 'sort_by' | append: '-' | append: option.value | append: '-desktop' -%}
+            {% capture input_attributes %}
+              data-facet-sort-by-input
+              {% if option.value == sort_by %}checked{% endif %}
+            {% endcapture %}
+            <li class="facets__sort-by-list-item">
+              {%- render 'radio-field',
+                class: 'facets__sort-by-checkbox',
+                name: 'sort_by',
+                id: id_radio,
+                label: option.name,
+                value: option.value,
+                input_attrs: input_attributes
+              -%}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "search": {
@@ -14,9 +23,11 @@
       "contact_us": "Contact Us"
     },
     "pagination": {
+      "label": "Pagination",
       "previous": "Previous",
       "next": "Next",
       "page": "Page {{ number }}",
+      "page_info": "Page {{ current }} of {{ total }}",
       "load_more": "Load more"
     },
     "search_nav": {
@@ -28,6 +39,20 @@
       "description": "Search for products, brands, and more",
       "no_results": "No results found",
       "loading": "Loading..."
+    },
+    "label": {
+      "color": "Color",
+      "size": "Size"
+    },
+    "facets": {
+      "clear_all": "Clear all",
+      "filter_by": "Filter & Sort",
+      "filter_heading": "Filter Products",
+      "apply": "Show My Results",
+      "results_count": "{{ count }} results"
+    },
+    "sort_by": {
+      "label": "Sort by"
     }
   },
   "sections": {
@@ -65,7 +90,7 @@
             "info": "Set the display width of your logo in pixels"
           },
           "height": {
-            "label": "Logo Height", 
+            "label": "Logo Height",
             "info": "Set the display height of your logo in pixels"
           },
           "url": {
@@ -149,7 +174,20 @@
       "add_to_cart": "Add to cart",
       "add": "Add",
       "sale": "Sale",
-      "bestseller": "Bestseller"
+      "bestseller": "Bestseller",
+      "sold_out": "Sold Out",
+      "on_sale": "On Sale",
+      "set_of_group": "Set of {{ count }}",
+      "set_of_group_info": "Display a set of {{ count }} products",
+      "discount_badge_html": "Save {{ savings }}",
+      "availability": "Availability",
+      "in_stock": "In Stock",
+      "out_of_stock": "Out of Stock",
+      "general": {
+        "size_chart": "Size chart",
+        "sold_out_badge": "Sold out",
+        "variant": "Variant"
+      }
     }
   },
   "footer": {

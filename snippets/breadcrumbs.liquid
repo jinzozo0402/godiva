@@ -1,0 +1,24 @@
+{% doc %}
+  Renders a breadcrumb navigation for the current page.
+
+  @param {string} class - The class of the breadcrumb navigation.
+  @param {object} collection - The collection object.
+{% enddoc %}
+
+{%- liquid
+  assign class = class | default: ''
+%}
+
+<nav class="breadcrumb {{ class }}" aria-label="Breadcrumb of {{ [request.page_type].title }}">
+  <ol class="breadcrumb__list tw-list-none tw-flex tw-items-center tw-flex-wrap tw-gap-1">
+    {%- if collection and collection.url != routes.all_products_collection_url -%}
+      <li class="breadcrumb__list-item text-subtitle2 text-primary-velvet-black">
+        <a href="{{- collection.url -}}">{{- collection.title -}}</a>
+      </li>
+      <li class="breadcrumb__list-item text-subtitle2 tw-text-primary-velvet-black">/</li>
+    {%- endif -%}
+    <li class="breadcrumb__list-item text-subtitle2 tw-text-neutral-6" aria-current="page">
+      {{- [request.page_type].title -}}
+    </li>
+  </ol>
+</nav>

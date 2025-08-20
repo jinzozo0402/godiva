@@ -409,6 +409,182 @@
           }
         }
       }
+    },
+    "main_product": {
+      "name": "Main Product",
+      "settings": {
+        "show_sticky_atc": "Show Sticky ATC",
+        "show_sticky_atc_info": "Toggle to show or hide the sticky ATC"
+      },
+      "blocks": {
+        "product_heading": {
+          "name": "Product Heading",
+          "settings": {
+            "info": "Info"
+          }
+        },
+        "product_price": {
+          "name": "Product Price",
+          "settings": {
+            "show_preview": "Show Preview"
+          }
+        },
+        "product_variant": {
+          "name": "Product Variant",
+          "settings": {
+            "hide_sold_out_variants": "Hide Sold Out Variants",
+            "show_group_picker": "Show Group Picker"
+          }
+        },
+        "product_actions": {
+          "name": "Product Actions",
+          "settings": {
+            "show_dynamic_checkout": "Show Dynamic Checkout"
+          }
+        },
+        "product_availability": {
+          "name": "Product Availability",
+          "settings": {
+            "icon_1": "Icon 1",
+            "icon_2": "Icon 2"
+          }
+        },
+        "product_collapsible": {
+          "name": "Product Collapsible",
+          "settings": {
+            "title": "Title",
+            "content": "Content",
+            "open_by_default": "Open by Default",
+            "show_border_top": "Show Border Top",
+            "show_border_bottom": "Show Border Bottom"
+          }
+        },
+        "product_social": {
+          "name": "Product Social"
+        }
+      }
+    },
+    "content_chocolates": {
+      "name": "Content Chocolates",
+      "settings": {
+        "title": "Title",
+        "background_color": "Background Color"
+      },
+      "blocks": {
+        "chocolate": {
+          "name": "Chocolate",
+          "settings": {
+            "title": "Title",
+            "description": "Description",
+            "image": "Image"
+          }
+        }
+      }
+    },
+    "hero_image_thin": {
+      "name": "Hero Image Thin",
+      "settings": {
+        "title": "Title",
+        "image_desktop": "Image (Desktop)",
+        "image_mobile": "Image (Mobile)",
+        "position": {
+          "content": "Position"
+        },
+        "content_position": {
+          "label": "Content Position",
+          "info": "Select the position of the content in the hero image",
+          "option_1": "Top",
+          "option_2": "Center",
+          "option_3": "Bottom"
+        },
+        "content_position_desktop": {
+          "label": "Content Position (Desktop)",
+          "info": "Select the vertical position of the content on desktop devices"
+        },
+        "content_position_mobile": {
+          "label": "Content Position (Mobile)",
+          "info": "Select the vertical position of the content on mobile devices"
+        },
+        "content_alignment": {
+          "label": "Content Alignment",
+          "info": "Select the alignment of the content in the hero image",
+          "option_1": "Left",
+          "option_2": "Center",
+          "option_3": "Right"
+        },
+        "content_alignment_desktop": {
+          "label": "Content Alignment (Desktop)",
+          "info": "Select the horizontal alignment of the content on desktop devices"
+        },
+        "content_alignment_mobile": {
+          "label": "Content Alignment (Mobile)",
+          "info": "Select the horizontal alignment of the content on mobile devices"
+        },
+        "gradient_overlay": {
+          "content": "Gradient Overlay"
+        },
+        "gradient_color": {
+          "label": "Gradient Color",
+          "info": "Choose the color for the gradient overlay"
+        },
+        "enable_gradient_overlay": {
+          "label": "Enable Gradient Overlay",
+          "info": "Toggle to show or hide the gradient overlay"
+        }
+      }
+    },
+    "main_collection": {
+      "name": "Main Collection",
+      "settings": {
+        "products_per_page": {
+          "label": "Products per page",
+          "info": "Number of products to display per page"
+        },
+        "facets": {
+          "name": "Facets",
+          "price_ranges": {
+            "label": "Price Ranges",
+            "info": "Separate ranges with | (pipe). Use format: 'Display Text:filter_value' or just 'Display Text' for auto-mapping"
+          },
+          "sort_by_options": {
+            "label": "Sort By Options",
+            "info": "Separate options with | (pipe). Use format: 'Display Text~shopify_sort_value'. Available Shopify sort values: best-selling, created-desc, created-asc, price-desc, price-asc, title-asc, title-desc"
+          }
+        }
+      },
+      "blocks": {
+        "promo_item": {
+          "name": "Promo Item",
+          "settings": {
+            "position": "Position",
+            "position_info": "Enter the position of the promo item",
+            "title": "Title",
+            "image": "Image (Desktop)",
+            "image_mobile": "Image (Mobile)",
+            "cta_text": "CTA Text",
+            "cta_url": "CTA URL"
+          }
+        }
+      }
+    },
+    "accordion_side_image": {
+      "name": "Accordion Side Image",
+      "settings": {
+        "title": "Title",
+        "background_color": "Background Color"
+      },
+      "blocks": {
+        "accordion_item": {
+          "name": "Accordion Item",
+          "settings": {
+            "title": "Title",
+            "content": "Content",
+            "image": "Image",
+            "cta_text": "CTA Text",
+            "cta_url": "CTA URL"
+          }
+        }
+      }
     }
   },
   "settings_schema": {

@@ -1,0 +1,52 @@
+/**
+ * Collection Promo Card Component Styles
+ * Promotional content positioned within the collection grid
+ */
+
+.collection-promo-card {
+  @apply tw-relative tw-col-span-2;
+}
+
+.collection-promo-card__image-wrapper {
+  @apply tw-h-full tw-w-full;
+
+  &.collection-promo-card__image-wrapper--desktop {
+    @apply tw-hidden;
+
+    @screen lg {
+      @apply tw-block;
+    }
+  }
+
+  &.collection-promo-card__image-wrapper--mobile {
+    @apply tw-block;
+
+    @screen lg {
+      @apply tw-hidden;
+    }
+  }
+}
+
+.collection-promo-card__image {
+  @apply tw-h-full tw-w-full tw-object-cover;
+}
+
+.collection-promo-card__content {
+  @apply tw-container tw-absolute tw-left-0 tw-top-0 tw-p-5 tw-text-white;
+
+  @screen lg {
+    @apply tw-p-10;
+  }
+}
+
+.collection-promo-card__title {
+  @apply tw-mb-4 tw-uppercase tw-text-primary-velvet-black;
+
+  @screen lg {
+    @apply tw-max-w-[456px];
+  }
+}
+
+.collection-promo-card__button {
+  @apply tw-mt-8;
+}

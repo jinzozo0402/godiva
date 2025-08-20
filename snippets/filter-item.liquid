@@ -1,0 +1,124 @@
+{% doc %}
+  Filter Item
+
+  Renders an individual filter item with collapsible content.
+
+  @param {object} filter - (required) The filter object from collection.filters
+  @param {string} class - (optional) Additional CSS classes
+
+  @example
+  {% render 'filter-item', filter: filter %}
+{% enddoc %}
+
+<details class="facets__item {{ class }}" data-filter-item>
+  <summary class="facets__item-title text-link1">
+    <span class="facets__item-title-label">
+      {{ filter.label }}
+      {%- if filter.active_values.size > 0 -%}
+        <span class="facets__item-count" data-filter-active-count>({{ filter.active_values.size }})</span>
+      {%- endif -%}
+      {%- if filter.type == 'price_range' -%}
+        {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+          <span class="facets__item-count" data-filter-active-count-price>(1)</span>
+        {%- endif -%}
+      {%- endif -%}
+    </span>
+    {% render 'icon', icon: 'chev-expand', class: 'facets__item-title-label-icon' %}
+  </summary>
+
+  <div class="facets__item-content">
+    <div class="facets__item-content-inner">
+      {%- case filter.type -%}
+        {%- when 'boolean' -%}
+          {% capture input_attributes %}
+            data-facet-input
+          {% endcapture %}
+          {%- assign id_checkbox = filter.param_name | append: '-' | append: filter.true_value.value -%}
+          <ul class="facets__item-content-inner-list">
+            <li class="facets__item-content-inner-list-item">
+              {%- render 'checkbox-field',
+                class: 'facets__item-checkbox',
+                name: filter.param_name,
+                id: id_checkbox,
+                label: filter.true_value.label,
+                value: filter.true_value.value,
+                checked: filter.true_value.active,
+                input_attrs: input_attributes
+              -%}
+            </li>
+          </ul>
+
+        {%- when 'list' -%}
+          <ul class="facets__item-content-inner-list">
+            {%- for filter_value in filter.values -%}
+              <li class="facets__item-content-inner-list-item">
+                {%- if filter_value.display.type == 'colors' or filter_value.display.type == 'image' -%}
+                  <label class="text-subtitle1">
+                    <input
+                      type="checkbox"
+                      name="{{ filter_value.param_name }}"
+                      value="{{ filter_value.value }}"
+                      {% if filter_value.active %}
+                        checked
+                      {% endif %}
+                      class="tw-mr-2"
+                      data-facet-input
+                    >
+
+                    {%- if filter_value.display.type == 'colors' -%}
+                      {%- liquid
+                        assign size_limit = filter_value.display.value.size | at_most: 4
+                        assign rotation = '0deg'
+                        if size_limit == 2
+                          assign rotation = '45deg'
+                        endif
+                        assign angle_increment = 360 | divided_by: size_limit
+                        assign angle = 0
+                      -%}
+                      {%- capture conic_gradient -%}
+                        {%- for color in filter_value.display.value limit: size_limit -%}
+                          {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
+                        {%- endfor -%}
+                      {%- endcapture -%}
+                      <span
+                        class="tw-w-4 tw-h-4 tw-rounded-full tw-border tw-mr-2"
+                        style="background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});"
+                      ></span>
+                    {%- elsif filter_value.display.type == 'image' -%}
+                      {{
+                        filter_value.display.value
+                        | image_url: width: 16
+                        | image_tag:
+                          alt: filter_value.display.value.alt,
+                          class: 'tw-w-4 tw-h-4 tw-object-cover tw-rounded tw-mr-2'
+                      }}
+                    {%- endif -%}
+
+                    <span>{{ filter_value.label }} ({{ filter_value.count }})</span>
+                  </label>
+                {%- else -%}
+                  {% capture input_attributes %}
+                    data-facet-input
+                  {% endcapture %}
+                  {%- assign id_checkbox = filter_value.param_name | append: '-' | append: filter_value.value -%}
+
+                  {%- render 'checkbox-field',
+                    class: 'facets__item-checkbox',
+                    name: filter_value.param_name,
+                    id: id_checkbox,
+                    label: filter_value.label,
+                    value: filter_value.value,
+                    checked: filter_value.active,
+                    input_attrs: input_attributes
+                  -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+
+        {%- when 'price_range' -%}
+          {%- render 'price-range-filter', filter: filter, price_ranges: price_ranges -%}
+      {%- endcase -%}
+    </div>
+  </div>
+</details>

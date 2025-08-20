@@ -1,0 +1,33 @@
+/**
+ * Main Collection Component Styles
+ * Handles the overall collection page layout and grid system
+ */
+
+.main-collection {
+  @apply tw-block;
+}
+
+.collection__container {
+  @apply tw-w-full;
+}
+
+.collection__content {
+  @apply tw-w-full;
+}
+
+/**
+ * Collection Grid
+ * Responsive grid layout for products and promo cards
+ */
+.collection-grid {
+  @apply tw-grid tw-grid-cols-2 tw-gap-x-4 tw-gap-y-12 tw-transition-opacity tw-duration-300;
+
+  @screen lg {
+    @apply tw-grid-cols-4 tw-gap-x-8 tw-gap-y-14;
+  }
+
+  /* Loading state */
+  .is-loading & {
+    @apply tw-pointer-events-none tw-opacity-60;
+  }
+}

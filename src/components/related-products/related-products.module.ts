@@ -21,10 +21,6 @@ export const RelatedProducts = buildComponent({
     const navigationPrevElement = element.querySelector<HTMLElement>(RELATED_PRODUCTS_SELECTORS.navigationPrev)
     const navigationNextElement = element.querySelector<HTMLElement>(RELATED_PRODUCTS_SELECTORS.navigationNext)
 
-    if (!swiperElement) {
-      return
-    }
-
     if (swiperElement && paginationElement) {
       const swiper = new Swiper(swiperElement, {
         modules: [Pagination, Navigation, A11y],

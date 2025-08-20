@@ -1,0 +1,139 @@
+<div class="hero-image-thin tw-relative tw-flex tw-min-h-[352px] lg:tw-min-h-[420px] {{ section.settings.content_position_mobile }} {{ section.settings.content_position_desktop }} {{ section.settings.content_alignment_mobile }} {{ section.settings.content_alignment_desktop }}">
+  {%- if section.settings.image_desktop != blank -%}
+    {{-
+      section.settings.image_desktop
+      | image_url: width: 1920
+      | image_tag:
+        sizes: '100vw',
+        width: '1000, 1200, 1400, 1600, 1800, 1920, 2500',
+        class: 'tw-hidden lg:tw-block tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover',
+        loading: 'eager',
+        alt: section.settings.title
+    -}}
+  {%- endif -%}
+  {%- if section.settings.image_mobile != blank -%}
+    {{-
+      section.settings.image_mobile
+      | image_url: width: 1080
+      | image_tag:
+        sizes: '100vw',
+        width: '400, 600, 800, 1080',
+        class: 'tw-block lg:tw-hidden tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover',
+        loading: 'eager',
+        alt: section.settings.title
+    -}}
+  {%- endif -%}
+
+  {%- if section.settings.enable_gradient_overlay -%}
+    <div
+      class="hero-image-thin__gradient-overlay tw-absolute tw-inset-0 tw-z-[5]"
+      style="background: linear-gradient(90deg, {{ section.settings.gradient_color }} 10%, rgba({{ section.settings.gradient_color | color_extract: 'red' }}, {{ section.settings.gradient_color | color_extract: 'green' }}, {{ section.settings.gradient_color | color_extract: 'blue' }}, 0.00) 100%);"
+    ></div>
+  {%- endif -%}
+
+  {%- if section.settings.title != blank -%}
+    <div class="hero-image-thin__content tw-container tw-mx-auto tw-relative tw-z-10 tw-flex tw-w-full tw-h-full tw-py-10 {{ section.settings.content_alignment_mobile }} {{ section.settings.content_alignment_desktop }}">
+      <h2 class="hero-image-thin__title text-display tw-max-w-[692px] tw-w-full tw-uppercase lg:tw-px-8 tw-text-primary-white tw-text-center lg:tw-text-left">
+        {{- section.settings.title -}}
+      </h2>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.hero_image_thin.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.hero_image_thin.settings.title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "t:sections.hero_image_thin.settings.image_desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.hero_image_thin.settings.image_mobile"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.hero_image_thin.settings.gradient_overlay.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_gradient_overlay",
+      "label": "t:sections.hero_image_thin.settings.enable_gradient_overlay.label",
+      "default": true,
+      "info": "t:sections.hero_image_thin.settings.enable_gradient_overlay.info"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color",
+      "label": "t:sections.hero_image_thin.settings.gradient_color.label",
+      "default": "#1F1F1F",
+      "info": "t:sections.hero_image_thin.settings.gradient_color.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.hero_image_thin.settings.position.content"
+    },
+    {
+      "type": "select",
+      "id": "content_position_desktop",
+      "label": "t:sections.hero_image_thin.settings.content_position_desktop.label",
+      "options": [
+        { "value": "lg:tw-items-start", "label": "t:sections.hero_image_thin.settings.content_position.option_1" },
+        { "value": "lg:tw-items-center", "label": "t:sections.hero_image_thin.settings.content_position.option_2" },
+        { "value": "lg:tw-items-end", "label": "t:sections.hero_image_thin.settings.content_position.option_3" }
+      ],
+      "info": "t:sections.hero_image_thin.settings.content_position_desktop.info",
+      "default": "lg:tw-items-center"
+    },
+    {
+      "type": "select",
+      "id": "content_position_mobile",
+      "label": "t:sections.hero_image_thin.settings.content_position_mobile.label",
+      "options": [
+        { "value": "tw-items-start", "label": "t:sections.hero_image_thin.settings.content_position.option_1" },
+        { "value": "tw-items-center", "label": "t:sections.hero_image_thin.settings.content_position.option_2" },
+        { "value": "tw-items-end", "label": "t:sections.hero_image_thin.settings.content_position.option_3" }
+      ],
+      "info": "t:sections.hero_image_thin.settings.content_position_mobile.info",
+      "default": "tw-items-start"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_desktop",
+      "label": "t:sections.hero_image_thin.settings.content_alignment_desktop.label",
+      "options": [
+        { "value": "lg:tw-justify-start", "label": "t:sections.hero_image_thin.settings.content_alignment.option_1" },
+        { "value": "lg:tw-justify-center", "label": "t:sections.hero_image_thin.settings.content_alignment.option_2" },
+        { "value": "lg:tw-justify-end", "label": "t:sections.hero_image_thin.settings.content_alignment.option_3" }
+      ],
+      "info": "t:sections.hero_image_thin.settings.content_alignment_desktop.info",
+      "default": "lg:tw-justify-start"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_mobile",
+      "label": "t:sections.hero_image_thin.settings.content_alignment_mobile.label",
+      "options": [
+        { "value": "tw-justify-start", "label": "t:sections.hero_image_thin.settings.content_alignment.option_1" },
+        { "value": "tw-justify-center", "label": "t:sections.hero_image_thin.settings.content_alignment.option_2" },
+        { "value": "tw-justify-end", "label": "t:sections.hero_image_thin.settings.content_alignment.option_3" }
+      ],
+      "info": "t:sections.hero_image_thin.settings.content_alignment_mobile.info",
+      "default": "tw-justify-start"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero_image_thin.name"
+    }
+  ]
+}
+{% endschema %}

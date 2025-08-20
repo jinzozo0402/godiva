@@ -1,0 +1,12 @@
+{% doc %}
+  Variant Picker
+
+  @param product - {Object}
+  @param class - {String}
+  @param show_group_picker - {Boolean}
+  @param hide_sold_out_variants - {Boolean}
+{% enddoc %}
+{%- unless show_group_picker -%}
+{%- else -%}
+  {%- render 'variant-picker-sibling', product: product, class: class -%}
+{%- endunless -%}

@@ -1,0 +1,82 @@
+{% doc %}
+  Product Badges Component
+  Renders badges for a given product (custom, sold out, discount).
+
+  @param {product} product - The product object to render badges for.
+  @param {boolean} [vertical] - If true, badges are output vertically.
+  @param {string} [types] - Comma-separated badge types: "custom", "sold_out", "discount". Defaults to all.
+  @param {string} [form_id] - Optional form ID to update badges when variant changes.
+  @param {string} [class] - Optional class to add to the badges container.
+{% enddoc %}
+
+{%- assign badge_types = types | default: 'custom, sold_out, discount' | split: ', ' -%}
+{%- assign badge_class = 'tw-flex tw-bg-primary-white tw-text-semantic-error text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[1]' -%}
+<div
+  class="badge-list tw-flex tw-items-center tw-gap-2{% if vertical %} tw-flex-col{% endif %} {{ class }}"
+>
+  {%- for badge_type in badge_types -%}
+    {%- assign badge_type = badge_type | strip -%}
+    {%- case badge_type -%}
+      {%- when 'custom' -%}
+        {%- assign custom_badges = product.metafields.custom.badges.value -%}
+        {%- if custom_badges != blank -%}
+          {%- for custom_badge in custom_badges -%}
+            <span class="{{- badge_class -}}">
+              {{ custom_badge }}
+            </span>
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if product.metafields.custom.set_quantity != blank -%}
+          <span
+            class="{{- badge_class -}}"
+            style="--custom-badge-background: var(--color-text-rgb); --custom-badge-text: var(--color-gold-rgb);"
+          >
+            {{ 'products.product.set_of_group' | t: count: product.metafields.custom.set_quantity }}
+          </span>
+        {%- endif -%}
+      {%- when 'sold_out' -%}
+        {%- if settings.show_sold_out_badge -%}
+          {%- if product.available == false -%}
+            <span
+              class="{{- badge_class -}}"
+            >
+              {{ 'products.product.sold_out' | t }}
+            </span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- when 'discount' -%}
+        {%- if settings.show_discount -%}
+          {%- assign is_variant_on_sale = false -%}
+          {%- if product.compare_at_price > product.price -%}
+            {%- assign is_variant_on_sale = true -%}
+            {%- if settings.discount_mode == 'percentage' -%}
+              {%- assign savings = product.compare_at_price
+                | minus: product.price
+                | times: 100.0
+                | divided_by: product.compare_at_price
+                | round
+                | append: '%'
+              -%}
+            {%- elsif settings.discount_mode == 'saving' -%}
+              {%- capture savings -%}{{ product.compare_at_price | minus: product.price | money }}{%- endcapture -%}
+            {%- endif -%}
+            <span
+              {% if settings.show_discount %}
+                discount-mode="{{ settings.discount_mode | escape }}"
+              {% endif -%}
+              {% if form_id != blank %}
+                form="{{ form_id }}"
+              {% endif %}
+              class="{{- badge_class -}}"
+            >
+              {%- if is_variant_on_sale and settings.discount_mode == 'sale' -%}
+                {{ 'products.product.on_sale' | t }}
+              {%- else -%}
+                {{ 'products.product.discount_badge_html' | t: savings: savings }}
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endfor -%}
+</div>

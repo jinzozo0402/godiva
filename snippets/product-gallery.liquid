@@ -1,0 +1,87 @@
+{% doc %}
+  Product Media
+
+  @param product - {Object}
+  @param form_id - {String}
+{% enddoc %}
+
+<product-gallery class="product-gallery tw-relative tw-block tw-w-full tw-px-5 tw-pb-[28px] lg:tw-w-1/2 lg:tw-pl-0 lg:tw-pr-10 lg:tw-pb-0 2xl:tw-pr-0">
+  <div class="product-gallery__container">
+    {%- render 'product-badges', product: product, form_id: form_id, class: 'tw-absolute tw-top-3 tw-left-3 tw-z-10' -%}
+    {%- if product.media.size > 0 -%}
+      <div class="product-gallery__carousel swiper" data-carousel>
+        <div class="product-gallery__inner swiper-wrapper">
+          {%- for media in product.media -%}
+            <div class="product-gallery__item swiper-slide" data-carousel-item>
+              {%- liquid
+                assign image_loading = false
+                if forloop.first
+                  assign image_loading = true
+                endif
+              -%}
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- render 'image-responsive',
+                    image: media,
+                    wrapper_class: 'product-gallery__image-wrapper',
+                    class: 'product-gallery__image',
+                    loading: image_loading,
+                    aspect_ratio: 'tw-aspect-square'
+                  -%}
+                {%- when 'video' -%}
+                  {{- media | video_tag: class: 'product-gallery__video' -}}
+                {%- when 'external_video' -%}
+                  {{- media | external_video_tag: class: 'product-gallery__external-video' -}}
+                {%- when 'model' -%}
+                  {{- media | model_viewer_tag: class: 'product-gallery__model' -}}
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="product-gallery__navigation swiper-navigation">
+          {% render 'button',
+            icon: 'long-left',
+            class: 'product-gallery__navigation-button swiper-button-prev',
+            button_style: 'solis-slider-left',
+            icon_class: 'tw-w-[30px] tw-h-6',
+            data_attribute: 'data-carousel-navigation-prev'
+          %}
+
+          {% render 'button',
+            icon: 'long-right',
+            class: 'product-gallery__navigation-button swiper-button-next',
+            button_style: 'solis-slider-right',
+            icon_class: 'tw-w-[30px] tw-h-6',
+            data_attribute: 'data-carousel-navigation-next'
+          %}
+        </div>
+        <div class="product-gallery__pagination swiper-pagination" data-carousel-pagination></div>
+      </div>
+      <div class="product-gallery__thumbs swiper" data-carousel-thumbs>
+        <div class="product-gallery__thumbs-wrapper swiper-wrapper">
+          {%- for media in product.media -%}
+            <div class="product-gallery__thumb swiper-slide" data-carousel-thumb>
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- render 'image-responsive',
+                    image: media,
+                    wrapper_class: 'product-gallery__thumb-wrapper',
+                    class: 'product-gallery__thumb-image',
+                    aspect_ratio: 'tw-aspect-square'
+                  -%}
+                {%- when 'video' -%}
+                  {{- media | video_tag: class: 'product-gallery__video' -}}
+                {%- when 'external_video' -%}
+                  {{- media | external_video_tag: class: 'product-gallery__external-video' -}}
+                {%- when 'model' -%}
+                  {{- media | model_viewer_tag: class: 'product-gallery__model' -}}
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'product-gallery__placeholder' }}
+    {%- endif -%}
+  </div>
+</product-gallery>

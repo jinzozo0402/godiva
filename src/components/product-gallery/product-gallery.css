@@ -1,0 +1,83 @@
+.product-gallery {
+  .product-gallery__carousel {
+    @apply tw-w-full;
+
+    .product-gallery__pagination {
+      @apply tw-relative tw-inset-0 tw-mx-auto tw-mt-3 tw-flex tw-flex-row tw-justify-center tw-gap-2;
+
+      @screen lg {
+        @apply tw-hidden;
+      }
+
+      .swiper-pagination-bullet {
+        @apply tw-mx-0 tw-size-2 tw-rounded-full tw-bg-neutral-8;
+
+        &.swiper-pagination-bullet-active {
+          @apply tw-bg-primary-velvet-black;
+        }
+      }
+    }
+
+    .product-gallery__navigation {
+      @apply tw-hidden;
+
+      @screen lg {
+        @apply tw-flex tw-opacity-0 tw-transition-opacity tw-duration-300;
+      }
+    }
+
+    &:hover {
+      .product-gallery__navigation {
+        @apply tw-opacity-100;
+      }
+    }
+  }
+
+  .product-gallery__thumbs {
+    @apply tw-m-0 tw-hidden;
+
+    @screen lg {
+      @apply tw-block;
+    }
+  }
+
+  .product-gallery__thumb {
+    @apply tw-size-20 tw-cursor-pointer;
+
+    &.swiper-slide-thumb-active {
+      @apply tw-border tw-border-solid tw-border-primary-velvet-black;
+    }
+  }
+
+  .product-gallery__navigation-button {
+    @apply tw-h-auto tw-w-auto tw-text-primary-velvet-black;
+
+    &:hover {
+      @apply tw-text-white;
+    }
+
+    &::after {
+      @apply tw-content-none;
+    }
+
+    &.swiper-button-prev {
+      @apply tw-left-0;
+    }
+
+    &.swiper-button-next {
+      @apply tw-right-0;
+    }
+  }
+}
+
+.product-gallery__container {
+  @apply tw-relative tw-flex tw-w-full tw-flex-col;
+
+  @screen lg {
+    @apply tw-gap-6;
+  }
+}
+
+.product-gallery__thumb-image {
+  @apply tw-absolute tw-inset-0 tw-h-full tw-w-full tw-object-cover;
+}

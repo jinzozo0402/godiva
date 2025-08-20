@@ -1,0 +1,37 @@
+{% doc %}
+  Social list snippet
+
+  @param {string} class - (optional) The class
+  @param {string} class_item - (optional) The class for the item
+
+  @example
+  {% render 'social-list', class: 'footer-section__social-icons', class_item: 'footer-section__social-icon' %}
+{% enddoc %}
+
+<div class="social-list tw-flex tw-flex-row tw-gap-2 tw-flex-wrap tw-items-center {{ class }}">
+  {%- if settings.instagram_url != blank -%}
+    <a href="{{ settings.instagram_url }}" class="social-list__item {{ class_item }}">
+      {%- render 'icon', icon: 'instagram', class: 'tw-w-6 tw-h-6' -%}
+    </a>
+  {%- endif -%}
+  {%- if settings.facebook_url != blank -%}
+    <a href="{{ settings.facebook_url }}" class="social-list__item {{ class_item }}">
+      {%- render 'icon', icon: 'facebook', class: 'tw-w-6 tw-h-6' -%}
+    </a>
+  {%- endif -%}
+  {%- if settings.linkedin_url != blank -%}
+    <a href="{{ settings.linkedin_url }}" class="social-list__item {{ class_item }}">
+      {%- render 'icon', icon: 'linkedin', class: 'tw-w-6 tw-h-6' -%}
+    </a>
+  {%- endif -%}
+  {%- if settings.youtube_url != blank -%}
+    <a href="{{ settings.youtube_url }}" class="social-list__item {{ class_item }}">
+      {%- render 'icon', icon: 'youtube', class: 'tw-w-6 tw-h-6' -%}
+    </a>
+  {%- endif -%}
+  {%- if settings.tiktok_url != blank -%}
+    <a href="{{ settings.tiktok_url }}" class="social-list__item {{ class_item }}">
+      {%- render 'icon', icon: 'tiktok', class: 'tw-w-6 tw-h-6' -%}
+    </a>
+  {%- endif -%}
+</div>

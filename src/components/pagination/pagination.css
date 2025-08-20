@@ -1,0 +1,41 @@
+/**
+ * Pagination Component Styles
+ * Navigation controls for paginated content
+ */
+
+.pagination {
+  @apply tw-mt-12 tw-block tw-w-full tw-text-center;
+}
+
+.pagination__list {
+  @apply tw-inline-flex tw-flex-wrap tw-items-center tw-justify-center tw-gap-1.5;
+}
+
+.pagination__item {
+  @apply tw-flex tw-size-10 tw-items-center tw-justify-center;
+}
+
+.pagination__link {
+  @apply tw-flex tw-size-10 tw-items-center tw-justify-center tw-rounded-full tw-bg-transparent tw-transition-all tw-duration-200 tw-ease-in-out;
+
+  &:hover:not(
+      .pagination__link--disabled,
+      .pagination__link--active,
+      .pagination__link--prev,
+      .pagination__link--next
+    ) {
+    @apply tw-bg-neutral-10;
+  }
+
+  &:focus-visible {
+    @apply tw-outline-none tw-ring-2 tw-ring-primary-velvet-black tw-ring-offset-2 tw-ring-offset-white;
+  }
+
+  &.pagination__link--active {
+    @apply tw-border-primary-velvet-black tw-bg-primary-velvet-black tw-text-white;
+  }
+
+  &.pagination__link--disabled {
+    @apply tw-pointer-events-none tw-cursor-not-allowed tw-opacity-50;
+  }
+}

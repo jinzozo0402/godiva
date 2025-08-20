@@ -1,6 +1,6 @@
 {%- liquid
   assign section_id = 'content-side-image-' | append: section.id
-  assign image_wrapper_class_primary = 'tw-relative tw-w-full tw-h-full'
+  assign image_wrapper_class_primary = 'tw-w-full tw-h-full'
   assign image_class_primary = 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover'
   assign image_wrapper_class_secondary = 'tw-relative tw-w-full tw-h-full'
   assign image_class_secondary = 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover'
@@ -21,6 +21,7 @@
       assign image_wrapper_class_secondary = image_wrapper_class_secondary | append: ' tw-mr-[85px] lg:tw-mr-auto lg:tw-ml-[85px] 2xl:tw-ml-[168px]'
     endif
     assign content_media_class = 'content-side-image__media tw-relative tw-flex tw-flex-row tw-gap-1.5 tw-overflow-hidden lg:tw-w-full lg:tw-max-w-[500px] 2xl:tw-max-w-[664px] lg:tw-flex-shrink-0 lg:tw-pl-0 lg:tw-gap-4'
+    assign aspect_ratio_primary = 'tw-aspect-square'
   endif
 
   if section.settings.image_position == 'left'
@@ -79,12 +80,13 @@
       {%- endif -%}
     </div>
     {%- if section.settings.image_badge != blank -%}
-      {%- render 'image-responsive',
-        image: section.settings.image_badge,
-        wrapper_class: image_badge_class,
-        class: 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-contain',
-        width: 600
-      -%}
+      <div class="{{- image_badge_class -}}">
+        {{-
+          section.settings.image_badge
+          | image_url: width: 600
+          | image_tag: class: 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-contain'
+        -}}
+      </div>
     {%- endif -%}
   </div>
 </div>

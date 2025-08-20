@@ -1,0 +1,118 @@
+{% doc %}
+  Active Filters
+
+  Renders the currently active filters with remove buttons and clear all functionality.
+
+  @param {object} collection - (required) The collection object containing filters
+  @param {string} clear_all_label - (required) Translation key for clear all button
+  @param {string} price_ranges - (optional) Pipe-separated price range options
+  @param {string} class - (optional) Additional CSS classes
+
+  @example
+  {% render 'active-filters', collection: collection, clear_all_label: 'general.facets.clear_all' %}
+{% enddoc %}
+
+{%- liquid
+  assign has_active_filters = false
+
+  # Check if any filters are active
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign has_active_filters = true
+        break
+      endif
+    else
+      if filter.active_values.size > 0
+        assign has_active_filters = true
+        break
+      endif
+    endif
+  endfor
+-%}
+
+{%- if has_active_filters -%}
+  <div class="facets__active-filters {{ class }}" data-active-filters>
+    <div class="facets__active-filters-list" data-active-filters-list>
+      {%- liquid
+        assign total_filter_count = 0
+        assign visible_filter_count = 5
+        assign current_filter_index = 0
+      -%}
+
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+            {%- assign total_filter_count = total_filter_count | plus: 1 -%}
+            {%- assign min_value = filter.min_value.value | default: 0 -%}
+            {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
+            {%- assign current_filter_index = current_filter_index | plus: 1 -%}
+            {% comment %}
+              <div class="facets__active-filters-item text-overline is-first-load" data-active-filters-item data-value="{{ max_value }}" data-filter-index="{{ current_filter_index }}">
+                {{ min_value | money }} - {{ max_value | money }}
+                <a href="{{ filter.url_to_remove }}" data-active-filters-item-remove role="button" aria-label="Remove filter {{ min_value | money }} - {{ max_value | money }}">
+                  {%- render 'icon', icon: 'close', class: 'facets__active-filters-item-remove-icon' -%}
+                </a>
+              </div>
+            {% endcomment %}
+          {%- endif -%}
+        {%- elsif filter.active_values.size > 0 -%}
+          {%- for filter_value in filter.active_values -%}
+            {%- assign total_filter_count = total_filter_count | plus: 1 -%}
+            {%- assign current_filter_index = current_filter_index | plus: 1 -%}
+            <div
+              class="facets__active-filters-item text-overline"
+              data-active-filters-item
+              data-filter-index="{{ current_filter_index }}"
+            >
+              {{ filter_value.label }}
+              <a
+                href="{{ filter_value.url_to_remove }}"
+                data-active-filters-item-remove
+                role="button"
+                aria-label="Remove filter {{ filter_value.label }}"
+              >
+                {%- render 'icon', icon: 'close', class: 'facets__active-filters-item-remove-icon' -%}
+              </a>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if total_filter_count > visible_filter_count -%}
+        {%- assign hidden_count = total_filter_count | minus: visible_filter_count -%}
+        <div class="facets__active-filters-toggle" data-active-filters-toggle>
+          <button type="button" class="facets__active-filters-show-more" data-active-filters-show-more>
+            +{{ hidden_count }}
+            {%- render 'icon', icon: 'chev-expand', class: 'facets__active-filters-toggle-icon' -%}
+          </button>
+          <button
+            type="button"
+            class="facets__active-filters-show-less"
+            data-active-filters-show-less
+            style="display: none;"
+          >
+            SHOW LESS
+            {%- render 'icon', icon: 'chev-collapse', class: 'facets__active-filters-toggle-icon' -%}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- liquid
+      assign clear_all_href = collection.url
+      if collection.sort_by
+        assign clear_all_href = clear_all_href | append: '?sort_by=' | append: collection.sort_by
+      endif
+    -%}
+
+    {% render 'button',
+      content: clear_all_label,
+      href: clear_all_href,
+      class: 'facets__active-filters-clear-all',
+      button_style: 'tertiary',
+      size: 'small',
+      data_attribute: 'data-active-filters-clear-all'
+    %}
+  </div>
+{%- endif -%}

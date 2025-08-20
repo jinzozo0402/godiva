@@ -22,3 +22,7 @@
     @apply tw-block;
   }
 }
+
+.main-search-results-list {
+  @apply tw-mt-4 tw-flex tw-flex-col tw-gap-4;
+}

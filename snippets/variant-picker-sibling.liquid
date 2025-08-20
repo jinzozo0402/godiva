@@ -1,0 +1,106 @@
+{% doc %}
+  Variant Picker Sibling
+
+  @param product - {Object}
+  @param class - {String}
+{% enddoc %}
+
+{%- liquid
+  if product.metafields.custom.product_group != blank
+    assign products_group_piece_count = product.metafields.custom.product_group.value.products.value
+  endif
+
+  if product.metafields.custom.product_group_ribbon != blank
+    assign products_group_ribbon = product.metafields.custom.product_group_ribbon.value.products.value
+  endif
+-%}
+<div class="variant-picker-sibling {{ class }}">
+  <div class="variant-picker-sibling__container">
+    {%- if products_group_ribbon != blank -%}
+      {%- assign ribbon_option = product.options_with_values | where: 'name', 'Ribbon' | first -%}
+      <div class="variant-picker-sibling__item-ribbon-container">
+        <div class="variant-picker-sibling__item-title">
+          <span class="text-title2 tw-uppercase">Ribbon:</span>
+          <span class="text-subtitle1">{{ ribbon_option.values | first }}</span>
+        </div>
+        <div class="variant-picker-sibling__item-ribbon-list">
+          {%- assign base_option_name = '' -%}
+          {%- for option in product.options_with_values -%}
+            {%- if option.name contains 'Ribbon' or option.name contains 'Color' -%}
+              {%- assign base_option_name = option.name -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for ribbonProduct in products_group_ribbon -%}
+            {%- assign group_option_names = ribbonProduct.options_with_values | map: 'name' -%}
+            {%- if group_option_names contains base_option_name -%}
+              {%- assign ribbon_variant = ribbonProduct.selected_or_first_available_variant -%}
+              {%- assign selected = false -%}
+              {%- if ribbon_variant.id == product.selected_or_first_available_variant.id -%}
+                {%- assign selected = true -%}
+              {%- endif -%}
+              {%- assign ribbon_option_index = null -%}
+              {%- for option in ribbonProduct.options_with_values -%}
+                {%- if option.name == base_option_name -%}
+                  {%- assign ribbon_option_index = forloop.index0 -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign ribbon_value = ribbon_variant.options[ribbon_option_index] -%}
+              <a
+                href="{{ ribbon_variant.url }}"
+                class="variant-picker-sibling__item-ribbon-swatch{% if selected %} selected{% endif %}{% if ribbon_value == 'White' %} swatch-white{% endif %}"
+                aria-label="{{ ribbon_variant.title }}"
+              >
+                <span
+                  class="variant-picker-sibling__item-ribbon-swatch-color"
+                  style="background-color: {{ ribbon_value }}"
+                ></span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if products_group_piece_count != blank -%}
+      {%- assign piece_count_option = product.options_with_values | where: 'name', 'Piece Count' | first -%}
+      <div class="variant-picker-sibling__item-size-container">
+        <div class="variant-picker-sibling__item-title">
+          <span class="text-title2 tw-uppercase">Size:</span>
+          <span class="text-subtitle1">{{ piece_count_option.values | first }}</span>
+        </div>
+        <div class="variant-picker-sibling__item-size-list">
+          {%- assign base_option_name = '' -%}
+          {%- for option in product.options_with_values -%}
+            {%- if option.name contains 'Piece Count' -%}
+              {%- assign base_option_name = option.name -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for groupProduct in products_group_piece_count -%}
+            {%- assign group_option_names = groupProduct.options_with_values | map: 'name' -%}
+            {%- if group_option_names contains base_option_name -%}
+              {%- assign group_variant = groupProduct.selected_or_first_available_variant -%}
+              {%- assign selected = false -%}
+              {%- if group_variant.id == product.selected_or_first_available_variant.id -%}
+                {%- assign selected = true -%}
+              {%- endif -%}
+              {%- assign piece_option_index = null -%}
+              {%- for option in groupProduct.options_with_values -%}
+                {%- if option.name == base_option_name -%}
+                  {%- assign piece_option_index = forloop.index0 -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign piece_value = group_variant.options[piece_option_index] -%}
+              <a
+                href="{{ group_variant.url }}"
+                class="variant-picker-sibling__item-size text-t5{% if selected %} selected{% endif %}"
+                aria-label="{{ group_variant.title }}"
+              >
+                <span>{{ piece_value }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

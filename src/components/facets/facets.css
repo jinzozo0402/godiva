@@ -1,0 +1,240 @@
+/**
+ * Facets Component Styles
+ * Comprehensive filtering and sorting interface for collection pages
+ */
+
+.facets {
+  @apply tw-relative tw-mb-12 tw-block;
+}
+
+/**
+ * Filter Button (Mobile)
+ * Triggers the mobile filter modal
+ */
+.facets__filter-btn {
+  @apply tw-w-full;
+
+  @screen lg {
+    @apply tw-hidden;
+  }
+}
+
+/**
+ * Modal Header (Mobile)
+ * Contains the filter heading and close button
+ */
+.facets__heading-container {
+  @apply tw-container tw-flex tw-flex-row tw-items-center tw-justify-between tw-gap-5 tw-bg-neutral-11 tw-py-3;
+
+  @screen lg {
+    @apply tw-hidden;
+  }
+}
+
+.facets__heading {
+  @apply tw-uppercase tw-text-neutral-1;
+}
+
+/**
+ * Facets Form Container
+ * Modal on mobile, inline on desktop
+ */
+.facets__form {
+  @apply tw-pointer-events-none tw-invisible tw-fixed tw-left-0 tw-top-0 tw-z-50 tw-flex tw-h-full tw-w-full tw-flex-col tw-bg-white tw-opacity-0 tw-transition-opacity tw-duration-300;
+
+  @screen lg {
+    @apply tw-pointer-events-auto tw-visible tw-relative tw-z-10 tw-block tw-bg-transparent tw-opacity-100;
+  }
+
+  /* Modal open state */
+  &.is-open {
+    @apply tw-pointer-events-auto tw-visible tw-opacity-100;
+  }
+}
+
+.facets__list {
+  @apply tw-container tw-mt-6 tw-flex tw-h-auto tw-grow tw-flex-col tw-overflow-x-auto;
+
+  @screen lg {
+    @apply tw-flex-row tw-flex-wrap tw-justify-between tw-gap-8 tw-overflow-visible tw-p-0;
+  }
+}
+
+.facets__item {
+  @apply tw-border-t tw-border-solid tw-border-neutral-9;
+
+  @screen lg {
+    @apply tw-relative tw-flex-grow tw-cursor-pointer tw-border-b tw-border-t-0;
+  }
+
+  @screen 2xl {
+    @apply tw-min-w-[400px];
+  }
+
+  @screen 3xl {
+    @apply tw-min-w-[488px];
+  }
+
+  &.facets__item--sort-by {
+    @screen lg {
+      @apply tw-hidden;
+    }
+  }
+}
+
+.facets__item-title {
+  @apply tw-flex tw-list-none tw-flex-row tw-items-center tw-justify-between tw-gap-2 tw-py-3 tw-pl-3 tw-pr-2 tw-uppercase tw-text-neutral-1;
+
+  &::-webkit-details-marker {
+    @apply tw-hidden;
+  }
+}
+
+.facets__item-title-label {
+  @apply tw-flex tw-flex-row tw-items-center tw-gap-1;
+}
+
+.facets__item-title-label-icon {
+  @apply tw-h-6 tw-w-6 tw-transition-transform tw-duration-300 tw-ease-in-out;
+
+  [open] & {
+    @apply tw-rotate-180;
+  }
+}
+
+.facets__item-content {
+  @apply tw-mb-5 tw-py-2 tw-pl-1 tw-pr-3;
+
+  @screen lg {
+    @apply tw-absolute tw-left-0 tw-top-14 tw-z-10 tw-mb-0 tw-w-full tw-bg-white tw-px-2.5 tw-py-5 tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+
+    [open] & {
+      @apply tw-visible tw-opacity-100;
+    }
+  }
+}
+
+.facets__item-content-inner-list {
+  @apply tw-flex tw-flex-col tw-gap-2;
+}
+
+.facets__submit {
+  @apply tw-container tw-py-4 tw-shadow-[0px_0px_8px_0px_rgba(10,10,10,0.12)];
+
+  @screen lg {
+    @apply tw-hidden;
+  }
+}
+
+.facets__submit-btn {
+  @apply tw-w-full;
+}
+
+.facets__sort-by-container {
+  @apply tw-mt-4;
+
+  @screen lg {
+    @apply tw-mt-8 tw-flex tw-flex-row tw-items-start tw-justify-between tw-gap-8;
+  }
+
+  @screen 2xl {
+    @apply tw-gap-[144px];
+  }
+}
+
+.facets__sort-by {
+  @apply tw-relative tw-hidden;
+
+  @screen lg {
+    @apply tw-block tw-shrink-0;
+  }
+}
+
+.facets__sort-by-title-label {
+  @apply tw-flex tw-flex-row tw-items-center tw-gap-1;
+}
+
+.facets__sort-by-title-label-icon {
+  @apply tw-h-4 tw-w-4 tw-transition-transform tw-duration-300 tw-ease-in-out;
+
+  .is-open & {
+    @apply tw-rotate-180;
+  }
+}
+
+.facets__sort-by-list-container {
+  @apply tw-invisible tw-absolute tw-right-0 tw-top-[28px] tw-z-10 tw-cursor-pointer tw-bg-white tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+
+  &.is-open {
+    @apply tw-visible tw-opacity-100;
+  }
+}
+
+.facets__sort-by-list {
+  @apply tw-flex tw-min-w-[236px] tw-flex-col tw-py-2 tw-pl-2.5 tw-pr-2;
+}
+
+.facets__sort-by-list-item {
+  @apply tw-py-1;
+}
+
+.facets__active-filters {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-gap-4;
+
+  @screen lg {
+    @apply tw-flex-row tw-flex-nowrap tw-items-start;
+  }
+
+  .facets__active-filters-clear-all {
+    @apply tw-mt-0.5 tw-shrink-0 tw-underline-offset-2;
+  }
+}
+
+.facets__active-filters-item {
+  @apply tw-flex tw-flex-row tw-items-center tw-gap-1 tw-py-1 tw-pl-1.5 tw-pr-1 tw-uppercase;
+
+  &.is-first-load {
+    @apply !tw-hidden;
+  }
+}
+
+.facets__active-filters-list {
+  @apply tw-flex tw-flex-wrap tw-items-center tw-gap-2;
+}
+
+.facets__active-filters-item-remove-icon {
+  @apply tw-h-4 tw-w-4 tw-p-0.5;
+}
+
+.facets__active-filters-toggle {
+  @apply tw-flex tw-items-center;
+}
+
+.facets__active-filters-show-more,
+.facets__active-filters-show-less {
+  @apply tw-flex tw-cursor-pointer tw-flex-row tw-items-center tw-gap-1 tw-border-none tw-bg-transparent tw-py-1 tw-pl-1.5 tw-pr-1 tw-text-overline tw-uppercase tw-text-neutral-1 tw-transition-colors tw-duration-200 hover:tw-text-neutral-2;
+}
+
+.facets__active-filters-toggle-icon {
+  @apply tw-h-4 tw-w-4;
+}
+
+/* Hide filters beyond the first 5 by default */
+.facets__active-filters-item[data-filter-index]:not([data-filter-index="1"]):not([data-filter-index="2"]):not(
+    [data-filter-index="3"]
+  ):not([data-filter-index="4"]):not([data-filter-index="5"]) {
+  @apply tw-hidden;
+}
+
+/* Show all filters when expanded */
+.facets__active-filters.is-expanded .facets__active-filters-item[data-filter-index] {
+  @apply !tw-block;
+}
+
+.facets__sort-by-container-inner {
+  @apply tw-flex tw-flex-grow tw-flex-row tw-flex-wrap tw-items-center tw-gap-4;
+
+  @screen lg {
+    @apply tw-flex-nowrap tw-items-start;
+  }
+}

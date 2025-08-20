@@ -1,0 +1,43 @@
+.variant-picker-sibling {
+  @apply tw-pt-6;
+}
+
+.variant-picker-sibling__container {
+  @apply tw-flex tw-flex-col tw-gap-6;
+}
+
+.variant-picker-sibling__item-title {
+  @apply tw-flex tw-flex-row tw-items-center tw-gap-1;
+}
+
+.variant-picker-sibling__item-size {
+  @apply tw-min-h-12 tw-min-w-[100px] tw-border tw-border-solid tw-border-neutral-8 tw-p-3 tw-text-center;
+
+  &.selected {
+    @apply tw-border-secondary-warm-gold-shade tw-bg-secondary-warm-gold-tint-3;
+  }
+}
+
+.variant-picker-sibling__item-size-list {
+  @apply tw-mt-3 tw-flex tw-flex-wrap tw-items-center tw-gap-3;
+}
+
+.variant-picker-sibling__item-ribbon-list {
+  @apply tw-mt-3 tw-flex tw-flex-wrap tw-items-center tw-gap-2;
+}
+
+.variant-picker-sibling__item-ribbon-swatch-color {
+  @apply tw-block tw-size-full tw-rounded-full;
+
+  .swatch-white & {
+    @apply tw-border tw-border-solid tw-border-primary-velvet-black;
+  }
+}
+
+.variant-picker-sibling__item-ribbon-swatch {
+  @apply tw-size-[30px] tw-rounded-full tw-border tw-border-solid tw-border-transparent tw-bg-transparent tw-p-1;
+
+  &.selected {
+    @apply tw-border-secondary-warm-gold-shade tw-bg-secondary-warm-gold-tint-3;
+  }
+}

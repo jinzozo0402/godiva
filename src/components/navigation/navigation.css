@@ -169,7 +169,7 @@
 }
 
 .navigation__mega-menu-item-image {
-  @apply tw-h-full tw-w-full tw-object-cover tw-transition-all tw-duration-300 tw-ease-in-out;
+  @apply tw-absolute tw-inset-0 tw-h-full tw-w-full tw-object-cover tw-transition-all tw-duration-300 tw-ease-in-out;
 }
 
 .navigation__mega-menu-item-icon {

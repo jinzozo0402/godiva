@@ -1,154 +1,73 @@
 {% doc %}
-  Image responsive snippet
+  Image responsive snippet (Shopify media filter version)
 
-  @param image - The image object
-  @param sizes - Override sizes attribute (optional)
-  @param loading - Override loading attribute (optional, default: 'lazy')
-  @param class - Additional CSS classes (optional)
-  @param wrapper_class - Wrapper div classes (optional)
-  @param aspect_ratio - Aspect ratio class (optional, e.g., 'tw-aspect-square', 'tw-aspect-video')
-  @param width - Override width (optional)
-  @param height - Override height (optional)
-  @param quality - Image quality (optional, default: 80)
-  @param format - Image format (optional, default: 'webp')
-  @param placeholder - Show placeholder while loading (optional, default: true)
-  @param crop - Enable image cropping (optional, default: false)
-
-  @example
-  {% render 'image-responsive', image: image, class: 'tw-w-full tw-h-full' %}
-  {% render 'image-responsive', image: image, aspect_ratio: 'tw-aspect-square' %}
-  {% render 'image-responsive', image: image, crop: true %}
+  @param image - {Object} - The image object (required)
+  @param class - {String} - Additional CSS classes for <img> (optional)
+  @param wrapper_class - {String} - Wrapper div classes (optional)
+  @param aspect_ratio - {String} - Aspect ratio class (optional, if not set, use natural ratio)
+  @param loading - {Boolean} - Loading attribute (optional, default: 'lazy')
+  @param format - {String} - Image format (optional, default: 'webp')
+  @param sizes - {String} - Sizes attribute (optional, default: responsive)
+  @param object_fit - {String} - Object fit attribute (optional, default: 'contain'),
+  @param image_widths - {String} - Image widths attribute (optional, default: '320,480,640,768,1024,1280,1536,1920')
 {% enddoc %}
 
 {%- liquid
-  # Set default values
-  assign image_loading = loading | default: 'lazy'
-  assign image_quality = quality | default: 80
+  assign image_loading = loading | default: false
   assign image_format = format | default: 'webp'
-  assign show_placeholder = placeholder | default: false
-  assign image_crop = crop | default: false
-  assign image_width = width | default: image.width
-  assign image_height = height | default: image.height
-  assign has_aspect_ratio = false
+  assign image_sizes = sizes | default: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 800px'
+  assign image_widths = image_widths | default: '320,480,640,768,1024,1280,1536,1920'
+  assign final_wrapper_class = 'tw-relative tw-overflow-hidden'
+  assign class = class | default: 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-contain'
+  assign object_fit = object_fit | default: 'contain'
+  if wrapper_class != blank
+    assign final_wrapper_class = final_wrapper_class | append: ' ' | append: wrapper_class
+  endif
 
-  # Generate responsive srcset if image exists
-  if image
-    assign srcset_sizes = '320,480,640,768,1024,1280,1536,1920'
-    assign srcset_array = srcset_sizes | split: ','
-    assign srcset_items = ''
+  assign use_natural_ratio = false
+  assign wrapper_style = ''
+  if aspect_ratio == blank and image and image.width and image.height and image.width > 0 and image.height > 0
+    assign use_natural_ratio = true
+    assign ratio = image.width | times: 1.0 | divided_by: image.height
+    assign wrapper_style = 'aspect-ratio: ' | append: ratio | append: ';'
+  endif
 
-    for size in srcset_array
-      assign size_num = size | plus: 0
-      if size_num <= image.width
-        if image_crop
-          assign img_url = image | image_url: width: size_num, height: image_height, quality: image_quality, format: image_format
-        else
-          assign img_url = image | image_url: width: size_num, quality: image_quality, format: image_format
-        endif
-        if forloop.first
-          assign srcset_items = img_url | append: ' ' | append: size | append: 'w'
-        else
-          assign srcset_items = srcset_items | append: ', ' | append: img_url | append: ' ' | append: size | append: 'w'
-        endif
-      endif
-    endfor
+  if aspect_ratio != blank
+    assign final_wrapper_class = final_wrapper_class | append: ' ' | append: aspect_ratio
+  endif
 
-    # Default sizes attribute for responsive behavior
-    assign default_sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
-    assign image_sizes = sizes | default: image.sizes | default: default_sizes
+  if image_loading
+    assign loading_text = 'eager'
+  else
+    assign loading_text = 'lazy'
+  endif
 
-    # Generate main image URL
-    if image_crop
-      assign main_image_url = image | image_url: width: image_width, height: image_height, quality: image_quality, format: image_format
-    else
-      assign main_image_url = image | image_url: width: image_width, quality: image_quality, format: image_format
-    endif
+  if aspect_ratio != blank
+    assign class = class | append: ' ' | append: 'tw-absolute tw-inset-0 tw-w-full tw-h-full'
+  endif
 
-    # Wrapper classes with aspect ratio validation
-    assign wrapper_base_classes = 'tw-relative tw-overflow-hidden'
-
-    # Validate and apply aspect ratio
-    if aspect_ratio != blank
-      # Check if aspect_ratio starts with tw- or is a valid aspect ratio class
-      assign valid_ratios = 'tw-aspect-square,tw-aspect-video,tw-aspect-photo,tw-aspect-classic,tw-aspect-portrait,tw-aspect-landscape-wide,aspect-square,aspect-video,aspect-photo,aspect-classic,aspect-portrait,aspect-landscape-wide'
-      assign ratio_array = valid_ratios | split: ','
-      assign is_valid = false
-
-      for valid_ratio in ratio_array
-        if aspect_ratio == valid_ratio
-          assign is_valid = true
-          break
-        endif
-      endfor
-
-      # If valid ratio or starts with tw-aspect-, apply it
-      if is_valid or aspect_ratio contains 'tw-aspect-' or aspect_ratio contains 'aspect-'
-        assign wrapper_base_classes = wrapper_base_classes | append: ' ' | append: aspect_ratio
-        assign has_aspect_ratio = true
-      endif
-    endif
-
-    assign final_wrapper_class = wrapper_base_classes | append: ' ' | append: wrapper_class
-
-    if wrapper_class contains 'tw-absolute'
-      assign final_wrapper_class = final_wrapper_class | replace: 'tw-relative', ''
-    endif
-
-    # Prepare CSS classes for image based on whether we have aspect ratio and crop setting
-    if has_aspect_ratio
-      # When aspect ratio is set, use absolute positioning to fill container
-      if image_crop
-        assign base_classes = 'tw-absolute tw-top-0 tw-left-0 tw-w-full tw-h-full tw-object-cover tw-transition-opacity tw-duration-300'
-      else
-        assign base_classes = 'tw-absolute tw-top-0 tw-left-0 tw-w-full tw-h-full tw-object-contain tw-transition-opacity tw-duration-300'
-      endif
-    else
-      # Default responsive image classes
-      if image_crop
-        assign base_classes = 'tw-object-cover tw-transition-opacity tw-duration-300'
-      else
-        assign base_classes = 'tw-object-contain tw-transition-opacity tw-duration-300'
-      endif
-    endif
-    assign image_classes = base_classes | append: ' ' | append: class
+  if object_fit != blank
+    assign class = class | append: ' ' | append: 'tw-object-' | append: object_fit
   endif
 -%}
-
 {%- if image -%}
   <div
-    class="{{ final_wrapper_class }}"
-    {% if show_placeholder %}
-      data-placeholder="true"
+    class="{{- final_wrapper_class -}}"
+    {% if use_natural_ratio and wrapper_style != blank %}
+      style="{{ wrapper_style }}"
     {% endif %}
   >
-    {%- if show_placeholder -%}
-      <div class="tw-absolute tw-inset-0 tw-bg-gray-100 tw-animate-pulse">
-        <svg class="tw-w-full tw-h-full tw-text-gray-300" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-        </svg>
-      </div>
-    {%- endif -%}
-
-    <img
-      src="{{ main_image_url }}"
-      {% if srcset_items != blank %}
-        srcset="{{ srcset_items }}"
-      {% endif %}
-      {% if image_sizes != blank %}
-        sizes="{{ image_sizes }}"
-      {% endif %}
-      alt="{{ image.alt | escape | default: '' }}"
-      loading="{{ image_loading }}"
-      width="{{ image_width | default: 800 }}"
-      height="{{ image_height | default: 600 }}"
-      class="{{ image_classes }}"
-      {% if show_placeholder %}
-        onload="this.style.opacity='1'; this.parentElement.querySelector('div')?.remove();"
-        style="opacity: 0;"
-      {% endif %}
-      decoding="async"
-    >
-
+    {{-
+      image
+      | image_url: width: 800, format: image_format
+      | image_tag:
+        class: class,
+        loading: loading_text,
+        widths: image_widths,
+        sizes: image_sizes,
+        decoding: 'async',
+        preload: image_loading
+    -}}
     {%- unless image.alt -%}
       <span class="tw-sr-only">{{ 'accessibility.open' | t | default: 'Image' }}</span>
     {%- endunless -%}

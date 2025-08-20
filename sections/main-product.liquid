@@ -1,0 +1,324 @@
+{%- render '_entry', path: 'sections/main-product' -%}
+{%- liquid
+  assign section_id = 'main-product-' | append: section.id
+  assign product_form_id = 'product-form-' | append: section.id
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+<main-product id="{{ section_id }}" class="main-product spacing-block-general">
+  <div class="main-product__container lg:tw-container tw-mx-auto">
+    {%- render 'breadcrumbs', collection: product.collections[0], class: 'tw-px-5 lg:tw-px-0 tw-mb-7 lg:tw-mb-6' -%}
+    <div class="main-product__content-wrapper tw-flex tw-flex-col lg:tw-flex-row">
+      {%- render 'product-gallery', product: product, form_id: product_form_id -%}
+      <div class="main-product__content tw-w-full tw-pt-8 tw-pb-12 tw-bg-white tw-px-5 lg:tw-w-1/2 lg:tw-mt-0 lg:tw-pt-10 lg:tw-pb-14 lg:tw-px-6 2xl:tw-px-12 2xl:tw-ml-16">
+        <div class="main-product__content-inner">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'product_heading' -%}
+                <div class="main-product__content-block">
+                  <h2 class="text-t2 tw-uppercase">{{- product.title -}}</h2>
+                  {%- if block.settings.info != blank -%}
+                    <div class="text-subtitle1 tw-text-neutral-4 tw-mt-3">{{- block.settings.info -}}</div>
+                  {%- endif -%}
+                  {%- if product.description != blank -%}
+                    <div class="text-subtitle1 tw-text-neutral-4 tw-mt-3 tw-pb-6 lg:tw-pr-8">
+                      {{- product.description -}}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'product_price' -%}
+                <div class="main-product__price-block tw-pt-4 tw-pb-3 tw-border-b tw-border-neutral-8 tw-border-solid">
+                  <div class="text-t3 tw-uppercase tw-text-primary-velvet-black tw-flex tw-items-center tw-gap-2">
+                    <span>{{- product.price | money -}}</span>
+                    {%- if product.compare_at_price != blank and product.compare_at_price > product.price -%}
+                      <span class="tw-line-through tw-text-neutral-6">{{- product.compare_at_price | money -}}</span>
+                    {%- endif -%}
+                  </div>
+                  {%- if block.settings.show_preview -%}
+                    <div id="BVRRRatingSummaryContainer" class="text-t3 tw-text-primary-velvet-black"></div>
+                    <script>
+                      window.bvCallback = function () {
+                        $BV.ui('rr', 'show', {
+                          productId: '{{ product.handle }}',
+                          containerPrefix: 'BVRRRatingSummaryContainer'
+                        })
+                      }
+                    </script>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'product_variant' -%}
+                {%- render 'variant-picker',
+                  product: product,
+                  show_group_picker: block.settings.show_group_picker,
+                  hide_sold_out_variants: block.settings.hide_sold_out_variants,
+                  class: 'main-product__variant-block'
+                -%}
+
+              {%- when 'product_actions' -%}
+                {%- render 'product-form',
+                  product: product,
+                  product_form_id: product_form_id,
+                  class: 'main-product__actions-block tw-pt-8 tw-pb-4',
+                  class_form: 'js-product-form'
+                -%}
+
+              {%- when 'product_availability' -%}
+                {%- liquid
+                  assign availability_label = 'products.product.availability' | t
+                  assign availability_text = 'products.product.out_of_stock' | t
+                  assign availability_in_stock = 'products.product.in_stock' | t
+
+                  if product.available
+                    assign availability_text = 'products.product.in_stock' | t
+                  endif
+                -%}
+                <div class="main-product__availability-block tw-flex tw-flex-row tw-justify-between tw-gap-2 tw-items-center tw-pb-8">
+                  <div class="text-subtitle1 tw-text-neutral-6">{{ availability_label }}: {{ availability_text }}</div>
+                  {%- if block.settings.icon_1 != blank or block.settings.icon_2 != blank -%}
+                    <div class="main-product__availability-icons tw-flex tw-flex-row tw-gap-3">
+                      {%- if block.settings.icon_1 != blank -%}
+                        {{-
+                          block.settings.icon_1
+                          | image_url: width: 50
+                          | image_tag: class: 'tw-w-auto tw-h-6 tw-object-contain', alt: 'Availability Icon 1'
+                        -}}
+                      {%- endif -%}
+                      {%- if block.settings.icon_2 != blank -%}
+                        {{-
+                          block.settings.icon_2
+                          | image_url: width: 50
+                          | image_tag: class: 'tw-w-auto tw-h-6 tw-object-contain', alt: 'Availability Icon 2'
+                        -}}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'product_collapsible' -%}
+                {%- render 'collapsible-item', block: block, class: 'main-product__collapsible-block' -%}
+
+              {%- when 'product_social' -%}
+                {%- render 'social-list',
+                  class: 'main-product__social-block tw-text-primary-white tw-mt-6',
+                  class_item: 'tw-size-10 tw-p-2 tw-rounded-full tw-overflow-hidden',
+                  title: product.title,
+                  content: product.description,
+                  url: product.url,
+                  image: product.featured_image,
+                  use_share_links: true
+                -%}
+
+              {%- when '@app' -%}
+                <div class="main-product__app-block">
+                  {%- render block -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+  {%- if section.settings.show_sticky_atc -%}
+    {%- assign sticky_atc_form_id = 'sticky-atc-form-' | append: section.id -%}
+    {%- render 'product-form',
+      product: product,
+      product_form_id: sticky_atc_form_id,
+      class: 'main-product__sticky-atc js-sticky-atc-wrapper',
+      class_form: 'js-sticky-atc-form',
+      show_product_info: true
+    -%}
+  {%- endif -%}
+</main-product>
+
+<script type="application/ld+json">
+  {{ section.settings.product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sticky_atc",
+      "label": "t:sections.main_product.settings.show_sticky_atc",
+      "info": "t:sections.main_product.settings.show_sticky_atc_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_heading",
+      "name": "t:sections.main_product.blocks.product_heading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "info",
+          "label": "t:sections.main_product.blocks.product_heading.settings.info"
+        }
+      ]
+    },
+    {
+      "type": "product_price",
+      "name": "t:sections.main_product.blocks.product_price.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_preview",
+          "label": "t:sections.main_product.blocks.product_price.settings.show_preview",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "product_variant",
+      "name": "t:sections.main_product.blocks.product_variant.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "hide_sold_out_variants",
+          "label": "t:sections.main_product.blocks.product_variant.settings.hide_sold_out_variants",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_group_picker",
+          "label": "t:sections.main_product.blocks.product_variant.settings.show_group_picker",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "product_actions",
+      "name": "t:sections.main_product.blocks.product_actions.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "t:sections.main_product.blocks.product_actions.settings.show_dynamic_checkout",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "product_availability",
+      "name": "t:sections.main_product.blocks.product_availability.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "t:sections.main_product.blocks.product_availability.settings.icon_1"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "t:sections.main_product.blocks.product_availability.settings.icon_2"
+        }
+      ]
+    },
+    {
+      "type": "product_collapsible",
+      "name": "t:sections.main_product.blocks.product_collapsible.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "t:sections.main_product.blocks.product_collapsible.settings.open_by_default",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_top",
+          "label": "t:sections.main_product.blocks.product_collapsible.settings.show_border_top",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_bottom",
+          "label": "t:sections.main_product.blocks.product_collapsible.settings.show_border_bottom",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main_product.blocks.product_collapsible.settings.title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.product_collapsible.settings.content"
+        }
+      ]
+    },
+    {
+      "type": "product_social",
+      "name": "t:sections.main_product.blocks.product_social.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

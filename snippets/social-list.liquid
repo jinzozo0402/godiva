@@ -3,35 +3,153 @@
 
   @param {string} class - (optional) The class
   @param {string} class_item - (optional) The class for the item
+  @param {string} title - (optional) Title to share, falls back to page title
+  @param {string} content - (optional) Content/description to share, falls back to page description
+  @param {string} url - (optional) URL to share, falls back to current page URL
+  @param {string} image - (optional) Image URL to share
+  @param {boolean} use_share_links - (optional) Use share links instead of profile links, default: false
 
   @example
   {% render 'social-list', class: 'footer-section__social-icons', class_item: 'footer-section__social-icon' %}
+  @example
+  with share links
+  {% render 'social-list', 
+    class: 'product-share-icons',
+    title: product.title,
+    content: product.description,
+    url: product.url,
+    image: product.featured_image,
+    use_share_links: true
+  %}
 {% enddoc %}
 
+{%- liquid
+  assign title = title | default: page_title | url_encode
+  assign content = content | default: page_description | url_encode
+  assign url = url | prepend: shop.url | url_encode
+  assign image = image | url_encode
+  assign use_share_links = use_share_links | default: false
+
+  if use_share_links
+    assign instagram_url = 'https://www.instagram.com/sharer.php?u=' | append: url
+    assign facebook_url = 'https://www.facebook.com/sharer/sharer.php?u=' | append: url
+    assign linkedin_url = 'https://www.linkedin.com/sharing/share-offsite/?url=' | append: url
+    assign twitter_url = 'https://twitter.com/intent/tweet?text=' | append: title | append: '&url=' | append: url
+    assign pinterest_url = 'https://pinterest.com/pin/create/button/?url=' | append: url | append: '&description=' | append: title
+  else
+    assign instagram_url = settings.instagram_url
+    assign facebook_url = settings.facebook_url
+    assign linkedin_url = settings.linkedin_url
+    assign twitter_url = settings.twitter_url
+    assign pinterest_url = settings.pinterest_url
+  endif
+
+  assign class_link = class_item | prepend: 'social-list__item '
+-%}
+
 <div class="social-list tw-flex tw-flex-row tw-gap-2 tw-flex-wrap tw-items-center {{ class }}">
-  {%- if settings.instagram_url != blank -%}
-    <a href="{{ settings.instagram_url }}" class="social-list__item {{ class_item }}">
-      {%- render 'icon', icon: 'instagram', class: 'tw-w-6 tw-h-6' -%}
-    </a>
+  {%- if instagram_url != blank -%}
+    {% capture data_attr_instagram %}
+      rel="noopener noreferrer"
+      aria-label="{% if use_share_links %}Share on Instagram{% else %}Follow us on Instagram{% endif %}"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'instagram',
+      button_style: 'social',
+      href: instagram_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_instagram
+    %}
   {%- endif -%}
-  {%- if settings.facebook_url != blank -%}
-    <a href="{{ settings.facebook_url }}" class="social-list__item {{ class_item }}">
-      {%- render 'icon', icon: 'facebook', class: 'tw-w-6 tw-h-6' -%}
-    </a>
+
+  {%- if facebook_url != blank -%}
+    {% capture data_attr_facebook %}
+      rel="noopener noreferrer"
+      aria-label="{% if use_share_links %}Share on Facebook{% else %}Follow us on Facebook{% endif %}"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'facebook',
+      button_style: 'social',
+      href: facebook_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_facebook
+    %}
   {%- endif -%}
-  {%- if settings.linkedin_url != blank -%}
-    <a href="{{ settings.linkedin_url }}" class="social-list__item {{ class_item }}">
-      {%- render 'icon', icon: 'linkedin', class: 'tw-w-6 tw-h-6' -%}
-    </a>
+
+  {%- if linkedin_url != blank -%}
+    {% capture data_attr_linkedin %}
+      rel="noopener noreferrer"
+      aria-label="{% if use_share_links %}Share on LinkedIn{% else %}Follow us on LinkedIn{% endif %}"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'linkedin',
+      button_style: 'social',
+      href: linkedin_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_linkedin
+    %}
   {%- endif -%}
-  {%- if settings.youtube_url != blank -%}
-    <a href="{{ settings.youtube_url }}" class="social-list__item {{ class_item }}">
-      {%- render 'icon', icon: 'youtube', class: 'tw-w-6 tw-h-6' -%}
-    </a>
+
+  {%- if twitter_url != blank -%}
+    {% capture data_attr_twitter %}
+      rel="noopener noreferrer"
+      aria-label="{% if use_share_links %}Share on Twitter{% else %}Follow us on Twitter{% endif %}"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'x',
+      button_style: 'social',
+      href: twitter_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_twitter
+    %}
   {%- endif -%}
-  {%- if settings.tiktok_url != blank -%}
-    <a href="{{ settings.tiktok_url }}" class="social-list__item {{ class_item }}">
-      {%- render 'icon', icon: 'tiktok', class: 'tw-w-6 tw-h-6' -%}
-    </a>
+
+  {%- if pinterest_url != blank -%}
+    {% capture data_attr_pinterest %}
+      rel="noopener noreferrer"
+      aria-label="{% if use_share_links %}Share on Pinterest{% else %}Follow us on Pinterest{% endif %}"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'pinterest',
+      button_style: 'social',
+      href: pinterest_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_pinterest
+    %}
+  {%- endif -%}
+
+  {%- if settings.youtube_url != blank and use_share_links == false -%}
+    {% capture data_attr_youtube %}
+      rel="noopener noreferrer"
+      aria-label="Follow us on YouTube"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'youtube',
+      button_style: 'social',
+      href: settings.youtube_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_youtube
+    %}
+  {%- endif -%}
+
+  {%- if settings.tiktok_url != blank and use_share_links == false -%}
+    {% capture data_attr_tiktok %}
+      rel="noopener noreferrer"
+      aria-label="Follow us on TikTok"
+    {% endcapture %}
+    {% render 'button',
+      icon: 'tiktok',
+      button_style: 'social',
+      href: settings.tiktok_url,
+      icon_class: 'tw-w-6 tw-h-6',
+      class: class_link,
+      data_attribute: data_attr_tiktok
+    %}
   {%- endif -%}
 </div>

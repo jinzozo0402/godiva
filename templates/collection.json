@@ -1,10 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "hero_image_thin_68RVYm": {
+      "type": "hero-image-thin",
+      "name": "t:sections.hero_image_thin.name",
+      "settings": {
+        "title": "All Chocolate",
+        "image_desktop": "shopify://shop_images/5caa3ccd6b3f92bcb14e866c43207913fb28dbcf.png",
+        "image_mobile": "shopify://shop_images/11542ab63704cf523b01ce85283d73b113a95827.png",
+        "enable_gradient_overlay": true,
+        "gradient_color": "#1f1f1f",
+        "content_position_desktop": "lg:tw-items-center",
+        "content_position_mobile": "tw-items-start",
+        "content_alignment_desktop": "lg:tw-justify-start",
+        "content_alignment_mobile": "tw-justify-start"
+      }
+    },
+    "main_collection": {
+      "type": "main-collection",
+      "blocks": {
+        "promo_item_wJTHKP": {
+          "type": "promo_item",
+          "settings": {
+            "position": 2,
+            "title": "Give a gift she’ll love this Mother’s Day X",
+            "image": "shopify://shop_images/Media-16_9_1.png",
+            "cta_text": "Show Now",
+            "cta_url": "#"
+          }
+        },
+        "promo_item_7jW9pX": {
+          "type": "promo_item",
+          "settings": {
+            "position": 6,
+            "title": "New! Belgian Heritage Collection",
+            "image": "shopify://shop_images/Media-16_9.jpg",
+            "cta_text": "Shop Now",
+            "cta_url": "#"
+          }
+        }
+      },
+      "block_order": ["promo_item_wJTHKP", "promo_item_7jW9pX"],
+      "name": "t:sections.main_collection.name",
+      "settings": {
+        "products_per_page": 12,
+        "price_ranges": "$25 + Under-25|$50 + Under-50|$100 + Under-100|Luxury Gifts",
+        "sort_by_options": "Newest First:created-desc|Newest Last:created-asc|Price: High to Low:price-desc|Price: Low to High:price-asc",
+        "padding_top": 124,
+        "padding_top_mobile": 32,
+        "padding_bottom": 124,
+        "padding_bottom_mobile": 96
+      }
     }
   },
-  "order": [
-    "placeholder"
-  ]
+  "order": ["hero_image_thin_68RVYm", "main_collection"]
 }

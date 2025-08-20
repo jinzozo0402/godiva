@@ -1,0 +1,82 @@
+{% doc %}
+  Product Form
+
+  @param product - {Object}
+  @param class - {String}
+  @param product_form_id - {String}
+  @param class_form - {String}
+  @param show_product_info - {Boolean}
+{% enddoc %}
+
+{%- assign class_form = class_form | default: 'js-product-form' | append: ' product-form__form' -%}
+
+<div class="product-form {{ class }}">
+  {%- form 'product',
+    product,
+    id: product_form_id,
+    class: class_form,
+    novalidate: 'novalidate',
+    data-type: 'add-to-cart-form'
+  -%}
+    <input
+      type="hidden"
+      name="id"
+      value="{{ product.selected_or_first_available_variant.id }}"
+      {% if product.selected_or_first_available_variant.available == false
+        or product.selected_or_first_available_variant == null
+      %}
+        disabled
+      {% endif %}
+    >
+    {%- liquid
+      assign quantity_id = 'Quantity-' | append: section.id
+      assign atc_text = 'products.product.add_to_cart' | t
+
+      if product.selected_or_first_available_variant.available == false
+        assign atc_text = 'products.product.sold_out' | t
+      endif
+    -%}
+    {% capture input_attrs %}
+      step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+      form="{{ product_form_id }}"
+    {% endcapture %}
+
+    {% capture atc_attrs %}
+      {% if product.selected_or_first_available_variant.available == false
+        or product.selected_or_first_available_variant == null
+      %}
+        disabled
+      {% endif %}
+    {% endcapture %}
+
+    <div class="product-form__container">
+      {%- if show_product_info -%}
+        <div class="product-form__product-info">
+          <h3 class="text-title2 tw-uppercase tw-text-primary-velvet-black">{{- product.title -}}</h3>
+        </div>
+      {%- endif -%}
+
+      <div class="product-form__actions">
+        {%- render 'number-field',
+          class: 'product-form__actions-quantity',
+          name: 'quantity',
+          id: quantity_id,
+          min: product.selected_or_first_available_variant.quantity_rule.min,
+          max: product.selected_or_first_available_variant.quantity_rule.max,
+          input_attrs: input_attrs,
+          value: product.selected_or_first_available_variant.quantity_rule.min
+        -%}
+        {% render 'button',
+          type: 'submit',
+          name: 'add',
+          content: atc_text,
+          class: 'product-form__actions-button tw-w-full tw-grow',
+          data_attribute: atc_attrs
+        %}
+      </div>
+    </div>
+    {%- if block.settings.show_dynamic_checkout -%}
+      {{ form | payment_button }}
+    {%- endif -%}
+  {%- endform -%}
+</div>

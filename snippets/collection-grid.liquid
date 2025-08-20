@@ -1,0 +1,58 @@
+{% doc %}
+  Collection Grid
+
+  Renders a responsive grid of products with optional promo cards positioned at specific indices.
+
+  @param {object} products - (required) Array of product objects to display
+  @param {object} section - (required) Section object containing blocks for promo cards
+  @param {object} paginate - (optional) Pagination object for context
+
+  @example
+  {% render 'collection-grid', products: collection.products, section: section, paginate: paginate %}
+{% enddoc %}
+{%- liquid
+  assign promo_blocks = section.blocks | where: 'type', 'promo_item'
+  assign product_size = products.size
+  assign displayed_promo_positions = ''
+-%}
+
+<div
+  class="collection-grid"
+  data-collection-grid
+>
+  {%- comment -%} First pass: Render products with promo cards at correct positions {%- endcomment -%}
+  {%- for product in products -%}
+    {%- liquid
+      assign current_index = forloop.index0
+
+      for promo_block in promo_blocks
+        assign promo_position = promo_block.settings.position | default: 0
+        assign position_key = promo_position | append: ','
+
+        if promo_position == current_index and promo_position < product_size
+          unless displayed_promo_positions contains position_key
+            render 'collection-promo-card', promo_block: promo_block
+            assign displayed_promo_positions = displayed_promo_positions | append: position_key
+          endunless
+        endif
+      endfor
+    -%}
+
+    {%- render 'product-card', product: product -%}
+  {%- endfor -%}
+
+  {%- comment -%} Second pass: Render remaining promo cards that couldn't be placed {%- endcomment -%}
+  {%- for promo_block in promo_blocks -%}
+    {%- liquid
+      assign promo_position = promo_block.settings.position | default: 0
+      assign position_key = promo_position | append: ','
+
+      if promo_position >= product_size
+        unless displayed_promo_positions contains position_key
+          render 'collection-promo-card', promo_block: promo_block
+          assign displayed_promo_positions = displayed_promo_positions | append: position_key
+        endunless
+      endif
+    -%}
+  {%- endfor -%}
+</div>

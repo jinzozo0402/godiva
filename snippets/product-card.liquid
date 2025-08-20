@@ -17,9 +17,7 @@
   assign subtitle = product.metafields.custom.subtitle
 
   if product.images.size > 1
-    assign image_class = 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover tw-transition-opacity group-hover:md:tw-opacity-0 product-card__image_primary'
-  else
-    assign image_class = 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover'
+    assign image_wrapper_class = 'tw-transition-opacity group-hover:md:tw-opacity-0 product-card__image-primary-wrapper'
   endif
 
   assign add_to_cart_text = 'products.product.add_to_cart' | t
@@ -32,7 +30,7 @@
   endif
 %}
 
-<div class="{{ class | prepend: 'tw-relative '}}" {{ attributes }}>
+<div class="{{ class | prepend: 'tw-relative '}} tw-flex tw-flex-col" {{ attributes }}>
   <div class="tw-group tw-relative">
     <div class="{% if show_badges != false and badge_available %}tw-pt-8{% endif %} md:tw-pt-0 tw-relative tw-bg-secondary-product-gradient">
       {% if show_badges != false and badge_available %}
@@ -56,7 +54,15 @@
         data-product-card-image
       >
         {%- if product.featured_image != blank -%}
-          {{- product.featured_image | image_url: width: 600 | image_tag: class: image_class -}}
+          {%- render 'image-responsive',
+            image: product.featured_image,
+            class: 'product-card__image-primary',
+            wrapper_class: image_wrapper_class,
+            object_fit: 'cover',
+            aspect_ratio: 'tw-aspect-square',
+            image_widths: '320,480,640,768',
+            sizes: '(max-width: 768px) 50vw, 25vw'
+          -%}
         {%- else -%}
           {{- 'product-1' | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover' -}}
         {%- endif -%}
@@ -66,7 +72,7 @@
             product.images[1]
             | image_url: width: 600
             | image_tag:
-              class: 'tw-w-full tw-absolute tw-top-0 tw-left-0 tw-opacity-0 group-hover:md:tw-opacity-100 tw-transition-opacity product-card__image_secondary'
+              class: 'tw-w-full tw-absolute tw-top-0 tw-left-0 tw-opacity-0 tw-h-full tw-object-cover group-hover:md:tw-opacity-100 tw-transition-opacity product-card__image-secondary'
           -}}
         {% endif %}
       </a>
@@ -84,7 +90,7 @@
     </form>
   </div>
   <!-- Product Info -->
-  <div class="tw-mt-3 md:tw-mt-4">
+  <div class="tw-mt-3 md:tw-mt-4 tw-flex-grow tw-flex tw-flex-col">
     <div class="relative">
       <h3 class="text-title3 md:text-title1 tw-text-primary-velvet-black tw-uppercase">
         <a href="{{ product.url }}">{{ custom_title | default: product.title }}</a>
@@ -94,7 +100,7 @@
       {% endif %}
     </div>
 
-    <div class="relative tw-mt-4 tw-flex tw-flex-col">
+    <div class="relative tw-mt-4 tw-flex tw-flex-col tw-flex-grow tw-justify-end">
       <!-- Price + Rating -->
       <div class="tw-w-full tw-flex tw-justify-between tw-items-end tw-gap-3">
         <div class="tw-flex tw-flex-col md:tw-flex-row tw-items-start md:tw-items-center tw-gap-0.5 md:tw-gap-2">

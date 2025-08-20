@@ -1,0 +1,104 @@
+{% doc %}
+  Pagination
+
+  Renders a set of links for paginated results. Must be used within paginate tags.
+
+  @param {object} paginate_settings - (required) The paginate object from Shopify
+  @param {string} class - (optional) Additional CSS classes
+
+  @example
+  {% render 'pagination', paginate_settings: paginate, class: 'tw-mt-12' %}
+{% enddoc %}
+
+{%- liquid
+  assign current_page = paginate_settings.current_page
+  assign total_pages = paginate_settings.pages
+-%}
+
+{%- if paginate_settings.pages > 1 -%}
+  <nav
+    class="pagination {{ class }}"
+    role="navigation"
+    aria-label="{{ 'general.pagination.label' | t }}"
+    data-pagination
+  >
+    <ul class="pagination__list" role="list">
+      <li class="pagination__item">
+        {%- if paginate_settings.previous -%}
+          <a
+            href="{{ paginate_settings.previous.url }}"
+            class="pagination__link pagination__link--prev text-link1"
+            data-pagination-link
+            aria-label="{{ 'general.pagination.previous' | t }}"
+            rel="prev"
+          >
+            {% render 'icon', icon: 'nav-left', class: 'tw-w-6 tw-h-6' %}
+          </a>
+        {%- else -%}
+          <span
+            class="pagination__link pagination__link--disabled text-link1"
+            aria-label="{{ 'general.pagination.previous' | t }}"
+            aria-disabled="true"
+          >
+            {% render 'icon', icon: 'nav-left', class: 'tw-w-6 tw-h-6' %}
+          </span>
+        {%- endif -%}
+      </li>
+
+      {%- for part in paginate_settings.parts -%}
+        <li class="pagination__item">
+          {%- if part.is_link -%}
+            <a
+              href="{{ part.url }}"
+              class="pagination__link text-link1"
+              data-pagination-link
+              aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+            >
+              {{- part.title -}}
+            </a>
+          {%- else -%}
+            {%- if part.title == paginate_settings.current_page -%}
+              <span
+                class="pagination__link pagination__link--active text-link1"
+                aria-current="page"
+                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+              >
+                {{- part.title -}}
+              </span>
+            {%- else -%}
+              <span class="pagination__link pagination__link--page text-link1">
+                {{- part.title -}}
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+
+      <li class="pagination__item">
+        {%- if paginate_settings.next -%}
+          <a
+            href="{{ paginate_settings.next.url }}"
+            class="pagination__link pagination__link--next text-link1"
+            data-pagination-link
+            aria-label="{{ 'general.pagination.next' | t }}"
+            rel="next"
+          >
+            {% render 'icon', icon: 'nav-right', class: 'tw-w-6 tw-h-6' %}
+          </a>
+        {%- else -%}
+          <span
+            class="pagination__link pagination__link--disabled text-link1"
+            aria-label="{{ 'general.pagination.next' | t }}"
+            aria-disabled="true"
+          >
+            {% render 'icon', icon: 'nav-right', class: 'tw-w-6 tw-h-6' %}
+          </span>
+        {%- endif -%}
+      </li>
+    </ul>
+
+    <div class="tw-sr-only">
+      {{ 'general.pagination.page_info' | t: current: current_page, total: total_pages }}
+    </div>
+  </nav>
+{%- endif -%}

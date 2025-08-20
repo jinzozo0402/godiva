@@ -1,0 +1,57 @@
+.collapsible-item {
+  @apply tw-border-y-0 tw-border-solid tw-border-neutral-8 tw-px-3 tw-py-5;
+
+  &.collapsible-item--border-bottom {
+    @apply tw-border-b;
+  }
+
+  &.collapsible-item--border-top {
+    @apply tw-border-t;
+  }
+
+  .collapsible-item__icon {
+    @apply tw-h-6 tw-w-6;
+  }
+
+  .collapsible-item__icon-svg {
+    @apply tw-h-6 tw-w-6;
+
+    &.collapsible-item__icon--minus {
+      @apply tw-hidden;
+    }
+  }
+
+  &[open] {
+    .collapsible-item__icon--plus {
+      @apply tw-hidden;
+    }
+
+    .collapsible-item__icon--minus {
+      @apply tw-block;
+    }
+  }
+}
+
+.collapsible-item__summary {
+  @apply tw-flex tw-cursor-pointer tw-list-none tw-flex-row tw-items-center tw-justify-between tw-gap-3;
+
+  &::-webkit-details-marker {
+    @apply tw-hidden;
+  }
+}
+
+.collapsible-item__title {
+  @apply tw-grow tw-text-primary-velvet-black;
+}
+
+.collapsible-item__content {
+  @apply tw-mt-3 tw-text-neutral-4;
+
+  .collapsible-item--animated & {
+    @apply tw-max-h-0 tw-overflow-hidden tw-transition-[max-height] tw-duration-300 tw-ease-in-out;
+  }
+
+  .collapsible-item--animated[open] & {
+    @apply tw-max-h-[500px];
+  }
+}

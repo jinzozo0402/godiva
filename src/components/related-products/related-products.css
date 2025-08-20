@@ -86,11 +86,11 @@
     &.is-last {
       &:hover {
         .product-card__form,
-        .product-card__image_secondary {
+        .product-card__image-secondary {
           @apply !tw-opacity-0;
         }
 
-        .product-card__image_primary {
+        .product-card__image-primary {
           @apply !tw-opacity-100;
         }
       }
