@@ -5,7 +5,7 @@
   @param {String} class - The class name
 {% enddoc %}
 
-<div class="card-press {{ class }} tw-relative tw-py-8 tw-border-t tw-border-neutral-8 tw-border-solid tw-group lg:tw-pb-12">
+<div class="card-press {{ class }} tw-relative tw-py-8 tw-border-t tw-border-neutral-8 tw-border-solid tw-group tw-px-5 lg:tw-px-0 lg:tw-pb-12">
   <a
     href="{{ article.url }}"
     class="tw-absolute tw-inset-0 tw-w-full tw-h-full tw-z-10"
@@ -18,7 +18,7 @@
       {{- article.published_at | date: '%b %d, %Y' -}}
     </span>
   </div>
-  <h3 class="tw-text-primary-velvet-black text-lead tw-mt-2 lg:tw-mt-6">
+  <h3 class="tw-text-primary-velvet-black text-lead tw-mt-2 tw-max-w-[240px] md:tw-max-w-full lg:tw-mt-6">
     {{- article.title -}}
     {% render 'icon',
       icon: 'arrow-right',
