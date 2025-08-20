@@ -1,0 +1,103 @@
+{% doc %}
+  Input snippet
+
+  @param {string} name - (required) The input name
+  @param {string} [label] - (optional) The label of the input
+  @param {string} [id] - (optional) The id of the input
+  @param {number} [value] - (optional) The initial value of the input
+  @param {boolean} [required] - (optional) Required, default `false`
+  @param {string} [class] - (optional) Additional class
+  @param {string} [input_attrs] - (optional) Additional attributes
+  @param {number} [min] - (optional) Min value
+  @param {number} [max] - (optional) Max value
+
+  @example
+  {% render 'number-field', name: 'name' %}
+{% enddoc %}
+
+{%- liquid
+  assign value = value | default: 0
+
+  if min != blank and value < min
+    assign value = min
+  endif
+-%}
+
+{%- capture classes -%}
+  number-field
+  {% if class != blank %} {{ class }}{% endif %}
+{%- endcapture -%}
+
+{%- capture input_attributes -%}
+  type="number"
+  inputmode="numeric"
+  name="{{- name -}}"
+  class="number-field__input text-subtitle1"
+  {% if required %}
+    required
+  {% endif %}
+  {% if id != blank %}
+    id="{{- id -}}"
+  {% endif %}
+  {% if max != blank %}
+    max="{{- max -}}"
+  {% endif %}
+  {% if min != blank %}
+    min="{{- min -}}"
+  {% endif %}
+  value="{{- value -}}"
+  {% if input_attrs != blank %}
+    {{ input_attrs }}
+  {% endif %}
+{%- endcapture -%}
+
+{%- capture props -%}
+  {
+    "value": {{- value -}}
+    {%- if max != blank -%}
+      ,"max": {{- max -}}
+    {%- endif -%}
+    {%- if min != blank -%}
+      ,"min": {{- min -}}
+    {%- endif -%}
+  }
+{%- endcapture -%}
+
+{%- if name != blank -%}
+  <number-field class="{{- classes -}}" data-props="{{- props | url_encode -}}">
+    {%- if label != blank -%}
+      <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+        <label
+          {% if id != blank %}
+            for="{{- id -}}"
+          {% endif %}
+        >
+          {{ label }}
+          {% if required %}
+            <span class="tw-text-semantic-error">*</span>
+          {% endif %}
+        </label>
+      </div>
+    {%- endif -%}
+
+    <div class="number-field__inner">
+      <button
+        class="number-field__button number-field__button--decrease"
+        type="button"
+        aria-label="Decrease {{ name }}"
+        data-decrease
+      >
+        {%- render 'icon', icon: 'minimize' -%}
+      </button>
+      <input {{ input_attributes }}>
+      <button
+        class="number-field__button number-field__button--increase"
+        type="button"
+        aria-label="Increase {{ name }}"
+        data-increase
+      >
+        {%- render 'icon', icon: 'maximize' -%}
+      </button>
+    </div>
+  </number-field>
+{%- endif -%}

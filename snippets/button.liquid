@@ -1,0 +1,136 @@
+{% doc %}
+  Generate a button (or a link style as a button). This component supports a wide range of attributes
+  to customize its appearance and behavior.
+
+  @param {string} [content] - The inner content/text of the button
+  @param {string} [href] - Optional URL. If provided, renders an <a>; otherwise renders a <button>
+  @param {string} [size] - Optional button size, supports "small". Defaults to "base"
+  @param {string} [button_style] - Visual button_style: "primary" (default), "secondary", or "tertiary"
+  @param {boolean} [stretch] - If true, makes the button full-width
+  @param {string} [type] - Button type: "button" (default) or "submit". Ignored if `href` is set
+  @param {string} [name] - Adds a name attribute (only for real <button>)
+  @param {boolean} [icon_left] - Icon to show on the left
+  @param {boolean} [icon_right] - Icon to show on the right
+  @param {string} [icon] - General icon if icon_left/right not used
+  @param {boolean} [external] - If true and href is set, opens the link in a new tab
+  @param {string} [aria_controls] - ID of the element controlled by this button
+  @param {block} [block] - Optional Shopify theme block (for editor attributes)
+  @param {string} [class] - Additional custom CSS classes
+  @param {string} [icon_class] - Additional CSS classes for icon
+  @param {string} [rounded] - Set to "full" for fully rounded button
+  @param {boolean} [disabled] - Disabled button
+
+  @example
+  {% render 'button', content: 'Add to cart', type: 'submit', button_style: 'secondary', stretch: true %}
+  {% render 'button', content: 'More info', href: '/pages/info', button_style: 'tertiary', icon_right: true %}
+{% enddoc %}
+
+{% liquid
+  capture class_attribute
+    echo 'button'
+
+    if button_style == 'tertiary'
+      echo ' button--link'
+    endif
+
+    if size != blank and size != 'base'
+      echo ' button--' | append: size
+    endif
+
+    if button_style == 'secondary'
+      echo ' button--outline'
+    endif
+
+    if button_style != blank and button_style != 'tertiary' and button_style != 'secondary'
+      echo ' button--' | append: button_style
+    endif
+
+    if rounded == 'full'
+      echo ' button--rounded-full'
+    endif
+
+    if stretch
+      echo ' tw-w-full'
+    endif
+
+    if icon_left or icon_right
+      echo ' button--icon'
+    endif
+
+    if icon_left
+      echo ' button--icon-left'
+    endif
+
+    if icon_right
+      echo ' button--icon-right'
+    endif
+
+    echo ' ' | append: class
+  endcapture
+
+  capture attributes
+    if class_attribute != blank
+      echo ' class="' | append: class_attribute | append: '"'
+    endif
+
+    if aria_controls
+      echo ' aria-controls="' | append: aria_controls | append: '"'
+    endif
+
+    if disabled
+      if href
+        echo ' role="link" aria-disabled="true"'
+      else
+        echo ' disabled'
+      endif
+    endif
+
+    if name
+      echo ' name="' | append: name | append: '"'
+    endif
+
+    if href
+      echo ' href="' | append: href | append: '"'
+    endif
+
+    if external and href != blank
+      echo ' target="_blank"'
+    endif
+  endcapture
+
+  assign icon_class = icon_class | default: 'tw-w-5 tw-h-5'
+
+  if size == 'small'
+    assign icon_class = icon_class | default: 'tw-w-4 tw-h-4'
+  endif
+%}
+
+{%- capture button_content -%}
+  {% if icon_left or icon_right or icon != blank %}
+    <div class="tw-flex tw-gap-[4px] tw-justify-center tw-items-center">
+      {% if icon_left %}
+      {%- render 'icon', icon: 'arrow-right', class: icon_class -%}
+      {% endif %}
+      {{- content -}}
+      {% if icon_right %}
+        {%- render 'icon', icon: 'arrow-right', class: icon_class -%}
+      {% endif %}
+
+      {% if icon != blank %}
+        {%- render 'icon', icon: icon, class: icon_class -%}
+      {% endif %}
+    </div>
+  {%- else -%}
+    {{- content -}}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if href != blank -%}
+  <a {{ attributes }} {{ block.shopify_attributes }}>
+    {{- button_content -}}
+  </a>
+{%- else -%}
+  <button type="{{ type | default: 'button' }}" {{ attributes }} {{ block.shopify_attributes }}>
+    {{- button_content -}}
+  </button>
+{%- endif -%}

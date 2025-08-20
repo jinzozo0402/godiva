@@ -1,0 +1,65 @@
+.input-field {
+  @apply tw-flex tw-flex-col tw-gap-1;
+}
+
+.input-field__input {
+  @apply tw-relative tw-z-[1] tw-min-h-12 tw-w-full tw-border tw-border-solid tw-border-neutral-9 tw-px-3 tw-text-neutral-1 tw-transition-colors tw-duration-500 tw-ease-in-out;
+
+  &:focus-visible,
+  .is-focused & {
+    @apply tw-rounded-none tw-border-primary-velvet-black tw-outline-none;
+  }
+
+  .has-error & {
+    @apply tw-border-semantic-error;
+  }
+
+  &:autofill,
+  .is-autofilled & {
+    @apply tw-bg-semantic-autofill;
+  }
+
+  .input-field--with-icon & {
+    @apply tw-pl-[2.375rem] tw-pt-1;
+  }
+
+  .input-field--with-reset & {
+    @apply tw-pr-11;
+  }
+
+  .input-field--rounded & {
+    @apply tw-rounded;
+  }
+
+  &--textarea {
+    @apply tw-min-h-60 tw-resize-none tw-py-3;
+  }
+}
+
+.input-field__error-icon {
+  @apply tw-pointer-events-none tw-absolute tw-right-3 tw-top-1/2 tw-z-[1] tw-h-5 tw-w-5 -tw-translate-y-1/2 tw-text-semantic-error;
+
+  .input-field:not(.has-error) & {
+    @apply tw-hidden;
+  }
+}
+
+.input-field__icon {
+  @apply tw-absolute tw-left-2.5 tw-top-1/2 tw-z-10 tw-h-6 tw-w-6 -tw-translate-y-1/2;
+}
+
+.input-field__error-message {
+  @apply tw-px-3 tw-text-semantic-error;
+
+  .input-field:not(.has-error) & {
+    @apply tw-hidden;
+  }
+}
+
+.input-field__reset {
+  @apply tw-absolute tw-right-3 tw-top-1/2 tw-z-10 tw-h-5 tw-w-5 -tw-translate-y-1/2 tw-cursor-pointer tw-appearance-none tw-border-0 tw-bg-transparent tw-p-0 tw-text-neutral-6;
+
+  .input-field:not(.has-value) & {
+    @apply tw-hidden;
+  }
+}

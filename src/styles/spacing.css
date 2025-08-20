@@ -1,0 +1,142 @@
+@layer base {
+  :root {
+    /* ==========================================================================
+      UNIVERSAL SPACING SCALE
+      ========================================================================== */
+
+    --space-xl: 144px;
+    --space-xl-mobile: 96px;
+    --space-lg: 120px;
+    --space-lg-mobile: 80px;
+    --space-md: 96px;
+    --space-md-mobile: 64px;
+    --space-sm: 72px;
+    --space-sm-mobile: 48px;
+    --space-xs: 48px;
+    --space-xs-mobile: 32px;
+    --space-2xs: 36px;
+    --space-2xs-mobile: 24px;
+    --space-3xs: 32px;
+    --space-3xs-mobile: 20px;
+    --space-4xs: 24px;
+    --space-4xs-mobile: 16px;
+    --space-5xs: 12px;
+    --space-5xs-mobile: 8px;
+    --space-6xs: 8px;
+    --space-6xs-mobile: 8px;
+
+    /* ==========================================================================
+      BLOCK SPACING (Sections)
+      ========================================================================== */
+
+    /* General Blocks */
+    --space-block-general-top: 144px;
+    --space-block-general-bottom: 144px;
+    --space-block-general-top-mobile: 96px;
+    --space-block-general-bottom-mobile: 96px;
+
+    /* Alternate Blocks */
+    --space-block-alternate-top: 128px;
+    --space-block-alternate-bottom: 144px;
+    --space-block-alternate-top-mobile: 88px;
+    --space-block-alternate-bottom-mobile: 96px;
+
+    /* ==========================================================================
+      SPACING EXCEPTIONS
+      ========================================================================== */
+
+    --space-exception-title-8: 8px;
+    --space-exception-title-subtitle: 12px;
+    --space-exception-title-link: 16px;
+
+    /* ==========================================================================
+       RESPONSIVE SPACING MIXINS
+       ========================================================================== */
+
+    /* Dynamic spacing based on screen size */
+    --space-responsive-xl: var(--space-xl-mobile);
+    --space-responsive-lg: var(--space-lg-mobile);
+    --space-responsive-md: var(--space-md-mobile);
+    --space-responsive-sm: var(--space-sm-mobile);
+    --space-responsive-xs: var(--space-xs-mobile);
+    --space-responsive-2xs: var(--space-2xs-mobile);
+    --space-responsive-3xs: var(--space-3xs-mobile);
+    --space-responsive-4xs: var(--space-4xs-mobile);
+    --space-responsive-5xs: var(--space-5xs-mobile);
+    --space-responsive-6xs: var(--space-6xs-mobile);
+  }
+
+  /* Desktop breakpoint - switch to desktop values */
+  @screen lg {
+    :root {
+      --space-responsive-xl: var(--space-xl);
+      --space-responsive-lg: var(--space-lg);
+      --space-responsive-md: var(--space-md);
+      --space-responsive-sm: var(--space-sm);
+      --space-responsive-xs: var(--space-xs);
+      --space-responsive-2xs: var(--space-2xs);
+      --space-responsive-3xs: var(--space-3xs);
+      --space-responsive-4xs: var(--space-4xs);
+      --space-responsive-5xs: var(--space-5xs);
+      --space-responsive-6xs: var(--space-6xs);
+    }
+  }
+}
+
+/* ==========================================================================
+   SPACING UTILITY CLASSES
+   ========================================================================== */
+
+@layer utilities {
+  /* Block Spacing Classes */
+  .spacing-block-general {
+    padding-top: var(--space-block-general-top-mobile);
+    padding-bottom: var(--space-block-general-bottom-mobile);
+  }
+
+  .spacing-block-alternate {
+    padding-top: var(--space-block-alternate-top-mobile);
+    padding-bottom: var(--space-block-alternate-bottom-mobile);
+  }
+
+  .spacing-block-general-top {
+    padding-top: var(--space-block-general-top-mobile);
+  }
+
+  .spacing-block-general-bottom {
+    padding-bottom: var(--space-block-general-bottom-mobile);
+  }
+
+  @screen lg {
+    .spacing-block-general {
+      padding-top: var(--space-block-general-top);
+      padding-bottom: var(--space-block-general-bottom);
+    }
+
+    .spacing-block-alternate {
+      padding-top: var(--space-block-alternate-top);
+      padding-bottom: var(--space-block-alternate-bottom);
+    }
+
+    .spacing-block-general-top {
+      padding-top: var(--space-block-general-top);
+    }
+
+    .spacing-block-general-bottom {
+      padding-bottom: var(--space-block-general-bottom);
+    }
+  }
+
+  /* Exception Spacing Classes */
+  .spacing-exception-title {
+    margin-bottom: var(--space-exception-title-8);
+  }
+
+  .spacing-exception-title-subtitle {
+    margin-bottom: var(--space-exception-title-subtitle);
+  }
+
+  .spacing-exception-title-link {
+    margin-bottom: var(--space-exception-title-link);
+  }
+}

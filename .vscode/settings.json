@@ -11,6 +11,9 @@
     "strings": "on"
   },
 
+  // Eslint auto fix on save
+  "eslint.autoFixOnSave": true,
+
   // Use Workspace TypeScript version
   "typescript.tsdk": "node_modules/typescript/lib",
 
@@ -31,6 +34,8 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
 
-  // Enable Vue Official extension hybird mode by default
-  "vue.server.hybridMode": true
+  // Disable auto format Liquid
+  "[vue]": {
+    "editor.formatOnSave": false
+  }
 }

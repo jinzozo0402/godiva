@@ -1,0 +1,112 @@
+{% doc %}
+  Input snippet
+
+  @param {string} name - (required) The input name
+  @param {string} [type] - (optional) The input type, default is `text`
+  @param {string} [label] - (optional) The label of the input
+  @param {string} [additional_label] - (optional) The additional label of the input
+  @param {string} [id] - (optional) The id of the input
+  @param {string} [value] - (optional) The initial value of the input
+  @param {string} [error_message] - (optional) The initial value of the input
+  @param {boolean} [required] - (optional) Required, default `false`
+  @param {string} [class] - (optional) Additional class
+  @param {string} [input_attrs] - (optional) Additional attributes
+  @param {string} [placeholder] - (optional) Input placeholder
+  @param {boolean} [has_icon] - (optional) Whether to add icon to the input, default `false`
+  @param {string} [icon_name] - (optional) Icon name
+  @param {boolean} [has_reset] - (optional) Whether to show the reset button to the input, default `false`
+
+  @example
+  {% render 'input-field', name: 'name' %}
+{% enddoc %}
+
+{%- assign type = type | default: 'text' -%}
+
+{%- capture icon -%}
+  {%- if icon_name != blank and has_icon -%}
+    {%- render 'icon', icon: icon_name, class: 'input-field__icon' -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture classes -%}
+  input-field
+  {% if class != blank %} {{ class }}{% endif %}
+  {% if icon != blank %}input-field--with-icon{% endif %}
+  {% if has_reset != blank %}input-field--with-reset{% endif %}
+{%- endcapture -%}
+
+{%- capture input_attributes -%}
+  name="{{- name -}}"
+  {% if required %}
+    required
+  {% endif %}
+  {% if id != blank %}
+    id="{{- id -}}"
+  {% endif %}
+  {% if placeholder %}
+    placeholder="{{- placeholder -}}"
+  {% endif %}
+  {% if input_attrs != blank %}
+    {{ input_attrs }}
+  {% endif %}
+{%- endcapture -%}
+
+{%- if name != blank -%}
+  <input-field class="{{- classes -}}">
+    {%- if label != blank -%}
+      <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+        <label
+          {% if id != blank %}
+            for="{{- id -}}"
+          {% endif %}
+        >
+          {{ label }}
+          {% if required %}
+            <span class="tw-text-semantic-error">*</span>
+          {% endif %}
+        </label>
+
+        {%- if additional_label != blank -%}
+          {{- additional_label -}}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="tw-relative tw-z-[1] tw-flex">
+      {%- if icon != blank -%}
+        {{- icon -}}
+      {%- endif -%}
+
+      {%- case type -%}
+        {%- when 'textarea' -%}
+          <textarea class="input-field__input text-subtitle1 input-field__input--textarea" {{ input_attributes }}>
+            {%- if value != blank -%}{{- value -}}{%- endif -%}
+          </textarea>
+        {%- else -%}
+          <input
+            class="input-field__input text-subtitle1"
+            type="{{- type -}}"
+            {% if value != blank %}
+              value="{{- value -}}"
+            {% endif %}
+            {{ input_attributes }}
+          >
+      {%- endcase -%}
+
+      {%- if has_reset -%}
+        <button
+          class="input-field__reset"
+          type="button"
+          data-input-reset
+          aria-label="Reset for {{- name -}}"
+        >
+          {%- render 'icon', icon: 'cancel' -%}
+        </button>
+      {%- endif -%}
+      {% render 'icon', icon: 'error', class: 'input-field__error-icon' %}
+    </div>
+    {%- if error_message != blank -%}
+      <div class="input-field__error-message text-subtitle3">{{- error_message -}}</div>
+    {%- endif -%}
+  </input-field>
+{%- endif -%}

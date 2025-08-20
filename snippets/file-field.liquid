@@ -1,0 +1,58 @@
+{% doc %}
+  Input snippet
+
+  @param {string} name - (required) The input name
+  @param {string} [label] - (optional) The label of the input
+  @param {string} [id] - (optional) The id of the input
+  @param {boolean} [required] - (optional) Required, default `false`
+  @param {string} [class] - (optional) Additional class
+  @param {string} [input_attrs] - (optional) Additional attributes
+
+  @example
+  {% render 'input-field', name: 'name' %}
+{% enddoc %}
+
+{%- capture classes -%}
+  file-field
+  {% if class != blank %} {{ class }}{% endif %}
+{%- endcapture -%}
+
+{%- capture input_attributes -%}
+  name="{{- name -}}"
+  type="file"
+  class="file-field__input"
+  {% if required %}
+    required
+  {% endif %}
+  {% if id != blank %}
+    id="{{- id -}}"
+  {% endif %}
+  {% if input_attrs != blank %}
+    {{ input_attrs }}
+  {% endif %}
+{%- endcapture -%}
+
+{%- if name != blank -%}
+  <file-field class="{{- classes -}}">
+    {%- if label != blank -%}
+      <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+        <label
+          {% if id != blank %}
+            for="{{- id -}}"
+          {% endif %}
+        >
+          {{ label }}
+          {% if required %}
+            <span class="tw-text-semantic-error">*</span>
+          {% endif %}
+        </label>
+      </div>
+    {%- endif -%}
+
+    <div class="file-field__inner">
+      <button class="file-field__button text-link2" type="button" data-file-button>Choose File</button>
+      <span class="file-field__name text-subtitle1" data-file-name data-file-default-name="No file chosen"></span>
+      <input {{ input_attributes }}>
+    </div>
+  </file-field>
+{%- endif -%}

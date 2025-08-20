@@ -1,8 +1,12 @@
 @layer base {
+  /* critical:start */
+  html {
+    @apply tw-text-[16px] tw-text-primary-velvet-black;
+  }
+
   html,
   body {
-    /* critical:start */
     @apply tw-scroll-smooth [-moz-osx-font-smoothing:_grayscale] [-webkit-font-smoothing:_antialiased] [text-rendering:_optimizeLegibility];
-    /* critical:end */
   }
+  /* critical:end */
 }

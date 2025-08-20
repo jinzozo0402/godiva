@@ -1,0 +1,61 @@
+{% doc %}
+  Input snippet
+
+  @param {string} name - The input name
+  @param {string} label - The label of the input
+  @param {string} [id] - The id of the input
+  @param {string} [value] - The initial value of the input
+  @param {boolean} [required] - Required, default `false`
+  @param {string} [class] - Additional class
+  @param {string} [input_attrs] - Additional attributes
+  @param {boolean} [checked] - Input checked
+
+  @example
+  {% render 'radio-field', name: 'name' %}
+{% enddoc %}
+
+{%- capture classes -%}
+  choice-field choice-field--radio
+  {% if class != blank %} {{ class }}{% endif %}
+{%- endcapture -%}
+
+{%- capture input_attributes -%}
+  name="{{- name -}}"
+  type="radio"
+  class="choice-field__input"
+  {% if required %}
+    required
+  {% endif %}
+  {% if id != blank %}
+    id="{{- id -}}"
+  {% endif %}
+  {% if value != blank %}
+    value="{{- value -}}"
+  {% endif %}
+  {% if checked %}
+    checked
+  {% endif %}
+  {% if input_attrs != blank %}
+    {{ input_attrs }}
+  {% endif %}
+{%- endcapture -%}
+
+{%- if name != blank and label != blank -%}
+  <radio-field class="{{- classes -}}">
+    <div class="choice-field__inner">
+      <div class="choice-field__markers">
+        {%- render 'icon', icon: 'radio-button-default', class: 'choice-field__marker choice-field__marker--default' -%}
+        {%- render 'icon', icon: 'radio-button-active', class: 'choice-field__marker choice-field__marker--selected' -%}
+      </div>
+      <label
+        class="choice-field__label text-subtitle1"
+        {% if id != blank %}
+          for="{{- id -}}"
+        {% endif %}
+      >
+        {{ label }}
+        <input {{ input_attributes }}>
+      </label>
+    </div>
+  </radio-field>
+{%- endif -%}

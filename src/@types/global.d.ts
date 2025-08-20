@@ -35,3 +35,26 @@ interface Window {
     customApiBaseUrl: string
   }
 }
+
+interface CustomEventParams {
+  StepperChange: CustomEvent<{
+    groupId?: string
+    step: number
+  }>
+}
+
+interface CustomEventMap {
+  'stepper:change': CustomEventParams['StepperChange']
+}
+
+interface Document {
+  addEventListener<K extends keyof CustomEventMap>(
+    type: K,
+    listener: (this: Document, ev: CustomEventMap[K]) => void
+  ): void
+  removeEventListener<K extends keyof CustomEventMap>(
+    type: K,
+    listener: (this: Document, ev: CustomEventMap[K]) => void
+  ): void
+  dispatchEvent<K extends keyof CustomEventMap>(ev: CustomEventMap[K]): void
+}

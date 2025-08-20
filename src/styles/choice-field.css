@@ -1,0 +1,54 @@
+.choice-field {
+  @apply tw-relative tw-z-[1];
+}
+
+.choice-field__inner {
+  @apply tw-flex tw-items-center tw-gap-2;
+}
+
+.choice-field__label {
+  @apply tw-w-full tw-cursor-pointer tw-py-1 tw-pl-[34px] tw-text-neutral-4;
+
+  .choice-field--dark & {
+    @apply tw-text-white;
+  }
+}
+
+.choice-field__input {
+  @apply tw-absolute tw-z-[-1] tw-opacity-0;
+}
+
+.choice-field__markers {
+  @apply tw-absolute tw-left-1.5 tw-top-1/2 tw-z-[-1] tw-h-6 tw-w-6 -tw-translate-y-1/2;
+
+  &::after {
+    @apply tw-invisible tw-absolute tw-left-1/2 tw-top-1/2 tw-z-[-1] tw-block tw-h-8 tw-w-8 -tw-translate-x-1/2 -tw-translate-y-1/2 tw-rounded-full tw-bg-neutral-11 tw-opacity-0 tw-transition-opacity tw-duration-500 tw-ease-in-out tw-content-[''];
+
+    .choice-field--dark & {
+      @apply tw-bg-neutral-3;
+    }
+
+    .choice-field:has(input:focus-visible) &,
+    .choice-field.is-focused & {
+      @apply tw-visible tw-opacity-100;
+    }
+  }
+}
+
+.choice-field__marker {
+  &--default {
+    .choice-field:has(input:checked) & {
+      @apply tw-hidden;
+    }
+  }
+
+  &--selected {
+    .choice-field:not(:has(input:checked)) & {
+      @apply tw-hidden;
+    }
+
+    .choice-field--dark & {
+      @apply tw-text-white;
+    }
+  }
+}

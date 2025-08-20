@@ -1,0 +1,6 @@
+@layer base {
+  :root {
+    --letter-spacing-large: 0.05rem;
+    --letter-spacing-small: 0.025rem;
+  }
+}

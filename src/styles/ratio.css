@@ -1,0 +1,14 @@
+@layer base {
+  :root {
+    /* ==========================================================================
+      ASPECT RATIO SCALE
+      ========================================================================== */
+
+    --ratio-landscape-wide: 50%; /* 2:1 aspect ratio - wide landscape */
+    --ratio-video: 56.25%; /* 16:9 aspect ratio - standard video */
+    --ratio-photo: 66.67%; /* 3:2 aspect ratio - standard photo */
+    --ratio-classic: 75%; /* 4:3 aspect ratio - classic format */
+    --ratio-square: 100%; /* 1:1 aspect ratio - square */
+    --ratio-portrait: 133.33%; /* 3:4 aspect ratio - portrait */
+  }
+}

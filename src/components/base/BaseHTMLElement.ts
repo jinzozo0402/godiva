@@ -12,15 +12,9 @@ export type ComponentElement<TSchema extends z.ZodTypeAny> = BaseHTMLElement<TSc
 /**
  * Abstract base class for creating type-safe custom HTML elements with optional Vue.js integration
  */
-export abstract class BaseHTMLElement<
-  TPropsSchema extends z.ZodTypeAny,
-  TUtilities extends Record<string, unknown> = Record<string, unknown>
-> extends HTMLElement {
+export abstract class BaseHTMLElement<TPropsSchema extends z.ZodTypeAny> extends HTMLElement {
   /** Parsed and validated props */
   public props!: z.infer<TPropsSchema>
-
-  /** Utilities injected into the component */
-  public readonly utilities: TUtilities
 
   /** Debug stores for nanostores devtools or logger */
   protected readonly debugStores: Record<string, AnyStore>
@@ -37,16 +31,10 @@ export abstract class BaseHTMLElement<
   /** Vue app instance, if mounted */
   private vueApp?: App
 
-  constructor(
-    schema: TPropsSchema,
-    utilities: TUtilities = {} as TUtilities,
-    debugStores: Record<string, AnyStore> = {},
-    vueComponent?: VueComponent
-  ) {
+  constructor(schema: TPropsSchema, debugStores: Record<string, AnyStore> = {}, vueComponent?: VueComponent) {
     super()
 
     this.propsSchema = schema
-    this.utilities = utilities
     this.debugStores = debugStores
     this.vueComponent = vueComponent
 

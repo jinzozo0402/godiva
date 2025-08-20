@@ -1,0 +1,203 @@
+@layer base {
+  :root {
+    --font-family-primary: "gotham";
+    --font-family-secondary: "Castoro";
+
+    --font-size-display: var(--base-size-36);
+    --font-size-t1: var(--base-size-32);
+    --font-size-t2: var(--base-size-28);
+    --font-size-t3: var(--base-size-20);
+    --font-size-t4: var(--base-size-16);
+    --font-size-t5: var(--base-size-14);
+    --font-size-t6: var(--base-size-12);
+
+    --font-size-body1: var(--base-size-16);
+    --font-size-body2: var(--base-size-16);
+
+    --font-size-lead: var(--base-size-28);
+    --font-size-lead2: var(--base-size-20);
+
+    --font-size-quote1: var(--base-size-24);
+    --font-size-quote2: var(--base-size-24);
+
+    --font-size-stat: var(--base-size-40);
+
+    --font-size-nav1: var(--base-size-18);
+    --font-size-nav2: var(--base-size-16);
+    --font-size-nav3: var(--base-size-14);
+    --font-size-nav4: var(--base-size-36);
+    --font-size-nav5: var(--base-size-20);
+
+    --font-size-title1: var(--base-size-18);
+    --font-size-title2: var(--base-size-16);
+    --font-size-title3: var(--base-size-14);
+
+    --font-size-subtitle1: var(--base-size-16);
+    --font-size-subtitle2: var(--base-size-14);
+    --font-size-subtitle3: var(--base-size-12);
+
+    --font-size-link1: var(--base-size-16);
+    --font-size-link2: var(--base-size-14);
+    --font-size-link3: var(--base-size-12);
+
+    --font-size-overline: var(--base-size-12);
+
+    @media screen(lg) {
+      --font-size-display: var(--base-size-72);
+      --font-size-t1: var(--base-size-48);
+      --font-size-t2: var(--base-size-36);
+      --font-size-t3: var(--base-size-24);
+      --font-size-t4: var(--base-size-18);
+      --font-size-t5: var(--base-size-16);
+
+      --font-size-body1: var(--base-size-18);
+
+      --font-size-lead: var(--base-size-36);
+      --font-size-lead2: var(--base-size-24);
+
+      --font-size-quote1: var(--base-size-40);
+      --font-size-quote2: var(--base-size-30);
+
+      --font-size-stat: var(--base-size-56);
+
+      --font-size-nav1: var(--base-size-16);
+      --font-size-nav2: var(--base-size-14);
+      --font-size-nav3: var(--base-size-12);
+      --font-size-nav4: var(--base-size-48);
+    }
+  }
+}
+
+@layer utilities {
+  .text-display {
+    @apply tw-font-primary tw-text-display tw-font-medium tw-leading-display;
+  }
+
+  .text-t1 {
+    @apply tw-font-primary tw-text-t1 tw-font-medium tw-leading-t1;
+  }
+
+  .text-t2 {
+    @apply tw-font-primary tw-text-t2 tw-font-medium tw-leading-t2 tw-tracking-large;
+  }
+
+  .text-t3 {
+    @apply tw-font-primary tw-text-t3 tw-font-medium tw-leading-t3;
+  }
+
+  .text-t4 {
+    @apply tw-font-primary tw-text-t4 tw-font-medium tw-leading-t4;
+  }
+
+  .text-t5 {
+    @apply tw-font-primary tw-text-t5 tw-font-medium tw-leading-t5;
+  }
+
+  .text-t6 {
+    @apply tw-font-primary tw-text-t6 tw-font-medium tw-leading-t6 tw-tracking-large;
+  }
+
+  .text-body1 {
+    @apply tw-font-secondary tw-text-body1 tw-font-normal tw-leading-body1;
+  }
+
+  .text-body1-italic {
+    @apply text-body1 tw-italic;
+  }
+
+  .text-body2 {
+    @apply tw-font-secondary tw-text-body2 tw-font-normal tw-leading-body2;
+  }
+
+  .text-body2-italic {
+    @apply text-body2 tw-italic;
+  }
+
+  .text-lead {
+    @apply tw-font-primary tw-text-lead tw-font-normal tw-leading-lead;
+  }
+
+  .text-lead2 {
+    @apply tw-font-primary tw-text-lead2 tw-font-normal tw-leading-lead2;
+  }
+
+  .text-quote1 {
+    @apply tw-font-primary tw-text-quote1 tw-font-normal tw-italic tw-leading-quote1;
+  }
+
+  .text-quote2 {
+    @apply tw-font-primary tw-text-quote2 tw-font-normal tw-italic tw-leading-quote2;
+  }
+
+  .text-stat {
+    @apply tw-font-primary tw-text-stat tw-font-medium tw-leading-stat;
+  }
+
+  .text-nav1 {
+    @apply tw-font-primary tw-text-nav1 tw-font-normal tw-leading-nav1;
+  }
+
+  .text-nav2 {
+    @apply tw-font-primary tw-text-nav2 tw-font-bold tw-leading-nav2 tw-tracking-large;
+  }
+
+  .text-nav3 {
+    @apply tw-font-primary tw-text-nav3 tw-font-medium tw-leading-nav3 tw-tracking-large;
+  }
+
+  .text-nav4 {
+    @apply tw-font-primary tw-text-nav4 tw-font-medium tw-leading-nav4;
+  }
+
+  .text-nav5 {
+    @apply tw-font-primary tw-text-nav5 tw-font-medium tw-leading-nav5;
+  }
+
+  .text-title1 {
+    @apply tw-font-primary tw-text-title1 tw-font-bold tw-leading-title1 tw-tracking-large;
+  }
+
+  .text-title2 {
+    @apply tw-font-primary tw-text-title2 tw-font-bold tw-leading-title2 tw-tracking-small;
+  }
+
+  .text-title3 {
+    @apply tw-font-primary tw-text-title3 tw-font-bold tw-leading-title3 tw-tracking-large;
+  }
+
+  .text-subtitle1 {
+    @apply tw-font-secondary tw-text-subtitle1 tw-font-normal tw-leading-subtitle1;
+  }
+
+  .text-subtitle1-alt {
+    @apply tw-font-primary tw-text-subtitle1 tw-font-normal tw-leading-subtitle1;
+  }
+
+  .text-subtitle1-alt-bold {
+    @apply tw-font-primary tw-text-subtitle1 tw-font-bold tw-leading-subtitle1;
+  }
+
+  .text-subtitle2 {
+    @apply tw-font-secondary tw-text-subtitle2 tw-font-normal tw-leading-subtitle2;
+  }
+
+  .text-subtitle3 {
+    @apply tw-font-secondary tw-text-subtitle3 tw-font-normal tw-leading-subtitle3;
+  }
+
+  .text-link1 {
+    @apply tw-font-primary tw-text-link1 tw-font-bold tw-leading-link1 tw-tracking-large;
+  }
+
+  .text-link2 {
+    @apply tw-font-primary tw-text-link2 tw-font-bold tw-leading-link2 tw-tracking-small;
+  }
+
+  .text-link3 {
+    @apply tw-font-primary tw-text-link3 tw-font-bold tw-leading-link3;
+  }
+
+  .text-overline {
+    @apply tw-font-primary tw-text-overline tw-font-medium tw-leading-overline tw-tracking-small;
+  }
+}

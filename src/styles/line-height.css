@@ -1,0 +1,65 @@
+@layer base {
+  :root {
+    --line-height-display: 1.1;
+    --line-height-t1: 1.13;
+    --line-height-t2: 1.29;
+    --line-height-t3: 1.4;
+    --line-height-t4: 1.5;
+    --line-height-t5: 1.43;
+
+    --line-height-body1: 1.5;
+    --line-height-body2: 1.5;
+
+    --line-height-lead: 1.29;
+    --line-height-lead2: 1.4;
+
+    --line-height-quote1: 1.33;
+    --line-height-quote2: 1.33;
+
+    --line-height-stat: 1.2;
+
+    --line-height-nav1: 1.33;
+    --line-height-nav2: 1.25;
+    --line-height-nav3: 1.43;
+    --line-height-nav4: 1.22;
+    --line-height-nav5: 1.4;
+
+    --line-height-title1: 1.33;
+    --line-height-title2: 1.5;
+    --line-height-title3: 1.14;
+
+    --line-height-subtitle1: 1.5;
+    --line-height-subtitle2: 1.43;
+    --line-height-subtitle3: 1.33;
+
+    --line-height-link1: 1.5;
+    --line-height-link2: 1.43;
+    --line-height-link3: 1.33;
+
+    --line-height-overline: 1.33;
+
+    @media screen(lg) {
+      --line-height-display: 0.94;
+      --line-height-t1: 0.91;
+      --line-height-t2: 1.11;
+      --line-height-t3: 1.33;
+      --line-height-t4: 1.56;
+      --line-height-t5: 1.5;
+      --line-height-t6: 1.33;
+
+      --line-height-body1: 1.56;
+
+      --line-height-lead: 1.22;
+      --line-height-lead2: 1.33;
+
+      --line-height-quote1: 1.4;
+
+      --line-height-stat: 1.14;
+
+      --line-height-nav1: 1.5;
+      --line-height-nav2: 1.43;
+      --line-height-nav3: 1.33;
+      --line-height-nav4: 1.08;
+    }
+  }
+}

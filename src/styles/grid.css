@@ -1,0 +1,13 @@
+@layer base {
+  .sx-grid-mobile {
+    @apply tw-grid tw-grid-cols-2 tw-gap-[15px];
+  }
+
+  .sx-grid-desktop {
+    @apply tw-grid tw-grid-cols-12 tw-gap-8;
+  }
+
+  .sx-grid {
+    @apply sx-grid-mobile lg:sx-grid-desktop;
+  }
+}

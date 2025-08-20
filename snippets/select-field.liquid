@@ -1,0 +1,73 @@
+{% doc %}
+  Input snippet
+
+  @param {string} name - (required) The input name
+  @param {string} [label] - (optional) The label of the input
+  @param {string} [id] - (optional) The id of the input
+  @param {string} [value] - (optional) The initial value of the input
+  @param {boolean} [required] - (optional) Required, default `false`
+  @param {string} [class] - (optional) Additional class
+  @param {string} [input_attrs] - (optional) Additional attributes
+  @param {string} [placeholder] - (optional) Input placeholder
+  @param {string[]} option_labels - (optional) Array of option labels
+  @param {string[]} option_values - (optional) Array of option values
+
+  @example
+  {% render 'select-field', name: 'name' %}
+{% enddoc %}
+
+{%- capture classes -%}
+  select-field
+  {% if class != blank %} {{ class }}{% endif %}
+{%- endcapture -%}
+
+{%- capture input_attributes -%}
+  name="{{- name -}}"
+  {% if required %}
+    required
+  {% endif %}
+  {% if id != blank %}
+    id="{{- id -}}"
+  {% endif %}
+  {% if value != blank %}
+    value="{{- value -}}"
+  {% endif %}
+  class="select-field__input text-subtitle1"
+  {% if input_attrs != blank %}
+    {{ input_attrs }}
+  {% endif %}
+{%- endcapture -%}
+
+{%- if name != blank and option_labels.size > 0 -%}
+  <select-field class="{{- classes -}}">
+    {%- if label != blank -%}
+      <div class="tw-flex tw-items-center tw-justify-between text-subtitle2">
+        <label
+          {% if id != blank %}
+            for="{{- id -}}"
+          {% endif %}
+        >
+          {{ label }}
+          {% if required %}
+            <span class="tw-text-semantic-error">*</span>
+          {% endif %}
+        </label>
+      </div>
+    {%- endif -%}
+
+    <div class="tw-relative tw-z-[1] tw-flex">
+      <select {{ input_attributes }}>
+        {%- if placeholder != blank -%}
+          <option value="" selected disabled>{{- placeholder -}}</option>
+        {%- endif -%}
+        {%- for option_label in option_labels -%}
+          {%- assign option_value = option_values[forloop.index0] -%}
+          {%- if option_value != blank and option_label != blank -%}
+            <option value="{{- option_value -}}">{{- option_label -}}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+      {%- render 'icon', icon: 'drop-down', class: 'select-field__icon' -%}
+    </div>
+  </select-field>
+{%- endif -%}

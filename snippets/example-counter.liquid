@@ -1,14 +1,16 @@
-{% comment %}
-  Parameters:
-  * is_vue:
-    * true/false - default: false
-    * determines whether to use this module as a Vue component or not
-  * title
-  * min_value
-  * max_value
-  * touched_max_message
-  * class: additional CSS classes
-{% endcomment %}
+{% doc %}
+  Example counter component
+
+  @param {boolean} [is_vue] - Determines whether to use this module as a Vue component or not (default: false)
+  @param {string} [title] - The title of the counter
+  @param {number} [min_value] - The minimum value of the counter (default: 0)
+  @param {number} [max_value] - The maximum value of the counter (default: 100)
+  @param {string} [touched_max_message] - The message to display when the maximum value is reached
+  @param {string} [class] - Additional CSS classes
+
+  @example
+  {% render 'example-counter', title: 'Counter', min_value: 0, max_value: 100, touched_max_message: 'You have reached the maximum value' %}
+{% enddoc %}
 
 {%- assign is_vue = is_vue | default: false -%}
 
