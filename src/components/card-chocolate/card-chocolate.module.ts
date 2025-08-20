@@ -53,10 +53,13 @@ export const CardChocolate = buildComponent({
           el: paginationElement,
           clickable: true
         },
-        navigation: {
-          nextEl: navigationNextElement,
-          prevEl: navigationPrevElement
-        },
+        ...(navigationNextElement &&
+          navigationPrevElement && {
+            navigation: {
+              nextEl: navigationNextElement,
+              prevEl: navigationPrevElement
+            }
+          }),
         on: {
           init: () => {
             requestAnimationFrame(() => {

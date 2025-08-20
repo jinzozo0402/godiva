@@ -1,10 +1,10 @@
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "account_login": {
+      "type": "account-login"
     }
   },
   "order": [
-    "placeholder"
+    "account_login"
   ]
 }

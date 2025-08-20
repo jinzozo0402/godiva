@@ -1,10 +1,10 @@
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "activate_account": {
+      "type": "account-activate-account"
     }
   },
   "order": [
-    "placeholder"
+    "activate_account"
   ]
 }

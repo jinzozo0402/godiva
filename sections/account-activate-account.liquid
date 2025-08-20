@@ -1,0 +1,72 @@
+{%- render '_entry', path: 'sections/account-activate-account' -%}
+
+{%- liquid
+  assign section_id = 'activate-account-' | append: section.id
+  assign password_label = 'customer.activate_account.password' | t
+  assign password_confirm_label = 'customer.activate_account.password_confirm' | t
+  assign reset_submit_label = 'customer.activate_account.submit' | t
+-%}
+
+<div id="{{ section_id }}" class="account-forms spacing-block-general">
+  <div class="account-forms__container tw-container tw-mx-auto">
+    <div class="account-forms__inner">
+      <div class="account-forms__left">
+        <div class="account-forms__heading tw-mb-8">
+          <h2 class="text-t2 tw-uppercase tw-mb-2">{{- 'customer.activate_account.title' | t -}}</h2>
+        </div>
+        {%- form 'activate_customer_password', class: 'flex flex-col' -%}
+          {%- if form.errors -%}
+            <ul class="tw-mb-4">
+              {%- for field in form.errors -%}
+                <li class="text-title2 tw-text-semantic-error">
+                  {{- form.errors.messages[field] -}}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <div class="account-forms__form-field">
+            {% capture input_password_attribute %}
+              autocomplete="new-password"
+              placeholder="*****"
+              {% if form.errors contains 'password' %}
+                aria-invalid="true"
+                aria-describedby="password-error"
+              {% endif %}
+            {% endcapture %}
+            {%- render 'input-field',
+              required: true,
+              name: 'customer[password]',
+              type: 'password',
+              id: 'password',
+              class: 'text-subtitle2',
+              input_attrs: input_password_attribute,
+              label: password_label
+            -%}
+          </div>
+          <div class="account-forms__form-field tw-mt-6">
+            {% capture input_password_confirm_attribute %}
+              autocomplete="new-password"
+              placeholder="*****"
+              {% if form.errors contains 'password_confirmation' %}
+                aria-invalid="true"
+                aria-describedby="passwordConfirmation-error"
+              {% endif %}
+            {% endcapture %}
+            {%- render 'input-field',
+              required: true,
+              name: 'customer[password_confirmation]',
+              type: 'password',
+              id: 'passwordConfirmation',
+              class: 'text-subtitle2',
+              input_attrs: input_password_confirm_attribute,
+              label: password_confirm_label
+            -%}
+          </div>
+          <div class="account-forms__form-button tw-mt-12">
+            {%- render 'button', content: reset_submit_label, type: 'submit', class: 'tw-w-full' -%}
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>

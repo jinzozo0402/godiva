@@ -1,0 +1,35 @@
+.account-forms {
+  @apply tw-relative tw-block;
+}
+
+.account-forms__container {
+  @apply max-lg:tw-px-0;
+}
+
+.account-forms__inner {
+  @apply tw-flex tw-flex-col tw-justify-center tw-gap-8 lg:tw-flex-row lg:tw-items-start;
+}
+
+.account-forms__left {
+  @apply tw-w-full tw-max-w-[760px] tw-bg-white tw-px-5 tw-pb-12 tw-pt-8 lg:tw-p-8 lg:tw-pb-12;
+}
+
+.account-forms__right {
+  @apply tw-w-full tw-bg-white tw-px-5 tw-pb-12 tw-pt-8 max-lg:tw-mx-auto max-lg:tw-max-w-[calc(100%-2.5rem)] lg:tw-max-w-[496px] lg:tw-p-8 lg:tw-pb-12;
+}
+
+.account-forms__form-bottom {
+  @apply tw-mt-7 tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3;
+}
+
+.account-forms__form-field .tw-text-semantic-error {
+  @apply tw-text-primary-velvet-black-tint;
+}
+
+.account-forms__form-fields {
+  @apply tw-flex tw-flex-col tw-gap-6 md:tw-flex-row md:tw-gap-5;
+
+  .account-forms__form-field {
+    @apply md:tw-w-1/2;
+  }
+}

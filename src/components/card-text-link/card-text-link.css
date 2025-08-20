@@ -1,0 +1,23 @@
+.card-text-links__list {
+  @apply tw-grid tw-grid-cols-1 tw-gap-6 lg:tw-grid-cols-3 lg:tw-gap-8;
+}
+
+.card-text-links__item {
+  @apply tw-relative;
+}
+
+.card-text-links__link {
+  @apply tw-absolute tw-inset-0 tw-z-10 tw-size-full;
+}
+
+.card-text-links__icon {
+  @apply tw-relative tw-mb-4;
+}
+
+.card-text-links__content {
+  @apply tw-mt-1 tw-flex tw-flex-wrap tw-gap-x-1;
+}
+
+.card-text-links__arrow {
+  @apply tw-h-5 tw-w-5 tw-translate-y-[-2px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1;
+}

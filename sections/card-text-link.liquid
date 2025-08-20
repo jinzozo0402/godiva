@@ -1,0 +1,139 @@
+{%- liquid
+  assign section_id = 'card-chocolate-' | append: section.id
+-%}
+
+{%- if section.blocks.size > 0 -%}
+  {%- render '_entry', path: 'sections/card-text-link' -%}
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+
+  <div id="{{ section_id }}" class="card-text-links tw-relative spacing-block-general">
+    <div class="card-text-links__container tw-container tw-mx-auto">
+      <div class="card-text-links__list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.title != blank -%}
+            <div class="card-text-links__item tw-group">
+              {%- if block.settings.link != blank -%}
+                <a
+                  href="{{ block.settings.link }}"
+                  class="card-text-links__link"
+                  aria-label="{{- block.settings.title -}}"
+                ></a>
+              {%- endif -%}
+              {%- if block.settings.icon != blank -%}
+                <div class="card-text-links__icon">
+                  {%- render 'image-responsive',
+                    image: block.settings.icon,
+                    class: 'tw-absolute tw-inset-0 tw-h-full tw-w-full tw-object-cover',
+                    wrapper_class: 'tw-size-[36px] tw-shrink-0',
+                    aspect_ratio: 'tw-aspect-square'
+                  -%}
+                </div>
+              {%- endif -%}
+              <div class="card-text-links__content">
+                <h3 class="text-title1">
+                  {{- block.settings.title -}}
+                </h3>
+                {%- render 'icon', icon: 'arrow-right', class: 'card-text-links__arrow' -%}
+              </div>
+              {%- if block.settings.content != blank -%}
+                <div class="card-text-links__content text-subtitle1">{{- block.settings.content -}}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.card_text_links.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card_text_link",
+      "name": "t:sections.card_text_links.blocks.card_text_link.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.card_text_links.blocks.card_text_link.settings.title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.card_text_links.blocks.card_text_link.settings.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "t:sections.card_text_links.blocks.card_text_link.settings.icon"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.card_text_links.blocks.card_text_link.settings.link_url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "t:sections.card_text_links.name"
+    }
+  ]
+}
+{% endschema %}

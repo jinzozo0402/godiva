@@ -1,10 +1,10 @@
 {
   "sections": {
-    "placeholder": {
-      "type": "placeholder"
+    "account_register": {
+      "type": "account-register"
     }
   },
   "order": [
-    "placeholder"
+    "account_register"
   ]
 }

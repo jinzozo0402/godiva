@@ -751,6 +751,50 @@
           }
         }
       }
+    },
+    "account_login": {
+      "name": "Account login",
+      "settings": {
+        "title": "Title",
+        "description": "Description",
+        "right_column": {
+          "content": "Right Column Content",
+          "right_column_heading": "Right Column Heading",
+          "right_column_description": "Right Column Description",
+          "right_column_cta_label": "Right Column CTA Label",
+          "right_column_cta_url": "Right Column CTA URL",
+          "right_column_background_color": "Right Column Background Color"
+        }
+      }
+    },
+    "account_register": {
+      "name": "Account register",
+      "settings": {
+        "title": "Title",
+        "description": "Description",
+        "right_column": {
+          "content": "Right Column Content",
+          "right_column_heading": "Right Column Heading",
+          "right_column_description": "Right Column Description",
+          "right_column_cta_label": "Right Column CTA Label",
+          "right_column_cta_url": "Right Column CTA URL",
+          "right_column_background_color": "Right Column Background Color"
+        }
+      }
+    },
+    "card_text_links": {
+      "name": "Card Text Links",
+      "blocks": {
+        "card_text_link": {
+          "name": "Card Text Link",
+          "settings": {
+            "title": "Title",
+            "content": "Content",
+            "icon": "Icon",
+            "link_url": "Link Url"
+          }
+        }
+      }
     }
   },
   "settings_schema": {
