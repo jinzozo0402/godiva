@@ -93,6 +93,8 @@ function setupHeader(element: HTMLElement) {
       if (menuToggle.classList.contains(HEADER_CLASSES.isOpen)) {
         menuToggle.classList.remove(HEADER_CLASSES.isOpen)
         menuToggle.setAttribute('aria-expanded', 'false')
+        document.body.classList.remove(HEADER_CLASSES.menuOpen)
+        element.dispatchEvent(new CustomEvent('menu:close'))
       }
     })
 
@@ -102,6 +104,8 @@ function setupHeader(element: HTMLElement) {
       if (menuToggle.classList.contains(HEADER_CLASSES.isOpen)) {
         menuToggle.classList.remove(HEADER_CLASSES.isOpen)
         menuToggle.setAttribute('aria-expanded', 'false')
+        document.body.classList.remove(HEADER_CLASSES.menuOpen)
+        element.dispatchEvent(new CustomEvent('menu:close'))
       }
     })
 
@@ -109,8 +113,11 @@ function setupHeader(element: HTMLElement) {
   }
 
   // Add cleanup for both events
-  cleanupFunctions.push(() => window.removeEventListener('resize', handleResizeOrScroll))
-  cleanupFunctions.push(() => window.removeEventListener('scroll', handleResizeOrScroll))
+  const resizeHandler = handleResizeOrScroll // or debouncedHandleResizeOrScroll if debounced
+  const scrollHandler = handleResizeOrScroll // or debouncedHandleResizeOrScroll if debounced
+
+  cleanupFunctions.push(() => window.removeEventListener('resize', resizeHandler))
+  cleanupFunctions.push(() => window.removeEventListener('scroll', scrollHandler))
   ;(element as HeaderElement)._headerCleanup = cleanupFunctions
 }
 

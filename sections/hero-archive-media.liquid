@@ -1,0 +1,208 @@
+{%- render '_entry', path: 'sections/hero-archive-media' -%}
+
+{%- liquid
+  assign section_id = 'hero-archive-media-' | append: section.id
+  assign title_nav = 'blog.hero_archive_media.title' | t
+  assign link_nav = 'javascript:void(0)'
+  if current_tags
+    assign link_nav = blog.url
+  endif
+  assign current_tag = current_tags | first
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+<hero-archive-media id="{{ section_id }}" class="hero-archive-media spacing-block-general">
+  {%- if section.settings.background_image != blank -%}
+    {%- render 'image-responsive',
+      image: section.settings.background_image,
+      class: 'hero-archive-media__background-image-image',
+      wrapper_class: 'hero-archive-media__background-image-wrapper',
+      aspect_ratio: 'tw-aspect-video',
+      object_fit: 'cover'
+    -%}
+  {%- endif -%}
+  <div class="hero-archive-media__container tw-mx-auto lg:tw-container">
+    <div class="hero-archive-media__header tw-px-5 lg:tw-px-0">
+      <a
+        href="{{- link_nav -}}"
+        class="hero-archive-media__nav-title text-link2"
+        aria-expanded="false"
+        data-hero-archive-media-nav-title
+      >
+        <span class="tw-hidden lg:tw-block">
+          {{- title_nav -}}
+        </span>
+        <span class="tw-block lg:tw-hidden">
+          {%- if current_tags -%}
+            {%- for block in section.blocks -%}
+              {%- if current_tag == block.settings.tag -%}
+                {{- block.settings.title -}}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {{- title_nav -}}
+          {%- endif -%}
+        </span>
+        {%- render 'icon', icon: 'chev-expand', class: 'hero-archive-media__nav-title-icon' -%}
+      </a>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="hero-archive-media__nav-list" data-hero-archive-media-nav>
+          <li class="hero-archive-media__nav-item lg:tw-hidden{% unless current_tags %} is-active{% endunless %}">
+            <a href="{{- blog.url -}}" class="hero-archive-media__nav-link text-subtitle1 lg:text-link2">
+              {{- title_nav -}}
+            </a>
+          </li>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign is_active = false
+              if current_tags and current_tag == block.settings.tag
+                assign is_active = true
+              endif
+            -%}
+            <li class="hero-archive-media__nav-item{% if is_active %} is-active{% endif %}">
+              <a
+                href="{{- blog.url -}}/tagged/{{- block.settings.tag | handle -}}"
+                class="hero-archive-media__nav-link text-subtitle1 lg:text-link2"
+              >
+                {{- block.settings.title -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div class="hero-archive-media__content tw-px-5 lg:tw-px-0">
+      {%- if current_tags -%}
+        {%- for block in section.blocks -%}
+          {%- if current_tags contains block.settings.tag -%}
+            <div class="hero-archive-media__content-item">
+              {%- if block.settings.title != blank -%}
+                <div class="hero-archive-media__content-title text-display">
+                  {{- block.settings.title -}}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <div class="hero-archive-media__content-description text-body1">
+                  {{- block.settings.description -}}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- if section.settings.title != blank -%}
+          <div class="hero-archive-media__content-title text-display">
+            {{- section.settings.title -}}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="hero-archive-media__content-description text-body1">
+            {{- section.settings.description -}}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</hero-archive-media>
+
+{% schema %}
+{
+  "name": "t:sections.hero_archive_media.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.hero_archive_media.settings.title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.hero_archive_media.settings.description"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:sections.hero_archive_media.settings.background_image"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_item",
+      "name": "t:sections.hero_archive_media.blocks.hero_item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "t:sections.hero_archive_media.blocks.hero_item.settings.tag"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.hero_archive_media.blocks.hero_item.settings.title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.hero_archive_media.blocks.hero_item.settings.description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero_archive_media.name"
+    }
+  ]
+}
+{% endschema %}

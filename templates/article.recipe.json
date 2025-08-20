@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-recipe"
+    },
+    "content": {
+      "type": "content-recipe"
+    },
+    "related_recipe": {
+      "type": "related-recipe"
+    }
+  },
+  "order": [
+    "hero",
+    "content",
+    "related_recipe"
+  ]
+}

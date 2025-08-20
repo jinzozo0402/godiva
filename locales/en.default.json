@@ -280,5 +280,42 @@
       "password_confirm": "Confirm password",
       "submit": "Activate account"
     }
+  },
+  "article": {
+    "all_recipes": "All Recipes",
+    "hero_recipe": {
+      "cook_time_label": "Cook Time",
+      "prep_time_label": "Prep Time",
+      "servings_label": "Servings",
+      "prep_time": "{{ time }} min",
+      "cook_time": "{{ time }} min",
+      "view_recipe": "View Recipe"
+    },
+    "content_recipe": {
+      "ingredients": "Ingredients",
+      "instructions": "Instructions",
+      "steps": "Step {{ index }}"
+    },
+    "news": {
+      "tag": "News"
+    },
+    "trends": {
+      "tag": "Trends"
+    },
+    "stories": {
+      "tag": "Stories"
+    },
+    "press": {
+      "tag": "Press Release"
+    }
+  },
+  "blog": {
+    "filter_recipes": "Filter Recipes",
+    "show_my_results": "Show My Results",
+    "load_more": "Load More",
+    "results_count": "results",
+    "hero_archive_media": {
+      "title": "Media Center"
+    }
   }
 }

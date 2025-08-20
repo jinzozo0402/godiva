@@ -3,13 +3,19 @@
 
   @param {string} icon - The icon name to render
   @param {string} [class] - Optional CSS classes to apply
+  @param {boolean} [is_inline] - Whether to render the icon as inline
 
   @example
   {% render 'icon', icon: 'arrow-right', class: 'tw-w-4 tw-h-4' %}
 {% enddoc %}
 
 {%- capture css -%}
-  tw-inline-flex tw-justify-center tw-items-center [&_svg]:tw-w-full [&_svg]:tw-h-full
+  {% if is_inline %}
+    tw-inline-block
+  {% else  %}
+    tw-inline-flex tw-justify-center tw-items-center
+  {% endif %}
+  [&_svg]:tw-w-full [&_svg]:tw-h-full
   {{ class | strip }}
 {%- endcapture -%}
 
@@ -519,6 +525,10 @@
         <path d="M13.5 20C14.8807 20 16 18.8807 16 17.5C16 16.1193 14.8807 15 13.5 15C12.1193 15 11 16.1193 11 17.5C11 18.8807 12.1193 20 13.5 20Z" fill="white" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M22.5 20C23.8807 20 25 18.8807 25 17.5C25 16.1193 23.8807 15 22.5 15C21.1193 15 20 16.1193 20 17.5C20 18.8807 21.1193 20 22.5 20Z" fill="white" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M18.3333 31.6667C25.6971 31.6667 31.6667 25.6971 31.6667 18.3333C31.6667 10.9695 25.6971 5 18.3333 5C10.9695 5 5 10.9695 5 18.3333C5 20.7619 5.64929 23.0388 6.78376 25L5.66667 31L11.6667 29.8829C13.6278 31.0173 15.9048 31.6667 18.3333 31.6667Z" stroke="#212121" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    {%- when 'bullet-diamond' -%}
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M5.65685 1.06006L10.253 5.65625L5.65685 10.2524L1.06066 5.65625L5.65685 1.06006Z" stroke="#3D3D3D" stroke-width="1.5"/>
       </svg>
   {%- endcase -%}
 </div>

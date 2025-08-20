@@ -97,3 +97,33 @@ export function formatCurrency(cents: number | string, formatString: string = '$
     }
   })
 }
+
+/**
+ * Checks if the current device is mobile based on screen width.
+ * Uses 1024px as the breakpoint (lg breakpoint in Tailwind).
+ *
+ * @returns {boolean} True if the device is mobile, false otherwise.
+ */
+export function isMobileDevice(): boolean {
+  return window.innerWidth < 990
+}
+
+/**
+ * Debounce function to limit function calls.
+ * Useful for performance optimization when handling frequent events like scroll, resize, or input.
+ *
+ * @param func - The function to debounce.
+ * @param wait - The number of milliseconds to delay.
+ * @returns A debounced version of the function.
+ */
+export function debounce<T extends (...args: unknown[]) => unknown>(
+  func: T,
+  wait: number
+): (...args: Parameters<T>) => void {
+  let timeout: NodeJS.Timeout
+
+  return (...args: Parameters<T>) => {
+    clearTimeout(timeout)
+    timeout = setTimeout(() => func(...args), wait)
+  }
+}

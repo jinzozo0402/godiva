@@ -1,0 +1,143 @@
+.content-chef-profile {
+  @apply tw-relative tw-block;
+}
+
+.content-chef-profile__inner {
+  @apply tw-flex tw-flex-col tw-gap-6;
+
+  @screen lg {
+    @apply tw-justify-between;
+  }
+
+  &.content-chef-profile__inner--image-right {
+    @screen lg {
+      @apply tw-flex-row-reverse;
+    }
+  }
+
+  &.content-chef-profile__inner--image-left {
+    @screen lg {
+      @apply tw-flex-row;
+    }
+  }
+}
+
+.content-chef-profile__media {
+  @apply tw-w-full;
+
+  @screen lg {
+    @apply tw-max-w-[50%];
+  }
+
+  @screen xl {
+    @apply tw-max-w-[628px];
+  }
+}
+
+.content-chef-profile__details {
+  @apply tw-w-full;
+
+  @screen lg {
+    @apply tw-max-w-[50%];
+  }
+
+  @screen xl {
+    @apply tw-max-w-[760px];
+  }
+}
+
+.content-chef-profile__subtitle-caption {
+  @apply tw-mb-2 tw-uppercase tw-text-neutral-6;
+
+  @screen lg {
+    @apply tw-mb-6;
+  }
+}
+
+.content-chef-profile__title {
+  @apply tw-mb-8 tw-uppercase tw-text-primary-velvet-black;
+
+  @screen xl {
+    @apply tw-mb-[53px];
+  }
+}
+
+.content-chef-profile__info {
+  @apply tw-mb-8 tw-flex tw-flex-col tw-gap-6;
+
+  @screen lg {
+    @apply tw-flex-row;
+  }
+
+  @screen xl {
+    @apply tw-mb-[53px];
+  }
+}
+
+.content-chef-profile__info-item {
+  @apply tw-flex tw-flex-col tw-gap-1;
+
+  @screen lg {
+    @apply tw-gap-2 tw-border-r tw-border-neutral-8 tw-pr-6 last:tw-border-none last:tw-pr-0;
+  }
+}
+
+.content-chef-profile__quote {
+  @apply tw-mb-8;
+
+  @screen xl {
+    @apply tw-mb-[53px];
+  }
+}
+
+.content-chef-profile__quote-inner {
+  @apply tw-border-l-[4px] tw-border-x-secondary-warm-gold-shade tw-pl-5;
+
+  @screen xl {
+    @apply tw-pl-8;
+  }
+}
+
+.content-chef-profile__subtitle {
+  @apply tw-mb-6 tw-uppercase tw-text-primary-velvet-black;
+
+  @screen lg {
+    @apply tw-mb-8;
+  }
+}
+
+.content-chef-profile__content {
+  @apply tw-flex tw-flex-col tw-gap-4;
+
+  @screen lg {
+    @apply tw-flex-row tw-gap-8;
+  }
+}
+
+.content-chef-profile__testimonial {
+  @apply tw-mt-8 tw-overflow-hidden tw-py-2;
+
+  @screen lg {
+    @apply tw-mt-12 tw-py-4;
+  }
+
+  .content-chef-profile__testimonial-item {
+    @apply !tw-flex !tw-items-center !tw-justify-center !tw-gap-3 max-lg:!tw-opacity-0;
+
+    @screen lg {
+      @apply tw-border-r tw-border-primary-historical-pink last:tw-border-none;
+    }
+  }
+
+  .content-chef-profile__testimonial-item.swiper-slide-active {
+    @apply max-lg:!tw-opacity-100;
+  }
+}
+
+.content-chef-profile__testimonial-icon {
+  @apply tw-h-9 tw-min-h-9 tw-w-9 tw-min-w-9;
+}
+
+.content-chef-profile__quote-text {
+  @apply tw-max-w-[609px];
+}

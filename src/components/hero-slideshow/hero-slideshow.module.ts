@@ -62,6 +62,14 @@ export const HeroSlideshow = buildComponent({
         swiper.destroy(true, true)
       }
     ]
+  },
+  onDisconnected(element) {
+    const cleanup = (element as HeroSlideshowElement)._heroSlideshowCleanup
+
+    if (cleanup) {
+      cleanup.forEach((fn) => fn())
+      delete (element as HeroSlideshowElement)._heroSlideshowCleanup
+    }
   }
 })
 

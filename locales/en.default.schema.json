@@ -795,6 +795,362 @@
           }
         }
       }
+    },
+    "hero_recipe": {
+      "name": "Hero recipe",
+      "settings": {
+        "title": "Title",
+        "show_tag": "Show Tag",
+        "content": "Content",
+        "image": "Image",
+        "button_print_text": "Button Print Text",
+        "related_products_title": "Related Products Title",
+        "background_color": "Background color"
+      }
+    },
+    "hero_recipe_featured": {
+      "name": "Hero Recipe Featured",
+      "settings": {
+        "title": "Title",
+        "article": "Article",
+        "background_color": "Background color"
+      }
+    },
+    "content_recipe": {
+      "name": "Content recipe"
+    },
+    "related_recipe": {
+      "name": "Related recipe",
+      "settings": {
+        "title": {
+          "label": "Title"
+        },
+        "cta_text": {
+          "label": "CTA Text"
+        },
+        "cta_url": {
+          "label": "CTA URL"
+        },
+        "background_color": {
+          "label": "Background Color"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "Main Blog",
+      "blocks": {
+        "filter_item": {
+          "name": "Filter Item",
+          "settings": {
+            "title": "Title",
+            "key": "Key"
+          }
+        }
+      }
+    },
+    "hero_archive_media": {
+      "name": "Hero Archive Media",
+      "settings": {
+        "title": "Title",
+        "description": "Description",
+        "background_image": "Background Image"
+      },
+      "blocks": {
+        "hero_item": {
+          "name": "Hero Item",
+          "settings": {
+            "title": "Title",
+            "description": "Description",
+            "tag": "Tag"
+          }
+        }
+      }
+    },
+    "related_news": {
+      "name": "Related News",
+      "settings": {
+        "title": "Title",
+        "cta_text": "CTA Text",
+        "cta_url": "CTA URL",
+        "data_source": {
+          "label": "Data Source",
+          "option_1": "Tag",
+          "option_2": "Manual"
+        },
+        "key_tag": {
+          "label": "Key Tag",
+          "info": "Enter the key tag of the article"
+        },
+        "limit": {
+          "label": "Limit",
+          "info": "Maximum number of articles to display"
+        },
+        "blog": "Blog"
+      },
+      "blocks": {
+        "article": {
+          "name": "Article",
+          "settings": {
+            "article": "Article",
+            "external_link": "External Link",
+            "icon": "Icon",
+            "social_icon": "Social Icon",
+            "social_user": "Social User"
+          }
+        }
+      }
+    },
+    "related_stories": {
+      "name": "Related Stories",
+      "settings": {
+        "background_color": "Background Color",
+        "title": "Title",
+        "cta_text": "CTA Text",
+        "cta_url": "CTA URL",
+        "data_source": {
+          "label": "Data Source",
+          "option_1": "Tag",
+          "option_2": "Manual"
+        },
+        "key_tag": {
+          "label": "Key Tag",
+          "info": "Enter the key tag of the article"
+        },
+        "limit": {
+          "label": "Limit",
+          "info": "Maximum number of articles to display"
+        },
+        "blog": "Blog"
+      },
+      "blocks": {
+        "article": {
+          "name": "Article",
+          "settings": {
+            "article": "Article",
+            "is_large": "Is Large"
+          }
+        }
+      }
+    },
+    "related_trends": {
+      "name": "Related Trends",
+      "settings": {
+        "title": "Title",
+        "cta_text": "CTA Text",
+        "cta_url": "CTA URL",
+        "data_source": {
+          "label": "Data Source",
+          "option_1": "Tag",
+          "option_2": "Manual"
+        },
+        "key_tag": {
+          "label": "Key Tag",
+          "info": "Enter the key tag of the article"
+        },
+        "limit": {
+          "label": "Limit",
+          "info": "Maximum number of articles to display"
+        },
+        "blog": "Blog"
+      },
+      "blocks": {
+        "article": {
+          "name": "Article",
+          "settings": {
+            "article": "Article",
+            "external_link": "External Link"
+          }
+        }
+      }
+    },
+    "related_press_releases": {
+      "name": "Related Press Releases",
+      "settings": {
+        "title": "Title",
+        "cta_text": "CTA Text",
+        "cta_url": "CTA URL",
+        "blog": "Blog",
+        "background_color": "Background Color",
+        "data_source": {
+          "label": "Data Source",
+          "option_1": "Tag",
+          "option_2": "Manual"
+        },
+        "key_tag": {
+          "label": "Key Tag",
+          "info": "Enter the key tag of the article"
+        },
+        "limit": {
+          "label": "Limit",
+          "info": "Maximum number of articles to display"
+        }
+      },
+      "blocks": {
+        "article": {
+          "name": "Article",
+          "settings": {
+            "article": "Article"
+          }
+        }
+      }
+    },
+    "main_blog_media": {
+      "name": "Main Blog Media",
+      "settings": {
+        "article_per_page": {
+          "label": "Article per page",
+          "info": "Number of articles to display per page"
+        }
+      }
+    },
+    "tab_timeline": {
+      "name": "Tab timeline",
+      "settings": {
+        "gradient_color": {
+          "label": "Gradient Color",
+          "info": "Choose the color for the gradient overlay"
+        }
+      },
+      "blocks": {
+        "timeline_variant": {
+          "settings": {
+            "name": "Timeline variant",
+            "title": {
+              "label": "Title"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "seal": {
+              "label": "Seal"
+            }
+          }
+        },
+        "standard_variant": {
+          "settings": {
+            "name": "Standard variant",
+            "title": {
+              "label": "Title"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "image": {
+              "label": "Image"
+            },
+            "gradient_color": {
+              "label": "Gradient Color",
+              "info": "Choose the color for the gradient overlay"
+            }
+          }
+        }
+      }
+    },
+    "hero_text": {
+      "name": "Hero Text",
+      "settings": {
+        "subtitle": {
+          "label": "Subtitle"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "description": {
+          "label": "Description"
+        },
+        "background_color": {
+          "label": "Background color"
+        },
+        "background_gradient_color": {
+          "label": "Background gradient color"
+        },
+        "text_title_color": {
+          "label": "Text title color"
+        },
+        "text_subtitle_color": {
+          "label": "Text subtitle color"
+        },
+        "text_content_color": {
+          "label": "Text content color"
+        }
+      }
+    },
+    "content_text_image_column": {
+      "name": "Content Text Image Column",
+      "settings": {
+        "title": {
+          "label": "Title"
+        },
+        "description": {
+          "label": "Description"
+        },
+        "background_color": {
+          "label": "Background color"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Card",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "image": {
+              "label": "Image"
+            }
+          }
+        }
+      }
+    },
+    "content_slideshow": {
+      "name": "Content Slideshow",
+      "settings": {
+        "background_image": {
+          "label": "Background image"
+        },
+        "background_image_mobile": {
+          "label": "Background image mobile"
+        },
+        "background_color": {
+          "label": "Background color"
+        },
+        "text_color": {
+          "label": "Text color"
+        },
+        "autoplay": {
+          "label": "Autoplay",
+          "info": "Enable autoplay for the slideshow"
+        },
+        "autoplay_speed": {
+          "label": "Autoplay Speed",
+          "info": "Time between slides in milliseconds (only applies when multiple items exist)"
+        }
+      },
+      "blocks": {
+        "slideshow": {
+          "name": "Slideshow",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "description": {
+              "label": "Description"
+            }
+          }
+        }
+      }
     }
   },
   "settings_schema": {

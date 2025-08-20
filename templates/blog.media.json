@@ -1,0 +1,141 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero-archive-media": {
+      "type": "hero-archive-media",
+      "blocks": {
+        "hero_item_PRdQeC": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "news",
+            "title": "News",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        },
+        "hero_item_tHUnfx": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "stories",
+            "title": "Stories",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        },
+        "hero_item_Xz3zhc": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "trends",
+            "title": "Trends",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        },
+        "hero_item_rLQaXh": {
+          "type": "hero_item",
+          "settings": {
+            "tag": "press",
+            "title": "Press Releases",
+            "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>"
+          }
+        }
+      },
+      "block_order": ["hero_item_PRdQeC", "hero_item_tHUnfx", "hero_item_Xz3zhc", "hero_item_rLQaXh"],
+      "settings": {
+        "title": "The World of Godiva",
+        "description": "<p>A few sentences about news goes across two lines here. A few sentences about news goes across two lines here.</p>",
+        "background_image": "shopify://shop_images/5caa3ccd6b3f92bcb14e866c43207913fb28dbcf.png",
+        "padding_top": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 68
+      }
+    },
+    "related_news_AXqrTP": {
+      "type": "related-news",
+      "blocks": {
+        "article_YFirQC": {
+          "type": "article",
+          "settings": {
+            "article": "media/press-title-text-placeholder",
+            "icon": "shopify://shop_images/pladis.png",
+            "external_link": "#"
+          }
+        },
+        "article_YHjRKL": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/decadent-chocolate-waffles-1",
+            "icon": "shopify://shop_images/elle.png",
+            "external_link": ""
+          }
+        },
+        "article_Grrppp": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/spiced-chai-hot-chocolate",
+            "icon": "shopify://shop_images/tasting-table.png",
+            "external_link": "#"
+          }
+        },
+        "article_7kqxLb": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/decadent-chocolate-waffles-1",
+            "icon": "shopify://shop_images/elle.png",
+            "external_link": ""
+          }
+        },
+        "article_fFGJKX": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/iced-hot-cocoa",
+            "icon": "shopify://shop_images/pladis.png",
+            "external_link": "#"
+          }
+        },
+        "article_wYQFhL": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/godiva-s-seriously-chocolate-layer-cake",
+            "icon": "shopify://shop_images/tasting-table.png",
+            "external_link": "#"
+          }
+        },
+        "article_rRtUrM": {
+          "type": "article",
+          "settings": {
+            "article": "recipes/mint-hot-chocolate-with-candy-cane-whipped-cream",
+            "icon": "shopify://shop_images/tasting-table.png",
+            "external_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "article_YFirQC",
+        "article_YHjRKL",
+        "article_Grrppp",
+        "article_7kqxLb",
+        "article_fFGJKX",
+        "article_wYQFhL",
+        "article_rRtUrM"
+      ],
+      "name": "t:sections.related_news.presets.name",
+      "settings": {
+        "title": "In the News",
+        "cta_text": "All news",
+        "cta_url": "#",
+        "padding_top": 144,
+        "padding_top_mobile": 96,
+        "padding_bottom": 144,
+        "padding_bottom_mobile": 96
+      }
+    }
+  },
+  "order": ["hero-archive-media", "related_news_AXqrTP"]
+}

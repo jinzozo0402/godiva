@@ -5,6 +5,14 @@
 
 .pagination {
   @apply tw-mt-12 tw-block tw-w-full tw-text-center;
+
+  &.pagination--blog-media {
+    @apply tw-mt-12;
+
+    @screen lg {
+      @apply tw-mt-[72px];
+    }
+  }
 }
 
 .pagination__list {

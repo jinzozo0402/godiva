@@ -1,0 +1,85 @@
+{% doc %}
+  Tab Timeline Item
+
+  @param {object} [image] - The main image to display for the timeline item.
+  @param {string} [title] - The title text of the timeline item.
+  @param {string} [description] - The description text or HTML for the timeline item.
+  @param {string} [type] - A modifier class to indicate the type of timeline item (used in BEM class naming).
+  @param {string} [class] - Additional custom classes to apply to the root element.
+  @param {object} [seal] - An optional seal image to display alongside the content.
+  @param {string} [gradient_color] - The starting color for the background gradient overlay.
+{% enddoc %}
+
+{%- liquid
+  assign title_class = 'text-t1'
+  if type == 'standard'
+    assign title_class = 'text-t2'
+  endif
+-%}
+
+{%- if image != blank or title != blank -%}
+  <div class="tab-timeline-item tab-timeline-item--{{ type }} {{ class }}">
+    <div class="tab-timeline-item__inner">
+      <div class="tab-timeline-item__content tw-container tw-mx-auto">
+        <div class="tab-timeline-item__content-wrapper">
+          <div class="tab-timeline-item__content-inner">
+            <div class="lg:tw-max-w-[532px] lg:tw-m-auto">
+              <h3 class="tab-timeline-item__title tw-text-white {{ title_class }}">{{- title -}}</h3>
+              {%- if description != blank -%}
+                <div class="tab-timeline-item__description text-body1 tw-text-white">
+                  {%- if description contains 'ul' or description contains 'ol' -%}
+                    {%- liquid
+                      capture icon_bulleted
+                        echo '<li>'
+                        render 'icon', icon: 'check-circle', class: 'tab-timeline-item__description-bulleted'
+                      endcapture
+                    -%}
+                    {{- description | replace: '<li>', icon_bulleted -}}
+                  {%- else -%}
+                    {{- description -}}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if seal != blank -%}
+            <div class="tab-timeline-item__seal">
+              {%- render 'image-responsive',
+                image: seal,
+                wrapper_class: 'tw-shrink-0',
+                class: 'tw-w-full tw-h-full tw-object-cover',
+                aspect_ratio: 'tw-w-full tw-h-full tw-aspect-[1/1]'
+              -%}
+            </div>
+          {%- endif -%}
+          {%- render 'button',
+            icon: 'long-left',
+            class: 'tab-timeline-item__navigation-button tab-timeline-item__navigation-prev',
+            button_style: 'outline-slider',
+            icon_class: 'tw-w-[30px] tw-h-6',
+            data_attribute: 'data-carousel-navigation-prev role="button" aria-label="Previous"'
+          -%}
+          {%- render 'button',
+            class: 'tab-timeline-item__navigation-button tab-timeline-item__navigation-next',
+            icon: 'long-right',
+            button_style: 'outline-slider',
+            icon_class: 'tw-w-[30px] tw-h-6',
+            data_attribute: 'data-carousel-navigation-next role="button" aria-label="Next"'
+          -%}
+        </div>
+      </div>
+      <div class="tab-timeline-item__media">
+        {%- render 'image-responsive',
+          image: image,
+          wrapper_class: 'tw-shrink-0',
+          class: 'tw-w-full tw-h-full tw-object-cover',
+          aspect_ratio: 'tw-w-full tw-h-full tw-aspect-[375/280] md:tw-aspect-[1680/831]'
+        -%}
+      </div>
+      <div
+        class="tab-timeline-item__overlay"
+        style="background: linear-gradient(0, {{ gradient_color }} 10%, rgba(31, 31, 31, 0.00) 100%);"
+      ></div>
+    </div>
+  </div>
+{%- endif -%}

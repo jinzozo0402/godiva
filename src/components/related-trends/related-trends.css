@@ -1,0 +1,83 @@
+.related-trends {
+  @apply tw-relative tw-block;
+
+  &.show-prev-button {
+    &:hover {
+      .related-trends__navigation-prev {
+        @apply !tw-opacity-100;
+
+        &.swiper-button-disabled {
+          @apply !tw-opacity-50;
+        }
+      }
+    }
+  }
+
+  &.show-next-button {
+    &:hover {
+      .related-trends__navigation-next {
+        @apply !tw-opacity-100;
+
+        &.swiper-button-disabled {
+          @apply !tw-opacity-50;
+        }
+      }
+    }
+  }
+
+  .related-trends__pagination {
+    @apply tw-relative tw-inset-0 tw-mt-8 tw-flex tw-justify-center tw-gap-2;
+
+    @screen lg {
+      @apply tw-hidden;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    @apply !tw-m-0 tw-size-2 tw-bg-neutral-8;
+
+    &.swiper-pagination-bullet-active {
+      @apply tw-mx-0 tw-bg-primary-velvet-black;
+    }
+  }
+
+  .related-trends__navigation-button {
+    @apply tw-absolute tw-top-1/2 tw-z-[1] -tw-translate-y-1/2 !tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+
+    &::after {
+      @apply tw-content-[''];
+    }
+
+    &:hover {
+      @apply !tw-opacity-100;
+    }
+
+    &.related-trends__navigation-next {
+      @apply tw-right-0;
+    }
+
+    &.related-trends__navigation-prev {
+      @apply tw-left-0;
+    }
+  }
+
+  .card-trend {
+    @apply tw-h-auto;
+  }
+}
+
+.related-trends__list {
+  @apply tw-mx-auto tw-mt-8 !tw-px-5;
+
+  @screen lg {
+    @apply tw-mt-12;
+  }
+
+  @screen xl {
+    @apply !tw-px-16;
+  }
+
+  @screen 3xl {
+    @apply tw-overflow-hidden;
+  }
+}

@@ -29,14 +29,14 @@ declare global {
 function getComponentFromEvent(event: Event) {
   const targetEl = event.target as HTMLElement
 
-  return targetEl ? targetEl.closest<typeof InputField>('input-field') : null
+  return targetEl ? targetEl.closest<HTMLElementTagNameMap['input-field']>('input-field') : null
 }
 
-function getResetEl(component: typeof InputField | null) {
+function getResetEl(component: HTMLElementTagNameMap['input-field'] | null) {
   return component ? component.querySelector('[data-input-reset]') : null
 }
 
-function getInputEl(component: typeof InputField | null) {
+function getInputEl(component: HTMLElementTagNameMap['input-field'] | null) {
   return component ? component.querySelector<HTMLInputElement>('input, textarea') : null
 }
 

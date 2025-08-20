@@ -1,4 +1,4 @@
-{%- if template != 'cart' -%}
+{%- unless template == 'cart' or template contains 'checkout' -%}
   {%- render '_entry', path: 'sections/cart-drawer' -%}
 
   {%- liquid
@@ -99,7 +99,7 @@
     </div>
     {%- render 'card-isle' -%}
   </cart-drawer>
-{%- endif -%}
+{%- endunless -%}
 
 {% schema %}
 {

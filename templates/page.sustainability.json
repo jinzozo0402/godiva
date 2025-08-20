@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "stat_simple_ARkDM8": {
+      "type": "stat-simple",
+      "blocks": {
+        "item_AVF8YN": {
+          "type": "item",
+          "settings": {
+            "number_count": 98,
+            "unit": "%",
+            "description": "<p>Country of Origin Traceable</p>"
+          }
+        },
+        "item_KUT3bQ": {
+          "type": "item",
+          "settings": {
+            "number_count": 87,
+            "unit": "%",
+            "description": "<p>Sourced from Côte D’Ivoire</p>"
+          }
+        },
+        "item_CmXJjH": {
+          "type": "item",
+          "settings": {
+            "number_count": 10,
+            "unit": "%",
+            "description": "<p>Sourced from Ghana</p>"
+          }
+        },
+        "item_WPahhY": {
+          "type": "item",
+          "settings": {
+            "number_count": 3,
+            "unit": "%",
+            "description": "<p>Other Sources</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_AVF8YN",
+        "item_KUT3bQ",
+        "item_CmXJjH",
+        "item_WPahhY"
+      ],
+      "name": "t:sections.stat_simple.name",
+      "settings": {
+        "title": "Fully Traceable to Farm Level by 2025",
+        "background_color": "#ffeceb",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 0
+      }
+    }
+  },
+  "order": [
+    "stat_simple_ARkDM8"
+  ]
+}

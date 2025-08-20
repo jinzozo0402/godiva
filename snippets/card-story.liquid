@@ -1,0 +1,79 @@
+{% doc %}
+  Renders a story card using blog article data.
+
+  @param {article} article - The blog post object to render.
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+  @param {boolean} [is_large] - Whether the card is large.
+  @param {string} [tag] - The tag to display on the card.
+
+  @example
+  {% render 'card-story', article: article, is_large: true %}
+{% enddoc %}
+
+{% liquid
+  assign title = article.title
+  assign image = article.image
+  assign excerpt = article.excerpt_or_content | strip_html | truncate: 100
+  assign url = article.url
+
+  assign wrapper_class = 'tw-flex tw-flex-col tw-gap-4 tw-overflow-hidden tw-group'
+  assign content_class = 'tw-flex tw-flex-col tw-gap-2'
+  assign icon_class = 'tw-size-6 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1'
+
+  if is_large
+    assign wrapper_class = wrapper_class | append: ' md:tw-col-span-2 md:tw-flex md:tw-flex-row-reverse md:tw-gap-0'
+    assign content_class = ' tw-flex tw-flex-col-reverse tw-gap-4 tw-bg-secondary-warm-gold-tint-3 md:tw-p-4 lg:tw-p-8 md:tw-w-1/2'
+    assign icon_class = 'tw-size-8 tw-inline-block tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1'
+  endif
+%}
+
+{% if title != blank and url != blank %}
+  <div class="{{ class | append: wrapper_class }}">
+    <!-- Image -->
+    <a
+      href="{{ url }}"
+      class="tw-block tw-aspect-photo tw-overflow-hidden tw-w-full{% if is_large %} md:tw-w-1/2{% endif %}"
+    >
+      {% if image %}
+        {%- render 'image-responsive',
+          image: image,
+          class: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105',
+          aspect_ratio: 'tw-aspect-photo md:tw-aspect-square',
+          object_fit: 'cover',
+          sizes: '(max-width: 640px) 100vw, (max-width: 990px) 50vw, 900px'
+        -%}
+      {% endif %}
+    </a>
+
+    <!-- Content -->
+    <div class="{{- content_class-}}">
+      <div class="tw-flex tw-flex-col">
+        <div class="card-new__date-wrapper tw-flex tw-flex-row tw-gap-2 tw-items-center tw-justify-start">
+          <span class="card-new__tag text-overline tw-uppercase tw-text-neutral-6{% if is_large %} lg:tw-text-primary-velvet-black{% endif %}">
+            {{- 'article.stories.tag' | t -}}
+          </span>
+          <span class="card-new__date-separator tw-text-neutral-8">|</span>
+          <span class="card-new__date text-subtitle3 tw-text-neutral-6{% if is_large %} lg:tw-text-primary-velvet-black{% endif %}">
+            {{- article.published_at | date: '%b %d, %Y' -}}
+          </span>
+        </div>
+
+        <!-- Excerpt -->
+        {% if excerpt != blank and is_large == true %}
+          <p class="text-subtitle1 tw-mt-2 tw-text-neutral-4 tw-line-clamp-2">
+            {{ excerpt }}
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- Title -->
+      <h3 class="tw-text-primary-velvet-black tw-uppercase tw-flex-grow{% if is_large %} text-t2 {% else %} text-title1{% endif %}">
+        <a href="{{ url }}" class="tw-inline-block">
+          {{ title }}
+
+          {% render 'icon', icon: 'arrow-right', class: icon_class, is_inline: true %}
+        </a>
+      </h3>
+    </div>
+  </div>
+{% endif %}

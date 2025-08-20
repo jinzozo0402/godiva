@@ -36,10 +36,10 @@ export function updateMainCartSectionDisplay(element: HTMLElement, cartSectionHt
   )
 }
 
-// Update cart state classes based on cart content
-export function updateCartStateClasses(element: HTMLElement, cartDoc: Document): void {
-  const cartItems = cartDoc.querySelectorAll(MAIN_CART_SELECTORS.CART_ITEM)
-  const isEmpty = !cartItems || cartItems.length === 0
+// Update cart state classes based on cart content (post-render)
+export function updateCartStateClasses(element: HTMLElement): void {
+  const cartItems = element.querySelectorAll(MAIN_CART_SELECTORS.CART_ITEM)
+  const isEmpty = cartItems.length === 0
 
   if (isEmpty) {
     element.classList.add(MAIN_CART_CLASSES.isEmpty)

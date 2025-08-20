@@ -1,0 +1,132 @@
+{%- render '_entry', path: 'sections/related-recipe' -%}
+
+{%- liquid
+  assign section_id = 'related-recipe-' | append: section.id
+  assign similar_recipes = article.metafields.custom.similar_recipes.value
+-%}
+
+{%- if similar_recipes != blank -%}
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+  <div
+    id="{{ section_id }}"
+    class="related-recipe spacing-block-general"
+    style="background-color: {{ section.settings.background_color }};"
+  >
+    <div class="related-recipe__container tw-container tw-mx-auto">
+      {%- if section.settings.title != blank -%}
+        <div class="related-recipe__header">
+          {%- if section.settings.title != blank -%}
+            <h2 class="related-recipe__title text-t2 tw-uppercase">{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.cta_text != blank and section.settings.cta_url != blank -%}
+            {%- render 'button',
+              button_style: 'secondary',
+              content: section.settings.cta_text,
+              href: section.settings.cta_url,
+              class: 'related-recipe__cta tw-w-fit'
+            -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="related-recipe__list">
+        {%- for recipe_handle in similar_recipes -%}
+          {%- capture full_article_handle -%}{{ blog.handle }}/{{ recipe_handle }}{%- endcapture -%}
+          {%- assign recipe_article = articles[full_article_handle] -%}
+          {%- if recipe_article.title != blank -%}
+            {%- render 'card-recipe',
+              class: 'related-recipe__item',
+              article: recipe_article,
+              show_excerpt: true,
+              show_date: false
+            -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.related_recipe.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.related_recipe.settings.title.label",
+      "default": "Other Recipes You’ll Love"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:sections.related_recipe.settings.cta_text.label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "t:sections.related_recipe.settings.cta_url.label"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.related_recipe.settings.background_color.label",
+      "default": "#FAF4EB"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.related_recipe.name"
+    }
+  ]
+}
+{% endschema %}

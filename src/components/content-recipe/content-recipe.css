@@ -1,0 +1,47 @@
+.content-recipe {
+  @apply tw-relative;
+}
+
+.content-recipe__inner {
+  @apply tw-flex tw-flex-col tw-justify-between tw-gap-12 max-md:tw-flex-wrap lg:tw-flex-row;
+}
+
+.content-recipe__group {
+  @apply tw-w-full lg:tw-w-1/2 xl:tw-max-w-[628px];
+}
+
+.content-recipe__ingredients {
+  .content-recipe__title {
+    @apply tw-mb-6;
+  }
+
+  .content-recipe__group-inner {
+    @apply tw-bg-secondary-historical-pink-tint tw-px-5 tw-pb-12 tw-pt-8 lg:tw-px-12 xl:tw-pr-[132px];
+  }
+
+  .content-recipe__group-item {
+    @apply tw-flex tw-items-start tw-gap-2;
+  }
+
+  .content-recipe__group-list {
+    @apply tw-flex tw-flex-col tw-gap-4;
+  }
+}
+
+.content-recipe__instructions {
+  &.content-recipe__group {
+    @apply xl:tw-max-w-[760px];
+  }
+
+  .content-recipe__title {
+    @apply tw-mb-9;
+  }
+
+  .content-recipe__group-inner {
+    @apply tw-border-t tw-border-neutral-8 tw-pt-6 xl:tw-pr-[132px];
+  }
+
+  .content-recipe__group-list {
+    @apply tw-flex tw-flex-col tw-gap-6;
+  }
+}

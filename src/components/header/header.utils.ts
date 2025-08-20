@@ -218,10 +218,10 @@ export function handleClickOutside(element: HTMLElement, callback: () => void): 
     }
   }
 
-  document.addEventListener('click', handleClick)
+  document.addEventListener('pointerdown', handleClick)
 
   return () => {
-    document.removeEventListener('click', handleClick)
+    document.removeEventListener('pointerdown', handleClick)
   }
 }
 

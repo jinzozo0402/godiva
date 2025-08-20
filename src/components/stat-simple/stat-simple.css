@@ -1,0 +1,43 @@
+.stat-simple {
+  @apply tw-relative tw-block;
+}
+
+.stat-simple__title {
+  @apply tw-mb-12 tw-uppercase tw-text-neutral-1;
+}
+
+.stat-simple__list {
+  @apply tw-grid tw-grid-cols-2 tw-gap-x-4 tw-gap-y-8;
+
+  @screen lg {
+    @apply tw-grid-cols-4 tw-gap-x-8;
+  }
+}
+
+.stat-simple__item {
+  @apply tw-relative tw-pl-4;
+
+  @screen lg {
+    @apply tw-py-1 tw-pl-6;
+  }
+
+  &::before {
+    @apply tw-absolute tw-left-0 tw-top-0 tw-h-0 tw-w-[3px] tw-bg-primary-historical-pink tw-transition-[height] tw-duration-1000 tw-ease-out tw-content-[''];
+  }
+
+  &.is-active::before {
+    @apply tw-h-full;
+  }
+}
+
+.stat-simple__item-title {
+  @apply tw-flex tw-gap-1 tw-uppercase tw-text-primary-velvet-black;
+}
+
+.stat-simple__item-description {
+  @apply tw-mt-2 tw-text-neutral-4;
+
+  @screen lg {
+    @apply tw-mt-1;
+  }
+}

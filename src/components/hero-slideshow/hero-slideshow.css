@@ -54,6 +54,10 @@
       @apply tw-bg-neutral-10;
     }
 
+    &:focus-visible {
+      @apply tw-opacity-100;
+    }
+
     &::after {
       @apply tw-text-primary-velvet-black tw-content-[''];
     }

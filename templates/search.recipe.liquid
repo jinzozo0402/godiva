@@ -1,0 +1,31 @@
+{%- layout none -%}
+{%- liquid
+  assign total_results = search.results_count
+  assign articles_per_page = 12
+
+  assign total_pages = total_results | divided_by: articles_per_page
+  assign remainder = total_results | modulo: articles_per_page
+  if remainder > 0
+    assign total_pages = total_pages | plus: 1
+  endif
+-%}
+
+{%- paginate search.results by articles_per_page -%}
+  {%- liquid
+    assign current_page = paginate.current_page | default: 1
+    assign has_more_pages = current_page < total_pages
+
+    # Capture HTML content to properly escape it
+    capture html_content
+      if search.results_count > 0
+        for article in search.results
+          render 'card-recipe', class: 'main-blog__article', article: article, show_excerpt: true, show_date: false
+        endfor
+      endif
+    endcapture
+  -%}
+  { "html": {{ html_content | json }}, "total": {{ total_results }}, "current_page": {{ current_page }}, "total_pages":
+  {{ total_pages }}, "articles_per_page": {{ articles_per_page }}, "has_more_pages": {{ has_more_pages | json }},
+  "loaded_articles": {{ search.results.size }}
+  }
+{%- endpaginate -%}

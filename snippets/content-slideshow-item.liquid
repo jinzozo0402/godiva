@@ -1,0 +1,37 @@
+{% doc %}
+  Renders a content slideshow item containing an image, title, subtitle, and description.
+
+  @param {image} [image] - The main image for the slideshow item.
+  @param {string} [class] - Additional CSS classes for the outer container.
+  @param {string} [text_color] - The text color for the content area.
+  @param {string} [subtitle] - Optional subtitle displayed above the title.
+  @param {string} [title] - Optional main title of the slideshow item.
+  @param {string} [description] - Optional description text below the title.
+{% enddoc %}
+
+{%- if image != blank -%}
+  <div class="content-slideshow-item {{ class }}">
+    <div class="content-slideshow-item__media lg:tw-aspect-[824/720]">
+      {%- render 'image-responsive',
+        image: image,
+        wrapper_class: 'lg:tw-opacity-0',
+        class: 'content-slideshow-item__image',
+        aspect_ratio: 'tw-aspect-[355/310]',
+        object_fit: 'cover'
+      -%}
+    </div>
+    <div class="content-slideshow-item__content" style="--text-color: {{ text_color }}">
+      <div class="content-slideshow-item__heading">
+        {%- if subtitle != blank -%}
+          <p class="content-slideshow-item__subtitle text-t3 tw-uppercase">{{- subtitle -}}</p>
+        {%- endif -%}
+        {%- if title != blank -%}
+          <h2 class="content-slideshow-item__title text-display tw-uppercase">{{- title -}}</h2>
+        {%- endif -%}
+      </div>
+      {%- if description != blank -%}
+        <div class="content-slideshow-item__description text-body1">{{- description -}}</div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

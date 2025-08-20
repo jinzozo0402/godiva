@@ -1,0 +1,142 @@
+{% doc %}
+  Renders the hero recipe section with title, metadata, image, excerpt, and optional buttons & related products.
+
+  @param {string} [class] - Optional additional class for the root div.
+  @param {string} [title] - The recipe title.
+  @param {string} [content] - Recipe description or excerpt (rich text).
+  @param {string} [button_print_text] - Label for the print button.
+  @param {string} [view_recipe] - Label for the "View Recipe" button.
+  @param {image} [image] - Main image of the recipe.
+  @param {array} [related_products] - List of product variants.
+  @param {string} [related_products_title] - Optional heading for the related products section.
+  @param {article} [article] - The article object, required to fetch metafields.
+
+  @example
+  {% render 'sections/hero-recipe',
+    title: article.title,
+    content: article.excerpt,
+    image: article.image,
+    button_print_text: 'Print REcipe',
+    view_recipe: 'View Recipe',
+    related_products: article.metafields.custom.related_products.value,
+    related_products_title: 'Shop This Recipe',
+    class: 'hero-recipe--featured'
+  %}
+{% enddoc %}
+
+{%- render '_entry', path: 'sections/hero-recipe' -%}
+
+{%- liquid
+  assign hero_recipe_tag = article.tags[0]
+  assign prep_time_label = 'article.hero_recipe.prep_time_label' | t
+  assign cook_time_label = 'article.hero_recipe.cook_time_label' | t
+  assign servings_label = 'article.hero_recipe.servings_label' | t
+  assign prep_time = article.metafields.custom.prep_time
+  assign cook_time = article.metafields.custom.cook_time
+  assign servings = article.metafields.custom.servings
+  assign yield_text = article.metafields.custom.yield_text | default: servings_label
+  assign yield_quantity = article.metafields.custom.yield_quantity
+
+  if article.metafields.custom.hero_recipe_tag != blank
+    assign hero_recipe_tag_handle = article.metafields.custom.hero_recipe_tag | handleize
+    for tag in article.tags
+      assign tag_handle = tag | handleize
+      if tag_handle contains hero_recipe_tag_handle
+        assign hero_recipe_tag = tag
+        break
+      endif
+    endfor
+  endif
+  assign formatted_tag = hero_recipe_tag | replace: 'type_', '' | replace: 'season_', ''
+-%}
+
+<div class="hero-recipe {{ class }}">
+  <div class="hero-recipe__inner">
+    <div class="hero-recipe__content">
+      {%- if hero_recipe_tag != blank -%}
+        <a
+          href="{{ blog.url }}/tagged/{{ hero_recipe_tag | handleize }}"
+          class="hero-recipe__tag text-overline tw-text-neutral-6 tw-uppercase"
+        >
+          {{- formatted_tag -}}
+        </a>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h2 class="hero-recipe__title text-t1 tw-uppercase">{{- title -}}</h2>
+      {%- endif -%}
+      {%- if prep_time != blank or cook_time != blank or yield_quantity != blank -%}
+        <div class="hero-recipe__details">
+          {%- if prep_time != blank -%}
+            <div class="hero-recipe__details-item">
+              <span class="tw-flex text-overline tw-text-neutral-6 tw-uppercase">{{- prep_time_label -}}</span>
+              <span class="tw-flex tw-text-subtitle2 tw-font-secondary tw-text-neutral-4">
+                {{- 'article.hero_recipe.prep_time' | t: time: prep_time -}}
+              </span>
+            </div>
+          {%- endif -%}
+          {%- if cook_time != blank -%}
+            <div class="hero-recipe__details-item">
+              <span class="tw-flex text-overline tw-text-neutral-6 tw-uppercase">{{- cook_time_label -}}</span>
+              <span class="tw-flex tw-text-subtitle2 tw-font-secondary tw-text-neutral-4">
+                {{- 'article.hero_recipe.cook_time' | t: time: cook_time -}}
+              </span>
+            </div>
+          {%- endif -%}
+          {%- if yield_quantity != blank -%}
+            <div class="hero-recipe__details-item">
+              <span class="tw-flex text-overline tw-text-neutral-6 tw-uppercase">{{- yield_text -}}</span>
+              <span class="tw-flex tw-text-subtitle2 tw-font-secondary tw-text-neutral-4">{{- yield_quantity -}}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if content != blank -%}
+        <div class="hero-recipe__excerpt text-body2 tw-text-neutral-4">{{- content -}}</div>
+      {%- endif -%}
+      {%- if button_print_text != blank -%}
+        {%- render 'button',
+          content: button_print_text,
+          type: 'button',
+          class: 'hero-recipe__cta',
+          button_style: 'outline',
+          data_attribute: 'onclick="window.print()"',
+          icon: 'print',
+          icon_class: 'tw-w-5 tw-h-5'
+        -%}
+      {%- endif -%}
+      {%- if view_recipe != blank -%}
+        {%- render 'button',
+          content: view_recipe,
+          href: article.url,
+          class: 'hero-recipe__cta',
+          button_style: 'link'
+        -%}
+      {%- endif -%}
+    </div>
+    <div class="hero-recipe__media">
+      {%- if image != blank -%}
+        {%- render 'image-responsive',
+          image: image,
+          wrapper_class: 'hero-recipe__image-wrapper',
+          class: 'hero-recipe__image',
+          object_fit: 'cover',
+          aspect_ratio: 'tw-aspect-[335/225] xl:tw-aspect-[760/510]'
+        -%}
+      {%- endif -%}
+    </div>
+    {%- if related_products.count > 0 -%}
+      <div class="hero-recipe__products">
+        {%- if related_products_title != blank -%}
+          <h3 class="hero-recipe__products-title text-title3 tw-text-primary-velvet-black tw-uppercase">
+            {{- related_products_title -}}
+          </h3>
+        {%- endif -%}
+        <div class="hero-recipe__products-list">
+          {%- for variant in related_products -%}
+            {%- render 'variant-card-recipe', variant: variant -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

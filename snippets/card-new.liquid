@@ -1,0 +1,54 @@
+{% doc %}
+  New card component
+
+  @param {Object} article - The article object
+  @param {Object} icon - The icon object
+  @param {String} external_link - The external link
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+  @param {Object} social_icon - The social icon object
+  @param {string} social_user - The social user
+
+  @example
+  {% render 'card-new', article: article %}
+{% enddoc %}
+
+{%- assign url = external_link | default: article.url -%}
+
+<div class="card-new tw-group {{ class }} tw-relative tw-flex tw-flex-col tw-justify-between tw-bg-secondary-warm-gold-tint-3 tw-px-8 tw-py-6 lg:tw-pb-8">
+  <div class="card-new__date-wrapper tw-flex tw-flex-row tw-gap-2 tw-items-center tw-justify-start">
+    <span class="card-new__tag text-overline tw-uppercase tw-text-neutral-6">{{- 'article.news.tag' | t -}}</span>
+    <span class="card-new__date-separator tw-text-neutral-8">|</span>
+    <span class="card-new__date text-subtitle3 tw-text-neutral-6">
+      {{- article.published_at | date: '%b %d, %Y' -}}
+    </span>
+  </div>
+  <h3 class="card-new__title tw-flex-grow tw-inline-flex tw-justify-start tw-mt-1 tw-mb-8 text-quote3">
+    <a href="{{ url }}" class="card-new__link" target="_blank">
+      {{ article.title }}
+      {%- if external_link != blank -%}
+        {% render 'icon',
+          icon: 'arrow-external',
+          class: 'card-new__icon-arrow tw-w-5 tw-h-5 tw-translate-y-[4px] tw-transition-transform tw-duration-300 group-hover:tw-translate-x-1'
+        %}
+      {%- endif -%}
+    </a>
+  </h3>
+  {%- if icon != blank -%}
+    <div class="card-new__icon">
+      {{- icon | image_url: width: 400 | image_tag: class: 'card-new__icon-image tw-h-6 tw-w-auto' -}}
+    </div>
+  {%- endif -%}
+  {%- if social_icon != blank and social_user != blank -%}
+    <div class="card-new__social-wrapper tw-flex tw-flex-row tw-gap-2 tw-items-center tw-justify-start">
+      {{-
+        social_icon
+        | image_url: width: 400
+        | image_tag: class: 'card-new__social-icon tw-size-6 tw-object-contain', alt: social_user
+      -}}
+      <span class="card-new__social-separator tw-text-neutral-8">|</span>
+      <span class="card-new__social-user text-title3 tw-text-primary-velvet-black">
+        {{- social_user -}}
+      </span>
+    </div>
+  {%- endif -%}
+</div>

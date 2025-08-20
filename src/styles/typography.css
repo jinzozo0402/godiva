@@ -19,6 +19,7 @@
 
     --font-size-quote1: var(--base-size-24);
     --font-size-quote2: var(--base-size-24);
+    --font-size-quote3: var(--base-size-22);
 
     --font-size-stat: var(--base-size-40);
 
@@ -127,6 +128,10 @@
 
   .text-quote2 {
     @apply tw-font-primary tw-text-quote2 tw-font-normal tw-italic tw-leading-quote2;
+  }
+
+  .text-quote3 {
+    @apply tw-font-primary tw-text-quote3 tw-font-normal tw-italic tw-leading-quote3;
   }
 
   .text-stat {

@@ -1,0 +1,191 @@
+{%- render '_entry', path: 'sections/main-blog' -%}
+
+{%- liquid
+  assign section_id = 'main-blog-' | append: section.id
+  assign post_limit = 12
+
+  assign filter_by_label = 'general.facets.filter_by' | t
+  assign filter_recipes_label = 'blog.filter_recipes' | t
+  assign show_my_results_label = 'blog.show_my_results' | t
+  assign load_more_label = 'blog.load_more' | t
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+{%- paginate blog.articles by post_limit -%}
+  <main-blog id="{{ section_id }}" class="main-blog spacing-block-general">
+    <div class="main-blog__container tw-container tw-mx-auto">
+      {%- if section.blocks.size > 0 -%}
+        {%- render 'button',
+          content: filter_by_label,
+          button_style: 'secondary',
+          class: 'main-blog__filter-btn',
+          data_attribute: 'data-main-blog-filter-trigger',
+          size: 'small'
+        -%}
+        <div class="main-blog__filters-container max-lg:tw-bg-primary-white" data-main-blog-filters-container>
+          <div class="main-blog__filters-heading tw-flex tw-flex-row tw-items-center tw-justify-between tw-gap-5 tw-px-5 tw-py-3 tw-bg-neutral-11 lg:tw-hidden">
+            <h2 class="main-blog__filters-heading-title tw-uppercase text-title1">
+              {{- filter_recipes_label -}}
+            </h2>
+            {% render 'button',
+              icon: 'close',
+              button_style: 'close',
+              rounded: 'full',
+              class: 'main-blog__filters-heading-close-btn',
+              data_attribute: 'data-main-blog-filters-close-btn'
+            %}
+          </div>
+          <div
+            class="main-blog__filters tw-px-5 tw-pt-6 lg:tw-px-0 lg:tw-pt-0"
+            style="--grid-columns: {{ section.blocks.size }};"
+          >
+            {%- for block in section.blocks -%}
+              <details class="main-blog__filter-item" data-main-blog-filter-item-container>
+                <summary class="main-blog__filter-item-title text-link1">
+                  {{ block.settings.title }}
+                  {% render 'icon', icon: 'chev-expand', class: 'main-blog__filter-item-title-icon' %}
+                </summary>
+                <div class="main-blog__filter-item-content">
+                  <ul class="main-blog__filter-item-list">
+                    {%- for tag in blog.all_tags -%}
+                      {%- assign tag_arr = tag | split: '_' -%}
+                      {%- assign key_tag = tag_arr | first -%}
+                      {%- assign value_tag = tag_arr | last | replace: '-', ', ' -%}
+                      {%- if key_tag == block.settings.key -%}
+                        {%- assign id_checkbox = 'blog-filter-' | append: block.id | append: '-' | append: value_tag -%}
+                        <li class="main-blog__filter-item-list-item">
+                          {%-
+                            render 'checkbox-field',
+                            class: 'facets__item-checkbox',
+                            name: 'blog_filter[' | append: block.settings.key | append: ']',
+                            id: id_checkbox,
+                            label: value_tag,
+                            value: tag,
+                            input_attrs: 'data-blog-filter-item'
+                          -%}
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </details>
+            {%- endfor -%}
+          </div>
+          <div class="main-blog__submit">
+            {%- render 'button',
+              content: show_my_results_label,
+              class: 'main-blog__submit-btn',
+              data_attribute: 'data-main-blog-filters-submit'
+            -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="main-blog__articles-count text-subtitle2 tw-mt-4 tw-mb-12 lg:tw-mt-8">
+        <span data-main-blog-articles-count>{{- blog.articles_count -}}</span>
+        {{ 'blog.results_count' | t }}
+      </div>
+
+      <div class="main-blog__articles" data-articles>
+        {%- for article in blog.articles -%}
+          {%- render 'card-recipe',
+            class: 'main-blog__article',
+            article: article,
+            show_excerpt: true,
+            show_date: false
+          -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if blog.articles_count > post_limit -%}
+        {%- render 'button',
+          content: load_more_label,
+          button_style: 'secondary',
+          class: 'main-blog__load-more-btn',
+          data_attribute: 'data-main-blog-load-more'
+        -%}
+      {%- endif -%}
+    </div>
+  </main-blog>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "filter_item",
+      "name": "t:sections.main_blog.blocks.filter_item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main_blog.blocks.filter_item.settings.title"
+        },
+        {
+          "type": "text",
+          "id": "key",
+          "label": "t:sections.main_blog.blocks.filter_item.settings.key"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_blog.name"
+    }
+  ]
+}
+{% endschema %}

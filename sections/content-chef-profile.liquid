@@ -1,0 +1,366 @@
+{%- if section.settings.image != blank and section.settings.title != blank -%}
+  {%- render '_entry', path: 'sections/content-chef-profile' -%}
+  {%- liquid
+    assign section_id = 'content-chef-profile-' | append: section.id
+    if section.settings.layout_style == 'image_right'
+      assign inner_class = 'content-chef-profile__inner--image-right'
+    else
+      assign inner_class = 'content-chef-profile__inner--image-left'
+    endif
+  -%}
+
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+
+  {% capture props %}
+    {
+      "speed": {{ section.settings.testimonial_speed | times: 1000 | json }}
+    }
+  {% endcapture %}
+
+  <content-chef-profile
+    id="{{ section_id }}"
+    class="content-chef-profile spacing-block-general"
+    style="background-color: {{ section.settings.background_color }};"
+    data-props="{{ props | url_encode | escape }}"
+  >
+    <div class="content-chef-profile__container tw-container tw-mx-auto">
+      <div class="content-chef-profile__inner {{ inner_class }}">
+        <div class="content-chef-profile__media">
+          {%- if section.settings.subtitle_caption != blank -%}
+            <p class="content-chef-profile__subtitle-caption text-overline lg:tw-hidden">
+              {{- section.settings.subtitle_caption -}}
+            </p>
+          {%- endif -%}
+
+          {%- if section.settings.title != blank -%}
+            <h2 class="content-chef-profile__title text-display lg:tw-hidden">{{- section.settings.title -}}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.image != blank -%}
+            {%- render 'image-responsive',
+              image: section.settings.image,
+              wrapper_class: 'tw-shrink-0',
+              class: 'tw-w-full tw-h-full tw-object-cover',
+              aspect_ratio: 'tw-aspect-[335/530] lg:tw-aspect-[628/995]'
+            -%}
+          {%- endif -%}
+        </div>
+        <div class="content-chef-profile__details">
+          <div class="content-chef-profile__details-inner">
+            {%- if section.settings.subtitle_caption != blank -%}
+              <p class="content-chef-profile__subtitle-caption text-overline max-lg:tw-hidden">
+                {{- section.settings.subtitle_caption -}}
+              </p>
+            {%- endif -%}
+
+            {%- if section.settings.title != blank -%}
+              <h2 class="content-chef-profile__title text-display max-lg:tw-hidden">{{- section.settings.title -}}</h2>
+            {%- endif -%}
+
+            {%- if section.settings.with_godiva_since_value != blank
+              or section.settings.based_in_value != blank
+              or section.settings.graduated_from_value != blank
+            -%}
+              <div class="content-chef-profile__info">
+                {%- if section.settings.with_godiva_since_label != blank
+                  or section.settings.with_godiva_since_value != blank
+                -%}
+                  <div class="content-chef-profile__info-item">
+                    <span class="tw-flex text-overline tw-text-neutral-6 tw-uppercase">
+                      {{- section.settings.with_godiva_since_label -}}
+                    </span>
+                    <span class="tw-flex text-subtitle2 tw-text-neutral-4">
+                      {{- section.settings.with_godiva_since_value -}}
+                    </span>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.based_in_label != blank or section.settings.based_in_value != blank -%}
+                  <div class="content-chef-profile__info-item">
+                    <span class="tw-flex text-overline tw-text-neutral-6 tw-uppercase">
+                      {{- section.settings.based_in_label -}}
+                    </span>
+                    <span class="tw-flex text-subtitle2 tw-text-neutral-4">
+                      {{- section.settings.based_in_value -}}
+                    </span>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.graduated_from_label != blank
+                  or section.settings.graduated_from_value != blank
+                -%}
+                  <div class="content-chef-profile__info-item">
+                    <span class="tw-flex text-overline tw-text-neutral-6 tw-uppercase">
+                      {{- section.settings.graduated_from_label -}}
+                    </span>
+                    <span class="tw-flex text-subtitle2 tw-text-neutral-4">
+                      {{- section.settings.graduated_from_value -}}
+                    </span>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.quote != blank -%}
+              <div class="content-chef-profile__quote">
+                <div class="content-chef-profile__quote-inner">
+                  <div class="content-chef-profile__quote-text text-quote3 tw-text-primary-velvet-black">
+                    {{- section.settings.quote -}}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.subtitle -%}
+              <h3 class="content-chef-profile__subtitle text-t3">{{- section.settings.subtitle -}}</h3>
+            {%- endif -%}
+
+            {%- if section.settings.content_left != blank or section.settings.content_right != blank -%}
+              <div class="content-chef-profile__content">
+                {%- if section.settings.content_left != blank -%}
+                  <div class="text-body1 tw-text-neutral-4">{{- section.settings.content_left -}}</div>
+                {%- endif -%}
+                {%- if section.settings.content_right != blank -%}
+                  <div class="text-body1 tw-text-neutral-4">{{- section.settings.content_right -}}</div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div
+        class="content-chef-profile__testimonial"
+        style="background-color: {{ section.settings.background_color_testimonial }};"
+      >
+        <div class="content-chef-profile__testimonial-container tw-container tw-mx-auto">
+          <div class="content-chef-profile__testimonial-list swiper" data-carousel>
+            <div class="swiper-wrapper tw-justify-center">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.title != blank -%}
+                  <div class="content-chef-profile__testimonial-item swiper-slide">
+                    {%- if block.settings.icon != blank -%}
+                      {{-
+                        block.settings.icon
+                        | image_url: width: block.settings.icon.width
+                        | image_tag: class: 'content-chef-profile__testimonial-icon', alt: block.settings.icon.alt
+                      -}}
+                    {%- endif -%}
+                    <div class="content-chef-profile__testimonial-content">
+                      <p class="text-overline tw-text-neutral-4">{{- block.settings.title -}}</p>
+                      {%- if block.settings.description != blank -%}
+                        <div class="text-title2 tw-uppercase tw-text-primary-velvet-black">
+                          {{- block.settings.description -}}
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </content-chef-profile>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.content_chef_profile.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "t:sections.content_chef_profile.settings.layout_style.label",
+      "options": [
+        {
+          "value": "image_left",
+          "label": "t:sections.content_chef_profile.settings.layout_style.image_left"
+        },
+        {
+          "value": "image_right",
+          "label": "t:sections.content_chef_profile.settings.layout_style.image_right"
+        }
+      ],
+      "default": "image_right"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.content_chef_profile.settings.image.label"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.content_chef_profile.settings.background_color.label",
+      "default": "#FCFAF7"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.content_chef_profile.settings.main_content.content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_caption",
+      "label": "t:sections.content_chef_profile.settings.subtitle_caption.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.content_chef_profile.settings.title.label",
+      "default": "Meet Chef Ilse Wilmots"
+    },
+    {
+      "type": "text",
+      "id": "with_godiva_since_label",
+      "label": "t:sections.content_chef_profile.settings.with_godiva_since_label.label"
+    },
+    {
+      "type": "text",
+      "id": "with_godiva_since_value",
+      "label": "t:sections.content_chef_profile.settings.with_godiva_since_value.label"
+    },
+    {
+      "type": "text",
+      "id": "based_in_label",
+      "label": "t:sections.content_chef_profile.settings.based_in_label.label"
+    },
+    {
+      "type": "text",
+      "id": "based_in_value",
+      "label": "t:sections.content_chef_profile.settings.based_in_value.label"
+    },
+    {
+      "type": "text",
+      "id": "graduated_from_label",
+      "label": "t:sections.content_chef_profile.settings.graduated_from_label.label"
+    },
+    {
+      "type": "text",
+      "id": "graduated_from_value",
+      "label": "t:sections.content_chef_profile.settings.graduated_from_value.label"
+    },
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "t:sections.content_chef_profile.settings.quote.label"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "t:sections.content_chef_profile.settings.subtitle.label"
+    },
+    {
+      "type": "richtext",
+      "id": "content_left",
+      "label": "t:sections.content_chef_profile.settings.content_left.label"
+    },
+    {
+      "type": "richtext",
+      "id": "content_right",
+      "label": "t:sections.content_chef_profile.settings.content_right.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.content_chef_profile.settings.testimonial.content"
+    },
+    {
+      "type": "range",
+      "id": "testimonial_speed",
+      "label": "t:sections.content_chef_profile.settings.testimonial.speed.label",
+      "info": "t:sections.content_chef_profile.settings.testimonial.speed.info",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 2,
+      "unit": "s"
+    },
+    {
+      "type": "color",
+      "id": "background_color_testimonial",
+      "label": "t:sections.content_chef_profile.settings.background_color.label",
+      "default": "#FFECEB"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "t:sections.content_chef_profile.blocks.testimonial.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.content_chef_profile.blocks.testimonial.settings.title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.content_chef_profile.blocks.testimonial.settings.description"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "t:sections.content_chef_profile.blocks.testimonial.settings.icon"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "t:sections.content_chef_profile.name"
+    }
+  ]
+}
+{% endschema %}

@@ -50,6 +50,8 @@ export const AccordionSideImage = buildComponent({
         if (t && c) {
           t.setAttribute('aria-selected', isActive ? 'true' : 'false')
           t.setAttribute('tabindex', isActive ? '0' : '-1')
+          c.setAttribute('aria-hidden', isActive ? 'false' : 'true')
+          c.setAttribute('hidden', isActive ? 'false' : 'true')
         }
       })
       imageItems.forEach((img, i) => {
@@ -108,7 +110,10 @@ export const AccordionSideImage = buildComponent({
     const el = element as AccordionSideImageElement
     const cleanups = el._accordionSideImageCleanup
 
-    if (Array.isArray(cleanups)) cleanups.forEach((fn) => fn())
+    if (Array.isArray(cleanups)) {
+      cleanups.forEach((fn) => fn())
+      el._accordionSideImageCleanup = []
+    }
   }
 })
 

@@ -156,23 +156,30 @@ export const MainCart = buildComponent({
       })
 
       // Error listener
-      element.addEventListener('cart:error', ((event: CustomEvent) => {
+      const errorHandler = ((event: CustomEvent) => {
         // eslint-disable-next-line no-console
         console.error('Cart error:', event.detail.error)
         // Handle error display here (e.g., show toast notification)
-      }) as EventListener)
+      }) as EventListener
+
+      element.addEventListener('cart:error', errorHandler)
       cleanupFunctions.push(() => {
-        element.removeEventListener('cart:error', (() => {}) as EventListener)
+        element.removeEventListener('cart:error', errorHandler)
       })
 
       // Remove buttons (delegated event handling)
-      element.addEventListener('click', (e: Event) => {
+      const clickHandler = (e: Event) => {
         const target = e.target as HTMLElement
         const removeButton = target.closest<HTMLElement>(MAIN_CART_SELECTORS.CART_ITEM_REMOVE)
 
         if (removeButton) {
           eventHandlers.handleRemoveButtonClick(removeButton, e)
         }
+      }
+
+      element.addEventListener('click', clickHandler)
+      cleanupFunctions.push(() => {
+        element.removeEventListener('click', clickHandler)
       })
     }
 

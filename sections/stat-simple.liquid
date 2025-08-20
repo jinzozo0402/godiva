@@ -1,0 +1,133 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render '_entry', path: 'sections/stat-simple' -%}
+  {%- liquid
+    assign section_id = 'stat-simple-' | append: section.id
+  -%}
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+
+  <stat-simple
+    id="{{ section_id }}"
+    class="stat-simple spacing-block-general"
+    style="background-color: {{ section.settings.background_color }}"
+  >
+    <div class="stat-simple__container tw-container tw-mx-auto">
+      {%- if section.settings.title != blank -%}
+        <h2 class="stat-simple__title text-t2">{{- section.settings.title -}}</h2>
+      {%- endif -%}
+      <div class="stat-simple__list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.number_count != blank -%}
+            <div class="stat-simple__item" data-stat-item data-stat-value="{{ block.settings.number_count }}">
+              <h3 class="stat-simple__item-title text-stat">
+                <span class="text-stat" data-stat-animated-number></span>
+                <span class="text-stat">{{- block.settings.unit -}}</span>
+              </h3>
+              {%- if block.settings.description != blank -%}
+                <div class="stat-simple__item-description text-subtitle2">{{- block.settings.description -}}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </stat-simple>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.stat_simple.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.stat_simple.settings.title.label"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.stat_simple.settings.background_color.label",
+      "default": "#FFECEB"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.stat_simple.blocks.item.name",
+      "settings": [
+        {
+          "type": "number",
+          "id": "number_count",
+          "label": "t:sections.stat_simple.blocks.item.settings.number_count.label",
+          "default": 98
+        },
+        {
+          "type": "text",
+          "id": "unit",
+          "label": "t:sections.stat_simple.blocks.item.settings.unit.label",
+          "default": "%"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.stat_simple.blocks.item.settings.description.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.stat_simple.name"
+    }
+  ]
+}
+{% endschema %}

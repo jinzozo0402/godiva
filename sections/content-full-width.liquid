@@ -11,7 +11,7 @@
   if section.settings.image_position == 'left'
     assign container_class = container_class | replace: 'md:tw-flex-row ', 'md:tw-flex-row-reverse '
     assign content_class = content_class | replace: 'md:tw-ml-0 ', 'md:tw-mr-0 '
-    assign content_media_class = content_media_class | replace: 'tw-pl-5 ', 'tw-pr-5 ' | replace: 'md:tw-pl-0 ', 'md:tw-pr-0 ' | append: ' tw-justify-end'
+    assign content_media_class = content_media_class | replace: 'tw-pl-5 ', 'tw-pr-5 ' | replace: 'md:tw-pl-0 ', 'md:tw-pr-0 ' | replace: 'tw-flex-row ', 'tw-flex-row-reverse ' | append: ' tw-justify-start'
     assign image_badge_class = image_badge_class | replace: 'tw-left-1 ', 'tw-right-1 md:tw-right-auto '
   endif
 -%}

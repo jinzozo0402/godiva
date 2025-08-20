@@ -1,0 +1,141 @@
+.main-blog {
+  @apply tw-block;
+}
+
+.main-blog__articles {
+  @apply tw-grid tw-grid-cols-1 tw-gap-12;
+
+  @screen md {
+    @apply tw-grid-cols-2;
+  }
+
+  @screen lg {
+    @apply tw-grid-cols-3 tw-gap-x-8 tw-gap-y-14;
+  }
+}
+
+/* Blog Filter Item */
+.main-blog__filters-container {
+  @apply tw-fixed tw-inset-0 tw-z-10 tw-translate-x-full tw-transition-transform tw-duration-300 tw-ease-in-out;
+
+  @screen lg {
+    @apply tw-relative tw-translate-x-0;
+  }
+
+  &.is-open {
+    @apply tw-translate-x-0;
+  }
+}
+
+.main-blog__filter-btn {
+  @apply tw-mb-12 tw-w-full;
+
+  @screen lg {
+    @apply tw-hidden;
+  }
+}
+
+.main-blog__filters {
+  @apply tw-grid tw-grid-cols-1;
+
+  @screen lg {
+    @apply tw-grid-cols-[repeat(var(--grid-columns),1fr)] tw-gap-8;
+  }
+}
+
+.main-blog__filter-item {
+  @apply tw-border-t tw-border-solid tw-border-neutral-9;
+
+  @screen lg {
+    @apply tw-relative tw-cursor-pointer tw-border-b tw-border-t-0;
+  }
+
+  &:last-child {
+    @apply tw-border-b;
+  }
+}
+
+.main-blog__filter-item-title {
+  @apply tw-flex tw-flex-row tw-items-center tw-justify-between tw-p-3 tw-uppercase;
+
+  &::-webkit-details-marker {
+    @apply tw-hidden;
+  }
+
+  @screen lg {
+    @apply tw-px-0;
+  }
+}
+
+.main-blog__filter-item-title-icon {
+  @apply tw-size-6;
+
+  [open] & {
+    @apply tw-rotate-180;
+  }
+}
+
+.main-blog__filter-item-content {
+  @apply tw-mb-5 tw-bg-primary-white;
+
+  @screen lg {
+    @apply tw-absolute tw-left-0 tw-top-16 tw-z-10 tw-mb-0 tw-w-full tw-px-2.5 tw-py-5 tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+
+    [open] & {
+      @apply tw-visible tw-opacity-100;
+    }
+  }
+}
+
+.main-blog__filter-item-list {
+  @apply tw-flex tw-list-none tw-flex-col tw-gap-2;
+}
+
+.main-blog__filter-item-list-item {
+  @apply tw-py-1;
+}
+
+.main-blog__submit {
+  @apply tw-absolute tw-bottom-0 tw-left-0 tw-right-0 tw-bg-primary-white tw-px-5 tw-py-4 tw-shadow-[0_0_8px_0_rgba(10,10,10,0.12)];
+
+  @screen lg {
+    @apply tw-hidden;
+  }
+}
+
+.main-blog__submit-btn {
+  @apply tw-w-full;
+}
+
+.main-blog__filters-heading-close-btn.button--close {
+  @apply tw-bg-primary-white;
+}
+
+/* Load More Button */
+.main-blog__load-more-btn {
+  @apply tw-mx-auto tw-mt-12 tw-w-full tw-border-neutral-9 tw-px-5 tw-transition-all tw-duration-300 tw-ease-in-out;
+
+  @screen lg {
+    @apply tw-mt-[72px] tw-flex tw-w-fit tw-justify-center;
+  }
+
+  &:hover {
+    @apply tw-border-primary-velvet-black tw-bg-transparent tw-text-primary-velvet-black;
+  }
+
+  &.is-loading {
+    @apply tw-cursor-progress tw-opacity-50;
+  }
+
+  &.is-hidden {
+    @apply tw-hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-blog__filters-container,
+  .main-blog__filter-item-content,
+  .main-blog__load-more-btn {
+    @apply tw-transition-none;
+  }
+}

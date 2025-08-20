@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "content_chef_profile": {
+      "type": "content-chef-profile"
+    }
+  },
+  "order": [
+    "content_chef_profile"
+  ]
+}

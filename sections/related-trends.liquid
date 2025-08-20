@@ -1,0 +1,203 @@
+{%- if current_tags == blank -%}
+  {%- render '_entry', path: 'sections/related-trends' -%}
+
+  {%- liquid
+    assign section_id = 'section-' | append: section.id
+    assign data_source = section.settings.data_source
+    assign key_tag = section.settings.key_tag
+    assign limit = section.settings.limit
+    assign blog = section.settings.blog | default: blog
+
+    assign number_of_articles = 0
+  -%}
+
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+
+  <related-trends id="{{ section_id }}" class="related-trends spacing-block-general">
+    <div class="related-trends__container tw-mx-auto">
+      {%- if section.settings.title != blank or section.settings.cta_text != blank -%}
+        <div class="related-trends__header tw-container tw-flex tw-flex-col tw-gap-8 tw-mx-auto tw-mb-[68px] lg:tw-flex-row lg:tw-justify-between lg:tw-items-center lg:tw-mb-12">
+          {%- if section.settings.title != blank -%}
+            <h2 class="related-trends__title text-t2 tw-uppercase">{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.cta_text != blank and section.settings.cta_url != blank -%}
+            {%- render 'button',
+              button_style: 'secondary',
+              content: section.settings.cta_text,
+              href: section.settings.cta_url,
+              class: 'related-trends__cta tw-w-fit'
+            -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="related-trends__list swiper" data-carousel>
+        <div class="swiper-wrapper">
+          {%- if data_source == 'tag' -%}
+            {%- for article in blog.articles -%}
+              {%- if article.tags contains key_tag and number_of_articles < limit -%}
+                {%- assign external_link = article.metafields.custom.external_link -%}
+                {%- render 'card-trend', class: 'swiper-slide', article: article, external_link: external_link -%}
+                {%- assign number_of_articles = number_of_articles | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.article != blank -%}
+                {%- render 'card-trend',
+                  class: 'swiper-slide',
+                  article: block.settings.article,
+                  external_link: block.settings.external_link
+                -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+        <div class="related-trends__navigation tw-hidden lg:tw-block">
+          {% render 'button',
+            icon: 'long-left',
+            button_style: 'solis-slider-left',
+            icon_class: 'tw-w-[30px] tw-h-6',
+            data_attribute: 'data-carousel-navigation-prev',
+            class: 'related-trends__navigation-button related-trends__navigation-prev'
+          %}
+
+          {% render 'button',
+            icon: 'long-right',
+            button_style: 'solis-slider-right',
+            icon_class: 'tw-w-[30px] tw-h-6',
+            data_attribute: 'data-carousel-navigation-next',
+            class: 'related-trends__navigation-button related-trends__navigation-next'
+          %}
+        </div>
+        <div class="related-trends__pagination swiper-pagination" data-carousel-pagination></div>
+      </div>
+    </div>
+  </related-trends>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.related_trends.name",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.related_trends.settings.blog"
+    },
+    {
+      "type": "select",
+      "id": "data_source",
+      "label": "t:sections.related_trends.settings.data_source.label",
+      "options": [
+        { "value": "tag", "label": "t:sections.related_trends.settings.data_source.option_1" },
+        { "value": "manual", "label": "t:sections.related_trends.settings.data_source.option_2" }
+      ],
+      "default": "tag"
+    },
+    {
+      "type": "text",
+      "id": "key_tag",
+      "label": "t:sections.related_trends.settings.key_tag.label",
+      "info": "t:sections.related_trends.settings.key_tag.info"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.related_trends.settings.limit.label",
+      "info": "t:sections.related_trends.settings.limit.info",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.related_trends.settings.title"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:sections.related_trends.settings.cta_text"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "t:sections.related_trends.settings.cta_url"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "t:sections.related_trends.blocks.article.name",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "t:sections.related_trends.blocks.article.settings.article"
+        },
+        {
+          "type": "url",
+          "id": "external_link",
+          "label": "t:sections.related_trends.blocks.article.settings.external_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.related_trends.name"
+    }
+  ]
+}
+{% endschema %}
