@@ -44,7 +44,7 @@
             {%- if article.tags contains key_tag and number_of_articles < limit -%}
               {%- liquid
                 assign is_large = false
-                if section.settings.position_card_large == forloop.index
+                if number_of_articles == section.settings.position_card_large
                   assign is_large = true
                 endif
               -%}
