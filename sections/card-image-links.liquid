@@ -19,7 +19,7 @@
     {% endif %}
     <div
       class="
-        tw-grid tw-gap-8
+        tw-grid tw-gap-7
         {% case section.settings.columns %}
           {% when 1 %} tw-grid-cols-1
           {% when 2 %} tw-grid-cols-1 sm:tw-grid-cols-2
@@ -35,7 +35,13 @@
           assign description = block.settings.description
           assign cta_url = block.settings.cta_url
         %}
-        {% render 'card-image-link', image: image, title: title, description: description, cta_url: cta_url %}
+        {% render 'card-image-link',
+          image: image,
+          title: title,
+          description: description,
+          cta_url: cta_url,
+          class: 'tw-p-0.5'
+        %}
       {% endfor %}
     </div>
   </div>
@@ -140,7 +146,6 @@
   "presets": [
     {
       "name": "Card Image Links",
-      "category": "Card Blocks",
       "settings": {
         "title": "Dive into our collections",
         "columns": 3,

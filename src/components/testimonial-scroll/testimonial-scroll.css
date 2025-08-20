@@ -1,0 +1,41 @@
+.testimonial-scroll {
+  .testimonial-scroll__list {
+    @apply tw-overflow-visible tw-px-10;
+
+    .testimonial-scroll__pagination {
+      @apply -tw-bottom-[96px] tw-z-10 tw-flex tw-justify-center tw-gap-2;
+
+      @screen lg {
+        @apply -tw-bottom-[92px];
+      }
+    }
+  }
+
+  .testimonial-scroll__item {
+    @apply tw-flex tw-h-auto tw-w-[295px] lg:tw-w-[399px];
+
+    &.testimonial-scroll__item--icon {
+      @apply lg:tw-w-[653px];
+    }
+  }
+
+  .swiper-pagination-bullet {
+    @apply !tw-m-0 tw-size-2 tw-bg-neutral-7;
+
+    &.swiper-pagination-bullet-active {
+      @apply tw-mx-0 tw-bg-primary-velvet-black;
+    }
+  }
+
+  .testimonial-icon__description {
+    p {
+      @apply tw-inline;
+    }
+  }
+
+  .swiper-wrapper {
+    -webkit-transition-timing-function: linear !important;
+    transition-timing-function: linear !important;
+    position: relative;
+  }
+}

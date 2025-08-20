@@ -12,10 +12,12 @@
   @param quality - Image quality (optional, default: 80)
   @param format - Image format (optional, default: 'webp')
   @param placeholder - Show placeholder while loading (optional, default: true)
+  @param crop - Enable image cropping (optional, default: false)
 
   @example
   {% render 'image-responsive', image: image, class: 'tw-w-full tw-h-full' %}
   {% render 'image-responsive', image: image, aspect_ratio: 'tw-aspect-square' %}
+  {% render 'image-responsive', image: image, crop: true %}
 {% enddoc %}
 
 {%- liquid
@@ -23,7 +25,8 @@
   assign image_loading = loading | default: 'lazy'
   assign image_quality = quality | default: 80
   assign image_format = format | default: 'webp'
-  assign show_placeholder = placeholder | default: true
+  assign show_placeholder = placeholder | default: false
+  assign image_crop = crop | default: false
   assign image_width = width | default: image.width
   assign image_height = height | default: image.height
   assign has_aspect_ratio = false
@@ -37,7 +40,11 @@
     for size in srcset_array
       assign size_num = size | plus: 0
       if size_num <= image.width
-        assign img_url = image | image_url: width: size_num, height: image_height, quality: image_quality, format: image_format
+        if image_crop
+          assign img_url = image | image_url: width: size_num, height: image_height, quality: image_quality, format: image_format
+        else
+          assign img_url = image | image_url: width: size_num, quality: image_quality, format: image_format
+        endif
         if forloop.first
           assign srcset_items = img_url | append: ' ' | append: size | append: 'w'
         else
@@ -51,7 +58,11 @@
     assign image_sizes = sizes | default: image.sizes | default: default_sizes
 
     # Generate main image URL
-    assign main_image_url = image | image_url: width: image_width, height: image_height, quality: image_quality, format: image_format
+    if image_crop
+      assign main_image_url = image | image_url: width: image_width, height: image_height, quality: image_quality, format: image_format
+    else
+      assign main_image_url = image | image_url: width: image_width, quality: image_quality, format: image_format
+    endif
 
     # Wrapper classes with aspect ratio validation
     assign wrapper_base_classes = 'tw-relative tw-overflow-hidden'
@@ -79,13 +90,25 @@
 
     assign final_wrapper_class = wrapper_base_classes | append: ' ' | append: wrapper_class
 
-    # Prepare CSS classes for image based on whether we have aspect ratio
+    if wrapper_class contains 'tw-absolute'
+      assign final_wrapper_class = final_wrapper_class | replace: 'tw-relative', ''
+    endif
+
+    # Prepare CSS classes for image based on whether we have aspect ratio and crop setting
     if has_aspect_ratio
       # When aspect ratio is set, use absolute positioning to fill container
-      assign base_classes = 'tw-absolute tw-top-0 tw-left-0 tw-w-full tw-h-full tw-object-cover tw-transition-opacity tw-duration-300'
+      if image_crop
+        assign base_classes = 'tw-absolute tw-top-0 tw-left-0 tw-w-full tw-h-full tw-object-cover tw-transition-opacity tw-duration-300'
+      else
+        assign base_classes = 'tw-absolute tw-top-0 tw-left-0 tw-w-full tw-h-full tw-object-contain tw-transition-opacity tw-duration-300'
+      endif
     else
       # Default responsive image classes
-      assign base_classes = 'tw-object-cover tw-transition-opacity tw-duration-300'
+      if image_crop
+        assign base_classes = 'tw-object-cover tw-transition-opacity tw-duration-300'
+      else
+        assign base_classes = 'tw-object-contain tw-transition-opacity tw-duration-300'
+      endif
     endif
     assign image_classes = base_classes | append: ' ' | append: class
   endif

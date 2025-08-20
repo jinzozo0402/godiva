@@ -91,12 +91,6 @@ module.exports = {
         '2xl': '1440px',
         '3xl': '1680px'
       },
-      container: {
-        padding: {
-          DEFAULT: '1.25rem',
-          lg: '4rem'
-        }
-      },
       colors: {
         /* Primary */
         'primary-velvet-black': 'rgb(var(--color-primary-velvet-black))',
@@ -170,17 +164,38 @@ module.exports = {
         portrait: 'var(--ratio-portrait)'
       },
       backgroundImage: {
-        'secondary-product-gradient': 'radial-gradient(50% 50% at 50% 50%, #faf4eb 75.48%, #f7f0e6 100%)'
+        'secondary-product-gradient': 'radial-gradient(50% 50% at 50% 50%, #faf4eb 75.48%, #f7f0e6 100%)',
+        'fullwidth-gradient': 'linear-gradient(90deg, rgba(31, 30, 28, 0.85) 25%, rgba(31, 30, 28, 0.00) 100%)'
       }
     }
   },
   plugins: [
     tailwindBaseFontSize({
       baseFontSize: 16
-    })
+    }),
+    function ({ addComponents }) {
+      addComponents({
+        '.container': {
+          width: '100%',
+          maxWidth: '100%',
+          paddingLeft: '1.25rem',
+          paddingRight: '1.25rem',
+
+          '@screen xl': {
+            paddingLeft: '4rem',
+            paddingRight: '4rem'
+          },
+
+          '@screen 3xl': {
+            maxWidth: '1680px'
+          }
+        }
+      })
+    }
   ],
   corePlugins: {
-    preflight: true
+    preflight: true,
+    container: false
   },
   prefix: 'tw-'
 }

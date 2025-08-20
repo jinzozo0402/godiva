@@ -3,8 +3,8 @@
  * Based on Horizon theme with improved predictive search, clear functionality, and result rendering
  */
 import { buildComponent } from '#components/base'
+import type { PredictiveSearchProduct } from '#components/search-nav/search-nav.utils'
 import { debounce } from 'lodash'
-import type { PredictiveSearchProduct } from 'src/components/search-nav/search-nav.utils'
 import { fetchPredictiveSearch } from 'src/components/search-nav/search-nav.utils'
 import { clearMainSearchBarResults, MAIN_SEARCH_BAR_DEFAULTS, MAIN_SEARCH_BAR_SELECTORS } from './main-search-bar.utils'
 
@@ -35,7 +35,7 @@ function renderProductCard(product: PredictiveSearchProduct): string {
           <div class="main-search-result-item__price tw-flex tw-items-center tw-gap-2 tw-mt-2">
             <span class="text-title3">${price}</span>
             ${
-              compareAtPrice && compareAtPrice > price
+              compareAtPrice && parseFloat(compareAtPrice) > parseFloat(price)
                 ? `<span class="text-title3 tw-line-through tw-text-neutral-6">${compareAtPrice}</span>`
                 : ''
             }
@@ -54,7 +54,7 @@ function renderProductResults(resultsEl: HTMLElement | null, products: Predictiv
   if (!resultsEl) return
 
   if (products.length > 0) {
-    const productLimit = products.slice(0, 3)
+    const productLimit = products.slice(0, MAIN_SEARCH_BAR_DEFAULTS.maxProductResults || 3)
     const productsHTML = productLimit.map(renderProductCard).join('')
 
     resultsEl.innerHTML = `
@@ -153,14 +153,6 @@ function setupMainSearchBar(container: HTMLElement) {
       const data = await fetchPredictiveSearch(query, 'main-search-bar')
       const productResults: PredictiveSearchProduct[] = data.resources?.results?.products || []
 
-      // if (resultsCountEl) {
-      //   if (productResults.length > 0) {
-      //     resultsCountEl.textContent = `${productResults.length} results for "${query}"`
-      //   } else {
-      //     resultsCountEl.textContent = `No results for "${query}"`
-      //   }
-      // }
-
       if (resultsEl) {
         renderProductResults(resultsEl, productResults)
       }
@@ -205,8 +197,8 @@ function setupMainSearchBar(container: HTMLElement) {
   if (formEl) {
     formEl.addEventListener('submit', (e) => {
       e.preventDefault()
-      if (inputEl && inputEl.value.trim()) {
-        window.location.href = '/search?q=' + encodeURIComponent(inputEl.value.trim())
+      if (inputEl?.value.trim()) {
+        window.location.href = `/search?q=${encodeURIComponent(inputEl.value.trim())}`
       }
     })
   }

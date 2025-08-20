@@ -14,7 +14,8 @@ export const MAIN_SEARCH_BAR_SELECTORS = {
  * Default configuration for main-search-bar
  */
 export const MAIN_SEARCH_BAR_DEFAULTS = {
-  debounceDelay: 300
+  debounceDelay: 300,
+  maxProductResults: 3
 }
 
 /**

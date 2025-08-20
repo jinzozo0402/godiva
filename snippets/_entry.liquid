@@ -27,11 +27,15 @@
   if is_development
     assign path = path | prepend: 'http://localhost:5173/src/entries/'
     assign script_file_path = path | append: '.ts'
-    assign style_file_path = path | append: '.css'
   else
-    assign path = path | replace: '/', '_'
-    assign script_file_path = path | prepend: '__entry-' | append: '.js' | asset_url
-    assign style_file_path = path | prepend: '__entry-' | append: '.css' | asset_url
+    assign entry_name = path | replace: '/', '_'
+    assign script_file_path = entry_name | prepend: '__entry-' | append: '.js' | asset_url
+
+    capture style_imports
+      render '_entry-manifest', entry_name: entry_name
+    endcapture
+
+    assign style_imports = style_imports | split: ','
   endif
 -%}
 
@@ -47,5 +51,9 @@
   {% endif %}
 ></script>
 
-{{- style_file_path | stylesheet_tag: preload: style_preload -}}
+{% unless is_development %}
+  {% for style_import in style_imports %}
+    {{- style_import | asset_url | stylesheet_tag: preload: style_preload -}}
+  {% endfor %}
+{% endunless %}
 {% # theme-check-enable %}

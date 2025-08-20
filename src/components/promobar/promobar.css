@@ -1,9 +1,3 @@
-/**
- * Promobar Component Styles
- * 
- * Main promotional banner component with carousel functionality
- */
-
 .promobar-section {
   .promobar-container {
     @apply tw-relative tw-overflow-hidden;

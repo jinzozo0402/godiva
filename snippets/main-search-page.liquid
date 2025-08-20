@@ -74,7 +74,7 @@
   -%}
 
   {% capture search_no_results %}
-    <div class="main-search__no-results tw-text-center tw-mx-auto tw-pt-[88px] pb-[96px] tw-bg-secondary-warm-gold-tint-3 xl:tw-max-w-[864px] xl:tw-pt-[128px] xl:tw-pb-[144px]">
+    <div class="main-search__no-results tw-text-center tw-mx-auto tw-pt-[88px] pb-24 tw-bg-secondary-warm-gold-tint-3 xl:tw-max-w-[864px] xl:tw-pt-[128px] xl:tw-pb-[144px]">
       <h3 class="text-t2 tw-text-neutral-1">{{- no_results_text -}}</h3>
       <div class="text-body2 tw-text-neutral-4 tw-mt-4">{{- no_results_description -}}</div>
       <div class="tw-flex tw-flex-row tw-gap-4 tw-items-center tw-justify-center tw-mt-8">
@@ -241,7 +241,7 @@
 
         {%- if other_count > results_per_page -%}
           <div class="{{ class_search_load_more_container }}">
-            {% render 'button',
+            {%- render 'button',
               content: load_more_text,
               button_style: 'secondary',
               class: 'main-search__load-more tw-w-full lg:tw-w-auto',

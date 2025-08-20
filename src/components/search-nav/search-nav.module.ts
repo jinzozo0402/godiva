@@ -46,7 +46,7 @@ export const SearchNav = buildComponent({
 
     if (cleanup) {
       cleanup.forEach((fn: () => void) => fn())
-      delete (element as SearchNavElement)._searchNavCleanup
+      ;(element as SearchNavElement)._searchNavCleanup = undefined
     }
   }
 })
@@ -287,8 +287,8 @@ function setupSearchNav(element: HTMLElement) {
   if (form) {
     const handleSubmit = (e: Event) => {
       e.preventDefault()
-      if (input && input.value.trim()) {
-        window.location.href = '/search?q=' + encodeURIComponent(input.value.trim())
+      if (input?.value.trim()) {
+        window.location.href = `/search?q=${encodeURIComponent(input.value.trim())}`
       }
     }
 
@@ -386,7 +386,7 @@ function setupSearchNav(element: HTMLElement) {
       const keyword = input?.value.trim()
 
       if (keyword) {
-        window.location.href = '/search?q=' + encodeURIComponent(keyword)
+        window.location.href = `/search?q=${encodeURIComponent(keyword)}`
       } else {
         window.location.href = '/search'
       }

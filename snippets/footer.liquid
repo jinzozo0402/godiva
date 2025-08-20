@@ -20,7 +20,7 @@
   class="footer-section"
   style="--footer-background-color: {{ section.settings.background_color }}; --footer-text-color: {{ section.settings.text_color }};"
 >
-  <div class="footer-section__container tw-mx-auto tw-px-5 tw-pb-12 tw-pt-16 xl:tw-container xl:tw-pt-[96px]">
+  <div class="footer-section__container tw-mx-auto tw-pb-12 tw-pt-16 tw-container xl:tw-pt-24">
     <div class="footer-section__top tw-flex tw-flex-col tw-gap-12 xl:tw-flex-row xl:tw-justify-between">
       {%- if section.settings.logo != blank -%}
         {%- render 'image-responsive',
@@ -107,7 +107,7 @@
         {%- endfor -%}
       </div>
     </div>
-    <div class="footer-section__bottom tw-flex tw-flex-col tw-gap-2 tw-mt-12 lg:tw-flex-row lg:tw-items-center lg:tw-mt-[96px]">
+    <div class="footer-section__bottom tw-flex tw-flex-col tw-gap-2 tw-mt-12 lg:tw-flex-row lg:tw-items-center lg:tw-mt-24">
       <div class="footer-section__copyright text-subtitle3 tw-text-neutral-8">&copy; {{ copyright_text }}</div>
       {%- if section.settings.footer_menu != blank -%}
         <ul class="footer-section__footer-menu tw-flex tw-flex-wrap tw-gap-x-3 tw-gap-y-2">

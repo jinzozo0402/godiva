@@ -1,0 +1,73 @@
+{% doc %}
+  Slideshow Item
+
+  @param {Object} block
+  @param {String} class - The class name for the slideshow item
+{% enddoc %}
+
+{%- if block != blank -%}
+  {%- liquid
+    assign image_desktop = block.settings.image_desktop
+    assign image_mobile = block.settings.image_mobile
+    assign block_id = 'slideshow-item-' | append: block.id
+  -%}
+
+  {%- render 'spacing',
+    id: block_id,
+    padding_top: block.settings.padding_top,
+    padding_top_mobile: block.settings.padding_top_mobile,
+    padding_bottom: block.settings.padding_bottom,
+    padding_bottom_mobile: block.settings.padding_bottom_mobile
+  -%}
+
+  <div
+    id="{{ block_id }}"
+    class="slideshow-item spacing-block-general {{ class }}"
+    style="--background-color: {{ block.settings.background_color }};"
+  >
+    <div class="slideshow-item__container{% if block.settings.image_mode == 'full' %} tw-container{% endif %} slideshow-item--{{ block.settings.image_mode }} slideshow-item--content-{{ block.settings.content_alignment }}">
+      <div class="slideshow-item__content">
+        {%- if block.settings.tagline != blank -%}
+          <p class="slideshow-item__tagline text-overline tw-uppercase tw-mb-2 xl:tw-mb-4">
+            {{ block.settings.tagline }}
+          </p>
+        {%- endif -%}
+        {%- if block.settings.heading != blank -%}
+          <h2 class="slideshow-item__heading text-display tw-uppercase tw-mb-7 xl:tw-mb-12">
+            {{ block.settings.heading }}
+          </h2>
+        {%- endif -%}
+        {%- if block.settings.cta_text != blank and block.settings.cta_url != blank -%}
+          {%- render 'button',
+            content: block.settings.cta_text,
+            href: block.settings.cta_url,
+            class: 'slideshow-item__cta',
+            button_style: 'primary'
+          -%}
+        {%- endif -%}
+      </div>
+      {%- if image_desktop != blank or image_mobile != blank -%}
+        <div class="slideshow-item__image-content">
+          {%- if image_desktop != blank -%}
+            {%- render 'image-responsive',
+              image: image_desktop,
+              wrapper_class: 'slideshow-item__image-wrapper slideshow-item__image-desktop',
+              class: 'slideshow-item__image',
+              aspect_ratio: 'tw-aspect-landscape-wide',
+              sizes: '100vw'
+            -%}
+          {%- endif -%}
+          {%- if image_mobile != blank -%}
+            {%- render 'image-responsive',
+              image: image_mobile,
+              wrapper_class: 'slideshow-item__image-wrapper slideshow-item__image-mobile',
+              class: 'slideshow-item__image',
+              aspect_ratio: 'tw-aspect-portrait',
+              sizes: '100vw'
+            -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,26 @@
+{% doc %}
+  Testimonial Review
+
+  @param {string} class - The class to apply to the testimonial review
+  @param {number} stars - The number of stars to display
+  @param {string} description - The description to display
+  @param {string} author - The author of the testimonial
+{% enddoc %}
+
+<div class="{{ class }} tw-flex tw-flex-col tw-gap-2 tw-text-neutral-4">
+  <div class="tw-flex tw-items-center">
+    {%- for i in (1..stars) -%}
+      {%- render 'icon', icon: 'star-full', class: 'tw-w-4 tw-h-4 tw-text-secondary-warm-gold-shade' -%}
+    {%- endfor -%}
+  </div>
+  {%- if description != blank -%}
+    <div class="text-body2">
+      {{- description -}}
+    </div>
+  {%- endif -%}
+  {%- if author != blank -%}
+    <div class="text-title3 tw-uppercase">
+      {{- author -}}
+    </div>
+  {%- endif -%}
+</div>

@@ -1,11 +1,12 @@
 import { buildComponent } from '#components/base'
 import Swiper from 'swiper'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import { Autoplay, Navigation } from 'swiper/modules'
-
+import { A11y, Autoplay, Navigation } from 'swiper/modules'
 import { PromobarPropsSchema } from './promobar.schema'
 import { PROMOBAR_SELECTORS } from './promobar.utils'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
+import './promobar.css'
 
 /**
  * Promobar component - promotional banner with carousel functionality
@@ -37,8 +38,11 @@ export const Promobar = buildComponent({
 
     if (swiperElement && prevButton && nextButton) {
       const swiper = new Swiper(swiperElement, {
-        modules: [Autoplay, Navigation],
+        modules: [Autoplay, Navigation, A11y],
         loop: true,
+        a11y: {
+          enabled: true
+        },
         autoplay: {
           delay: autoplaySpeed,
           disableOnInteraction: false
@@ -59,7 +63,7 @@ export const Promobar = buildComponent({
 
     if (cleanup) {
       cleanup.forEach((fn: () => void) => fn())
-      delete (element as PromobarElement)._promobarCleanup
+      ;(element as PromobarElement)._promobarCleanup = undefined
     }
   }
 })

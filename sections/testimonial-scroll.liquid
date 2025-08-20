@@ -1,0 +1,181 @@
+{%- render '_entry', path: 'sections/testimonial-scroll' -%}
+
+{%- if section.blocks.size > 0 -%}
+  {%- assign section_id = 'testimonial-scroll-' | append: section.id -%}
+  {%- render 'spacing',
+    id: section_id,
+    padding_top: section.settings.padding_top,
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  -%}
+
+  {% capture props %}
+    {
+      "speed": {{ section.settings.speed | times: 1000 | json }}
+    }
+  {% endcapture %}
+
+  <testimonial-scroll
+    id="{{ section_id }}"
+    class="testimonial-scroll spacing-block-general tw-block tw-overflow-hidden"
+    data-props="{{ props | url_encode }}"
+  >
+    <div class="tw-pb-10 tw-w-full">
+      <div
+        class="testimonial-scroll__container tw-mx-auto tw-py-14 lg:tw-py-11"
+        style="background-color: {{ section.settings.background_color }};"
+      >
+        <div class="testimonial-scroll__list swiper" data-carousel>
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'testimonial_icon' -%}
+                  {%- render 'testimonial-icon',
+                    class: 'testimonial-scroll__item testimonial-scroll__item--icon swiper-slide',
+                    icon: block.settings.icon,
+                    description: block.settings.description,
+                    cta_url: block.settings.cta_url
+                  -%}
+                {%- when 'testimonial_review' -%}
+                  {%- render 'testimonial-review',
+                    class: 'testimonial-scroll__item swiper-slide',
+                    stars: block.settings.stars,
+                    description: block.settings.description,
+                    author: block.settings.author
+                  -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+          <div class="testimonial-scroll__pagination swiper-pagination" data-carousel-pagination></div>
+        </div>
+      </div>
+    </div>
+  </testimonial-scroll>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.testimonial_scroll.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.testimonial_scroll.settings.carousel"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.testimonial_scroll.settings.speed.label",
+      "info": "t:sections.testimonial_scroll.settings.speed.info",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 2,
+      "unit": "s"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.testimonial_scroll.settings.background_color",
+      "default": "#FFECEB"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial_icon",
+      "name": "t:sections.testimonial_scroll.blocks.testimonial_icon.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.testimonial_scroll.blocks.testimonial_icon.settings.description"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "t:sections.testimonial_scroll.blocks.testimonial_icon.settings.cta_url"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "t:sections.testimonial_scroll.blocks.testimonial_icon.settings.icon"
+        }
+      ]
+    },
+    {
+      "type": "testimonial_review",
+      "name": "t:sections.testimonial_scroll.blocks.testimonial_review.name",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "t:sections.testimonial_scroll.blocks.testimonial_review.settings.stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.testimonial_scroll.blocks.testimonial_review.settings.description"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.testimonial_scroll.blocks.testimonial_review.settings.author"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonial_scroll.name"
+    }
+  ]
+}
+{% endschema %}

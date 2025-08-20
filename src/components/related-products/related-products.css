@@ -1,0 +1,103 @@
+.related-products {
+  @apply tw-block;
+
+  &.show-prev-button {
+    &:hover {
+      .related-products__navigation-prev {
+        @apply !tw-opacity-100;
+
+        &.swiper-button-disabled {
+          @apply !tw-opacity-50;
+        }
+      }
+    }
+  }
+
+  &.show-next-button {
+    &:hover {
+      .related-products__navigation-next {
+        @apply !tw-opacity-100;
+
+        &.swiper-button-disabled {
+          @apply !tw-opacity-50;
+        }
+      }
+    }
+  }
+
+  .related-products__pagination {
+    @apply tw-relative tw-inset-0 tw-mt-8 tw-flex tw-justify-center tw-gap-2;
+
+    @screen lg {
+      @apply tw-hidden;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    @apply !tw-m-0 tw-size-2 tw-bg-neutral-8;
+
+    &.swiper-pagination-bullet-active {
+      @apply tw-mx-0 tw-bg-primary-velvet-black;
+    }
+  }
+
+  .related-products__item {
+    @apply tw-flex tw-h-auto tw-flex-col tw-justify-between;
+
+    @screen lg {
+      @apply tw-pt-1.5;
+    }
+
+    @screen 3xl {
+      @apply tw-max-w-[364px];
+    }
+  }
+
+  .related-products__navigation-button-icon {
+    @apply tw-h-6 tw-w-[30px] tw-text-primary-velvet-black;
+  }
+
+  .related-products__navigation-button {
+    @apply tw-top-[var(--related-products-item-image)] tw-h-10 tw-w-[49px] tw-bg-secondary-warm-gold-transparent tw-py-2 !tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+
+    &:hover {
+      @apply tw-bg-primary-velvet-black !tw-opacity-100;
+
+      .related-products__navigation-button-icon {
+        @apply tw-text-primary-white;
+      }
+    }
+
+    &::after {
+      @apply tw-content-[''];
+    }
+
+    &.related-products__navigation-next {
+      @apply tw-right-0 tw-rounded-bl-[20px] tw-rounded-tl-[20px] tw-pl-[13px] tw-pr-1.5;
+    }
+
+    &.related-products__navigation-prev {
+      @apply tw-left-0 tw-rounded-br-[20px] tw-rounded-tr-[20px] tw-pl-1.5 tw-pr-[13px];
+    }
+  }
+
+  .related-products__item {
+    &.is-first,
+    &.is-last {
+      &:hover {
+        .product-card__form,
+        .product-card__image_secondary {
+          @apply !tw-opacity-0;
+        }
+
+        .product-card__image_primary {
+          @apply !tw-opacity-100;
+        }
+      }
+    }
+  }
+}
+
+.related-products__list {
+  @apply tw-mx-auto tw-mt-8 !tw-px-5 lg:tw-mt-12 xl:tw-overflow-hidden xl:!tw-px-16;
+}

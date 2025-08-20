@@ -5,7 +5,6 @@ import fs from 'fs'
 import { globSync } from 'glob'
 import isEmpty from 'lodash/isEmpty'
 import path from 'path'
-import { OutputAsset, OutputChunk, PluginContext } from 'rollup'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
@@ -15,6 +14,8 @@ const HOST = 'localhost'
 const PORT = 5173
 const ENTRIES_DIR = path.resolve('./src/entries')
 const ASSETS_DIR = path.resolve('./assets')
+const MANIFEST_FILE = '__manifest.json'
+const MANIFEST_SNIPPET_FILE = path.resolve('./snippets/_entry-manifest.liquid')
 
 const entries = globSync(path.join(ENTRIES_DIR, '**/*.ts'))
 const input = entries.reduce(
@@ -34,25 +35,8 @@ export default defineConfig(({ mode }) => {
   const isSentryConfigured = !isEmpty(sentryAuth) && !isEmpty(sentryOrg) && !isEmpty(sentryProject)
 
   return {
-    plugins: [
-      cleanUpPreviousBuild(),
-      tsconfigPaths(),
-      vue({
-        template: {
-          compilerOptions: {
-            isCustomElement: (tag) => tag.includes('-')
-          }
-        }
-      }),
-      fixCssAssetImports(),
-      // Put the Sentry vite plugin after all other plugins
-      isSentryConfigured &&
-        sentryVitePlugin({
-          org: sentryOrg,
-          project: sentryProject,
-          authToken: sentryAuth
-        })
-    ].filter(Boolean),
+    base: './',
+    publicDir: false,
     server: {
       host: HOST,
       port: PORT,
@@ -67,40 +51,43 @@ export default defineConfig(({ mode }) => {
         methods: ['GET', 'POST']
       }
     },
-    base: './',
-    publicDir: false,
     build: {
       outDir: ASSETS_DIR,
       assetsDir: '',
       emptyOutDir: false,
       sourcemap: false,
+      manifest: MANIFEST_FILE,
       copyPublicDir: false,
       rollupOptions: {
         input,
         output: {
           entryFileNames: () => '__entry-[name].js',
           chunkFileNames: () => '__chunk-[name].js',
-          assetFileNames: (asset) => {
-            const name = asset.names[0] || asset.name
-            const baseName = path.basename(name, path.extname(name))
-            const matchedEntry = Object.entries(input).find(([key]) => key.endsWith(baseName))
-            const matchedEntryName = matchedEntry ? matchedEntry[0] : ''
-
-            // For CSS files, try to match to their corresponding entry
-            return !isEmpty(matchedEntryName) ? `__entry-${matchedEntryName}.css` : '__asset-[name].[ext]'
-          }
+          assetFileNames: () => '__asset-[name].[ext]'
         }
       }
-    }
+    },
+    plugins: [
+      cleanUpPreviousBuild(),
+      tsconfigPaths(),
+      vue({
+        template: {
+          compilerOptions: {
+            isCustomElement: (tag) => tag.includes('-')
+          }
+        }
+      }),
+      buildEntryManifestSnippet(),
+      // Put the Sentry vite plugin after all other plugins
+      isSentryConfigured &&
+        sentryVitePlugin({
+          org: sentryOrg,
+          project: sentryProject,
+          authToken: sentryAuth
+        })
+    ].filter(Boolean)
   }
 })
-
-function getEntryNameFromPath(filePath: string) {
-  const name = path.basename(filePath, path.extname(filePath))
-  const dir = path.dirname(filePath).replace(ENTRIES_DIR, '').replace(/^\//, '')
-
-  return path.join(dir, name).replace(/\//g, '_')
-}
 
 function cleanUpPreviousBuild(): Plugin {
   let isBuildCommand = false
@@ -116,7 +103,8 @@ function cleanUpPreviousBuild(): Plugin {
       const files = globSync([
         path.join(ASSETS_DIR, '**/__entry-*'),
         path.join(ASSETS_DIR, '**/__chunk-*'),
-        path.join(ASSETS_DIR, '**/__asset-*')
+        path.join(ASSETS_DIR, '**/__asset-*'),
+        path.join(ASSETS_DIR, MANIFEST_FILE)
       ])
 
       files.forEach((file) => fs.unlinkSync(file))
@@ -124,65 +112,81 @@ function cleanUpPreviousBuild(): Plugin {
   }
 }
 
-function fixCssAssetImports(): Plugin {
+type Manifest = Record<
+  string,
+  {
+    isEntry: boolean
+    css: string[]
+    imports: string[]
+  }
+>
+
+function buildEntryManifestSnippet(): Plugin {
   return {
-    name: 'fix-css-asset-imports',
-    writeBundle(_, bundle) {
-      const entryAssets = getEntryDependentAssets(this, bundle)
+    name: 'build-entry-manifest-snippet',
+    apply: 'build',
+    enforce: 'post',
+    closeBundle() {
+      const manifestText = fs.readFileSync(path.join(ASSETS_DIR, MANIFEST_FILE), 'utf-8')
+      const manifest = JSON.parse(manifestText) as Manifest
+      const entryCssImports = new Map<string, string[]>()
 
-      entryAssets.forEach((assets, entryName) => {
-        if (isEmpty(assets)) return
+      for (const [entryName, entry] of Object.entries(manifest)) {
+        if (!entry.isEntry) continue
 
-        const cssEntryName = entryName.replace('.js', '.css')
-        const existingContent = (bundle[cssEntryName] as OutputAsset)?.source
-        const assetImports = assets.map((asset) => `@import url('./${asset}');`).join('\n')
-        const fixedContent = existingContent ? `${assetImports}\n${existingContent}` : assetImports
+        const cssImports = [
+          ...(entry.css || []),
+          ...(entry.imports || []).flatMap((importId) => collectCssImports(manifest, importId))
+        ]
 
-        fs.writeFileSync(path.join(ASSETS_DIR, cssEntryName), fixedContent)
-      })
+        entryCssImports.set(entryName, [...new Set(cssImports)])
+      }
+
+      const entryCssImportsContent = getEntryManifestContent(entryCssImports)
+      const existingLiquidContent = fs.readFileSync(MANIFEST_SNIPPET_FILE, 'utf-8')
+      const newLiquidContent = existingLiquidContent.replace(
+        /{%- capture manifest -%}[\s\S]*?{%- endcapture -%}/,
+        entryCssImportsContent
+      )
+
+      fs.writeFileSync(MANIFEST_SNIPPET_FILE, newLiquidContent)
     }
   }
 }
 
-function getEntryDependentAssets(context: PluginContext, bundle: Record<string, OutputAsset | OutputChunk>) {
-  const cssAssets = Object.keys(bundle).filter((name) => name.startsWith('__asset-') && name.endsWith('.css'))
-  const entryDependentAssets = new Map<string, string[]>()
-
-  for (const [entryName, chunk] of Object.entries(bundle)) {
-    if (chunk.type !== 'chunk' || !chunk.isEntry) continue
-
-    const allCssImports = chunk.moduleIds.flatMap((id) => traverseCssImports(context, id))
-    const matchingImportedAssets = allCssImports.map((cssFile) => findMatchingAsset(cssFile, cssAssets)).filter(Boolean)
-    const uniqueAssets = [...new Set(matchingImportedAssets)]
-
-    entryDependentAssets.set(entryName, uniqueAssets)
-  }
-
-  return entryDependentAssets
-}
-
-function traverseCssImports(context: PluginContext, moduleId: string, visited = new Set<string>()) {
+function collectCssImports(manifest: Manifest, moduleId: string, visited = new Set<string>()) {
   if (visited.has(moduleId)) return []
+
+  const module = manifest[moduleId]
+
+  if (!module) return []
+  if (isEmpty(module.css) && isEmpty(module.imports)) return []
 
   visited.add(moduleId)
 
-  const moduleInfo = context.getModuleInfo(moduleId)
-
-  if (!moduleInfo?.importedIds) return []
-
-  const results: string[] = []
-
-  for (const id of moduleInfo.importedIds) {
-    if (id.endsWith('.css')) {
-      results.push(id)
-    } else {
-      results.push(...traverseCssImports(context, id, visited))
-    }
-  }
-
-  return results
+  return [
+    ...(module.css || []),
+    ...(module.imports || []).flatMap((importId) => collectCssImports(manifest, importId, visited))
+  ]
 }
 
-function findMatchingAsset(cssFile: string, cssAssets: string[]) {
-  return cssAssets.find((asset) => asset.includes(path.basename(cssFile, '.css')))
+function getEntryManifestContent(entryCssImports: Map<string, string[]>) {
+  const entryCssImportsContent = [...entryCssImports.entries()]
+    .map(([entryPath, cssImports]) => {
+      if (isEmpty(cssImports)) return ''
+
+      const entryName = getEntryNameFromPath(path.resolve(entryPath))
+
+      return `${entryName}:${cssImports.join(',')}`
+    })
+    .filter(Boolean)
+
+  return `{%- capture manifest -%}\n${entryCssImportsContent.join('\n')}\n{%- endcapture -%}`
+}
+
+function getEntryNameFromPath(filePath: string) {
+  const name = path.basename(filePath, path.extname(filePath))
+  const dir = path.dirname(filePath).replace(ENTRIES_DIR, '').replace(/^\//, '')
+
+  return path.join(dir, name).replace(/\//g, '_')
 }

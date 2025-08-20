@@ -1,5 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "spacing": {
+      "name": "Spacing",
+      "settings": {
+        "padding_top": "Padding Top",
+        "padding_top_mobile": "Padding Top (Mobile)",
+        "padding_bottom": "Padding Bottom",
+        "padding_bottom_mobile": "Padding Bottom (Mobile)"
+      }
+    },
     "header": {
       "name": "Header",
       "settings": {
@@ -30,7 +48,7 @@
             "info": "Set the display width of your logo in pixels"
           },
           "height": {
-            "label": "Logo Height", 
+            "label": "Logo Height",
             "info": "Set the display height of your logo in pixels"
           },
           "url": {
@@ -74,7 +92,7 @@
               "label": "Image 1",
               "info": "Upload an image for the mega menu"
             },
-            
+
             "title_1": {
               "label": "Title 1",
               "info": "Enter the title of the mega menu"
@@ -185,6 +203,221 @@
             "text": "Text",
             "info": "Info"
           }
+        }
+      }
+    },
+    "related_products": {
+      "name": "Related Products",
+      "settings": {
+        "title": "Related Products",
+        "data_source": {
+          "label": "Data Source",
+          "options": {
+            "collection": "Collection",
+            "product_list": "Product List"
+          }
+        },
+        "collection": {
+          "label": "Collection"
+        },
+        "product_list": {
+          "label": "Product List"
+        },
+        "limit": {
+          "label": "Limit",
+          "info": "Maximum number of products to display"
+        },
+        "cta_text": {
+          "label": "CTA Text"
+        },
+        "cta_url": {
+          "label": "CTA URL"
+        }
+      }
+    },
+    "hero_slideshow": {
+      "name": "Hero Display",
+      "settings": {
+        "pagination_alignment": {
+          "label": "Pagination Alignment",
+          "info": "Select the alignment of the pagination",
+          "option_1": "Center",
+          "option_2": "Right",
+          "option_3": "Left"
+        },
+        "autoplay": {
+          "label": "Autoplay",
+          "info": "Enable autoplay for the slideshow"
+        },
+        "autoplay_speed": {
+          "label": "Autoplay Speed",
+          "info": "Time between slides in milliseconds (only applies when multiple items exist)"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": {
+            "header_background": "Header Background",
+            "background_color": "Background Color",
+            "image_desktop": "Image (Desktop)",
+            "image_mobile": "Image (Mobile)",
+            "image_mode": {
+              "label": "Image Mode",
+              "info": "Select the mode of the image in the slide",
+              "option_1": "Full Width",
+              "option_2": "50/50"
+            },
+            "tagline": "Tagline",
+            "heading": "Heading",
+            "cta_text": "CTA Text",
+            "cta_url": "CTA URL",
+            "content_alignment": {
+              "label": "Content Alignment",
+              "info": "Select the alignment of the content in the slide",
+              "option_1": "Left",
+              "option_2": "Right"
+            }
+          }
+        }
+      }
+    },
+    "content_full_width": {
+      "name": "Content Full Width",
+      "settings": {
+        "title": "Title",
+        "description": "Description",
+        "cta_text": "CTA Text",
+        "cta_url": "CTA URL",
+        "header_media": "Header Media",
+        "image_primary": "Image Primary",
+        "image_secondary": "Image Secondary",
+        "image_badge": "Image Badge",
+        "image_position": {
+          "label": "Image Position",
+          "info": "Select the position of the image in the header",
+          "option_1": "Left",
+          "option_2": "Right"
+        }
+      }
+    },
+    "content-background": {
+      "name": "Content BG",
+      "settings": {
+        "background_image": {
+          "label": "Background Image"
+        },
+        "title": {
+          "label": "Title",
+          "default": "Unparalleled Belgian heritage since 1926"
+        },
+        "description": {
+          "label": "Description",
+          "default": "<p>Nearly 100 years after being founded in Brussels, we continue to honor our Belgian roots by ensuring quality, craftsmanship, and the world’s finest ingredients.</p>"
+        },
+        "button_text": {
+          "label": "Button Text",
+          "default": "Read Our Story"
+        },
+        "button_url": {
+          "label": "Button URL"
+        },
+        "button_style": {
+          "label": "Button Style",
+          "options": {
+            "primary": "Primary",
+            "secondary": "Secondary",
+            "link": "Link"
+          }
+        },
+        "settings_header": "Settings",
+        "box_type": {
+          "label": "Box Type",
+          "options": {
+            "default": "Default",
+            "box": "Box"
+          }
+        }
+      },
+      "presets": {
+        "name": "Content BG"
+      }
+    },
+    "testimonial_scroll": {
+      "name": "Testimonial Scroll",
+      "settings": {
+        "carousel": "Carousel Settings",
+        "speed": {
+          "label": "Speed",
+          "info": "Time between slides in milliseconds (only applies when multiple items exist)"
+        },
+        "background_color": "Background Color"
+      },
+      "blocks": {
+        "testimonial_icon": {
+          "name": "Testimonial Icon",
+          "settings": {
+            "description": "Description",
+            "icon": "Icon",
+            "cta_url": "CTA URL"
+          }
+        },
+        "testimonial_review": {
+          "name": "Testimonial Review",
+          "settings": {
+            "stars": "Stars",
+            "description": "Description",
+            "author": "Author"
+          }
+        }
+      }
+    },
+    "content_side_image": {
+      "name": "Content Side Image",
+      "settings": {
+        "title": "Title",
+        "description": "Description",
+        "cta_text": "CTA Text",
+        "cta_url": "CTA URL",
+        "header_media": "Header Media",
+        "image_primary": "Image Primary",
+        "image_secondary": "Image Secondary",
+        "image_badge": "Image Badge",
+        "image_position": {
+          "label": "Image Position",
+          "info": "Select the position of the image in the header",
+          "option_1": "Left",
+          "option_2": "Right"
+        }
+      }
+    },
+    "icon_standard": {
+      "name": "Icon Standard",
+      "settings": {
+        "title": "Title",
+        "description": "Description"
+      },
+      "blocks": {
+        "icon_item": {
+          "name": "Icon Item",
+          "settings": {
+            "icon": "Icon",
+            "title": "Title",
+            "description": "Description",
+            "cta_text": "CTA Text",
+            "cta_url": "CTA URL"
+          }
+        }
+      }
+    }
+  },
+  "settings_schema": {
+    "branding": {
+      "name": "Branding",
+      "settings": {
+        "favicon": {
+          "label": "Favicon",
+          "info": "Displayed at 32 x 32px"
         }
       }
     }

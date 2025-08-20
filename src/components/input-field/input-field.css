@@ -36,7 +36,7 @@
   }
 
   .input-field--search-page & {
-    @apply tw-border-none tw-p-0 tw-pl-[28px];
+    @apply tw-border-none tw-bg-transparent tw-p-0 tw-pl-[28px];
   }
 
   .input-field--newsletter & {

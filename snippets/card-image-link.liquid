@@ -33,11 +33,10 @@
           alt: image_alt
       }}
     {% else %}
-      {{
+      {{-
         'image'
-        | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105',
-          alt: 'placeholder svg image'
-      }}
+        | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover tw-transition-transform tw-duration-300 group-hover:tw-scale-105'
+      -}}
     {% endif %}
 
     {% if cta_url != blank %}

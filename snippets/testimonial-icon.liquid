@@ -1,0 +1,27 @@
+{% doc %}
+  Testimonial Icon
+
+  @param {string} class - The class to apply to the testimonial icon
+  @param {object} icon - The icon to display
+  @param {string} description - The description to display
+  @param {string} cta_url - The URL to link to
+{% enddoc %}
+
+<div class="{{ class }} tw-flex tw-flex-col tw-gap-4 tw-items-start tw-text-neutral-4 lg:tw-flex-row lg:tw-items-center lg:tw-gap-12">
+  {%- if icon != blank -%}
+    {{- icon | image_url: width: icon.width | image_tag: class: 'tw-h-8 tw-w-auto tw-object-contain', alt: icon.alt -}}
+  {%- endif -%}
+  {%- if description != blank -%}
+    <div class="text-body2 tw-inline-block testimonial-icon__description">
+      {{- description -}}
+      {%- if cta_url != blank -%}
+        <a
+          href="{{ cta_url }}"
+          aria-label="Read more {{ description | strip_html | strip_newlines | strip | truncate: 100 }}"
+        >
+          {% render 'icon', icon: 'arrow-external', class: 'tw-w-4 tw-h-4 tw-translate-y-[3px]' %}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

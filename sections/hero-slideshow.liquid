@@ -1,0 +1,223 @@
+{%- render '_entry', path: 'sections/hero-slideshow' -%}
+{%- if section.blocks.size > 0 -%}
+  {% capture props %}
+    {
+      "autoplay": {{ section.settings.autoplay }},
+      "autoplaySpeed": {{ section.settings.autoplay_speed }}
+    }
+  {% endcapture %}
+  <hero-slideshow class="hero-slideshow" data-props="{{ props | url_encode }}">
+    <div class="hero-slideshow__container">
+      {%- if section.blocks.size > 1 -%}
+        <div class="hero-slideshow__slides swiper" data-carousel>
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              {%- render 'slideshow-item', class: 'swiper-slide', block: block -%}
+            {%- endfor -%}
+          </div>
+          <div
+            class="hero-slideshow__pagination swiper-pagination hero-slideshow__pagination--{{ section.settings.pagination_alignment }}"
+            data-carousel-pagination
+          ></div>
+          <div class="hero-slideshow__navigation">
+            <button
+              type="button"
+              class="hero-slideshow__navigation-button hero-slideshow__navigation-prev swiper-button-prev"
+              data-carousel-navigation-prev
+              role="button"
+              aria-label="Previous"
+            >
+              {%- render 'icon', icon: 'long-left', class: 'hero-slideshow__navigation-button-icon' -%}
+            </button>
+            <button
+              type="button"
+              class="hero-slideshow__navigation-button hero-slideshow__navigation-next swiper-button-next"
+              data-carousel-navigation-next
+              role="button"
+              aria-label="Next"
+            >
+              {%- render 'icon', icon: 'long-right', class: 'hero-slideshow__navigation-button-icon' -%}
+            </button>
+          </div>
+        </div>
+      {%- else -%}
+        {%- render 'slideshow-item', class: 'hero-slideshow__slide', block: section.blocks.first -%}
+      {%- endif -%}
+    </div>
+  </hero-slideshow>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.hero_slideshow.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.hero_slideshow.settings.autoplay.label",
+      "default": false,
+      "info": "t:sections.hero_slideshow.settings.autoplay.info"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 1000,
+      "max": 9000,
+      "step": 500,
+      "unit": "ms",
+      "label": "t:sections.hero_slideshow.settings.autoplay_speed.label",
+      "default": 3000,
+      "info": "t:sections.hero_slideshow.settings.autoplay_speed.info"
+    },
+    {
+      "type": "select",
+      "id": "pagination_alignment",
+      "label": "t:sections.hero_slideshow.settings.pagination_alignment.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.hero_slideshow.settings.pagination_alignment.option_3"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.hero_slideshow.settings.pagination_alignment.option_1"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.hero_slideshow.settings.pagination_alignment.option_2"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:sections.hero_slideshow.blocks.slide.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.image_desktop"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.image_mobile"
+        },
+        {
+          "type": "select",
+          "id": "image_mode",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.image_mode.label",
+          "options": [
+            {
+              "value": "full",
+              "label": "t:sections.hero_slideshow.blocks.slide.settings.image_mode.option_1"
+            },
+            {
+              "value": "split",
+              "label": "t:sections.hero_slideshow.blocks.slide.settings.image_mode.option_2"
+            }
+          ],
+          "default": "full"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.tagline"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.heading"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.cta_text"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.cta_url"
+        },
+        {
+          "type": "select",
+          "id": "content_alignment",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.content_alignment.label",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.hero_slideshow.blocks.slide.settings.content_alignment.option_1"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.hero_slideshow.blocks.slide.settings.content_alignment.option_2"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.hero_slideshow.blocks.slide.settings.header_background"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "t:sections.hero_slideshow.blocks.slide.settings.background_color",
+          "default": "#FFECEB"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.spacing.name"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "t:sections.spacing.settings.padding_top",
+          "min": 0,
+          "max": 400,
+          "step": 4,
+          "unit": "px",
+          "default": 144
+        },
+        {
+          "type": "range",
+          "id": "padding_top_mobile",
+          "label": "t:sections.spacing.settings.padding_top_mobile",
+          "min": 0,
+          "max": 400,
+          "step": 4,
+          "unit": "px",
+          "default": 96
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "t:sections.spacing.settings.padding_bottom",
+          "min": 0,
+          "max": 400,
+          "step": 4,
+          "unit": "px",
+          "default": 144
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_mobile",
+          "label": "t:sections.spacing.settings.padding_bottom_mobile",
+          "min": 0,
+          "max": 400,
+          "step": 4,
+          "unit": "px",
+          "default": 96
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero_slideshow.name"
+    }
+  ]
+}
+{% endschema %}

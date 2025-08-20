@@ -42,7 +42,7 @@
 
     --font-size-overline: var(--base-size-12);
 
-    @media screen(lg) {
+    @screen lg {
       --font-size-display: var(--base-size-72);
       --font-size-t1: var(--base-size-48);
       --font-size-t2: var(--base-size-36);

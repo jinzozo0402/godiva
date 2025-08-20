@@ -6,7 +6,7 @@
 
   html,
   body {
-    @apply tw-scroll-smooth [-moz-osx-font-smoothing:_grayscale] [-webkit-font-smoothing:_antialiased] [text-rendering:_optimizeLegibility];
+    @apply tw-scroll-smooth tw-bg-secondary-warm-gold-tint-4 [-moz-osx-font-smoothing:_grayscale] [-webkit-font-smoothing:_antialiased] [text-rendering:_optimizeLegibility];
   }
   /* critical:end */
 }

@@ -1,0 +1,27 @@
+{% doc %}
+  Spacing
+
+  @param {number} padding_top_mobile - The top padding for mobile
+  @param {number} padding_bottom_mobile - The bottom padding for mobile
+  @param {number} padding_top - The top padding for desktop
+  @param {number} padding_bottom - The bottom padding for desktop
+  @param {string} id - The id
+
+  @example
+  {% render 'padding',
+    id: section.id,
+    padding_top: section.settings.padding_top, 
+    padding_top_mobile: section.settings.padding_top_mobile,
+    padding_bottom: section.settings.padding_bottom,
+    padding_bottom_mobile: section.settings.padding_bottom_mobile
+  %}
+{% enddoc %}
+
+<style>
+  #{{ id }} {
+    --space-block-general-top-mobile: {{ padding_top_mobile | default: 0 }}px;
+    --space-block-general-bottom-mobile: {{ padding_bottom_mobile | default: 0 }}px;
+    --space-block-general-top: {{ padding_top | default: 0 }}px;
+    --space-block-general-bottom: {{ padding_bottom | default: 0 }}px;
+  }
+</style>

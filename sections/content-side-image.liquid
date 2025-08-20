@@ -1,0 +1,202 @@
+{%- liquid
+  assign section_id = 'content-side-image-' | append: section.id
+  assign image_wrapper_class_primary = 'tw-relative tw-w-full tw-h-full'
+  assign image_class_primary = 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover'
+  assign image_wrapper_class_secondary = 'tw-relative tw-w-full tw-h-full'
+  assign image_class_secondary = 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-cover'
+  assign aspect_ratio_primary = 'tw-aspect-square lg:tw-aspect-[760/720]'
+  assign aspect_ratio_secondary = 'tw-aspect-[250/364] lg:tw-aspect-[496/720]'
+  assign container_class = 'content-side-image__container tw-relative tw-container tw-mx-auto tw-flex tw-flex-col tw-gap-12 lg:tw-flex-row lg:tw-items-center lg:tw-justify-between 3xl:tw-gap-0'
+  assign content_class = 'content-side-image__content tw-flex tw-flex-col tw-mx-auto tw-flex-grow lg:tw-w-full lg:tw-max-w-[500px] lg:tw-m-0 xl:tw-max-w-[628px]'
+  assign content_media_class = 'content-side-image__media tw-relative tw-flex tw-flex-row tw-gap-1.5 tw-overflow-hidden lg:tw-w-[49%] lg:tw-flex-shrink-0 lg:tw-pl-0 lg:tw-gap-4'
+  assign image_badge_class = 'content-side-image__badge tw-hidden tw-z-10 lg:tw-block tw-absolute tw-bottom-0 tw-size-[300px] tw-left-[49%] -tw-translate-x-[49%]'
+  assign image_primary_wrapper_class = 'tw-w-full tw-h-full'
+
+  if section.settings.image_secondary != blank
+    if section.settings.image_position == 'left'
+      assign image_primary_wrapper_class = 'tw-absolute tw-left-auto tw-right-0 tw-top-1/2 tw-translate-y-[-50%] tw-w-[90%] tw-h-auto lg:tw-max-w-[450px] lg:tw-w-full 2xl:tw-max-w-[600px]'
+      assign image_wrapper_class_secondary = image_wrapper_class_secondary | append: ' tw-mr-[85px] 2xl:tw-mr-[168px]'
+    else
+      assign image_primary_wrapper_class = 'tw-absolute tw-right-0 tw-top-1/2 tw-translate-y-[-50%] tw-w-[90%] tw-h-auto lg:tw-right-auto lg:tw-left-0 lg:tw-max-w-[450px] lg:tw-w-full 2xl:tw-max-w-[600px]'
+      assign image_wrapper_class_secondary = image_wrapper_class_secondary | append: ' tw-mr-[85px] lg:tw-mr-auto lg:tw-ml-[85px] 2xl:tw-ml-[168px]'
+    endif
+    assign content_media_class = 'content-side-image__media tw-relative tw-flex tw-flex-row tw-gap-1.5 tw-overflow-hidden lg:tw-w-full lg:tw-max-w-[500px] 2xl:tw-max-w-[664px] lg:tw-flex-shrink-0 lg:tw-pl-0 lg:tw-gap-4'
+  endif
+
+  if section.settings.image_position == 'left'
+    assign container_class = container_class | append: ' lg:tw-flex-row-reverse'
+  endif
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+
+<div id="{{ section_id }}" class="content-side-image spacing-block-general tw-relative">
+  <div class="{{ container_class }}">
+    <div class="{{ content_class }}">
+      {%- if section.settings.title != blank -%}
+        <h2 class="content-side-image__title text-t2 tw-uppercase tw-mb-6 tw-text-primary-velvet-black lg:tw-mb-12">
+          {{ section.settings.title }}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="content-side-image__description text-body1 tw-mb-8 tw-text-neutral-4 lg:tw-ml-12">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.cta_text != blank -%}
+        {%- render 'button',
+          button_style: 'secondary',
+          content: section.settings.cta_text,
+          href: section.settings.cta_url,
+          class: 'content-side-image__cta tw-w-fit lg:tw-ml-12'
+        -%}
+      {%- endif -%}
+    </div>
+    <div class="{{ content_media_class }}">
+      {%- if section.settings.image_secondary != blank -%}
+        {%- render 'image-responsive',
+          image: section.settings.image_secondary,
+          wrapper_class: image_wrapper_class_secondary,
+          class: image_class_secondary,
+          aspect_ratio: aspect_ratio_secondary
+        -%}
+      {%- endif -%}
+      {%- if section.settings.image_primary != blank -%}
+        <div class="{{- image_primary_wrapper_class -}}">
+          {%- render 'image-responsive',
+            image: section.settings.image_primary,
+            wrapper_class: image_wrapper_class_primary,
+            class: image_class_primary,
+            aspect_ratio: aspect_ratio_primary
+          -%}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.image_badge != blank -%}
+      {%- render 'image-responsive',
+        image: section.settings.image_badge,
+        wrapper_class: image_badge_class,
+        class: 'tw-absolute tw-inset-0 tw-w-full tw-h-full tw-object-contain',
+        width: 600
+      -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.content_side_image.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.content_side_image.settings.title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.content_side_image.settings.description"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:sections.content_side_image.settings.cta_text"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "t:sections.content_side_image.settings.cta_url"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.content_side_image.settings.header_media"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.content_side_image.settings.image_position.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.content_side_image.settings.image_position.option_1"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.content_side_image.settings.image_position.option_2"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_primary",
+      "label": "t:sections.content_side_image.settings.image_primary"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_secondary",
+      "label": "t:sections.content_side_image.settings.image_secondary"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_badge",
+      "label": "t:sections.content_side_image.settings.image_badge"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 144
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.content_side_image.name"
+    }
+  ]
+}
+{% endschema %}
