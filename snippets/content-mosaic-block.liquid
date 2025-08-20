@@ -7,6 +7,7 @@
   @param {String} [title] - The title of the content mosaic block
   @param {String} [description] - The description of the content mosaic block
   @param {string} [background_color] - Background color hex/rgba (default: #F5EDE1)
+  @param {string} [background_gradient_color] - Background gradient in CSS format (linear-gradient, hex, or rgba).
   @param {string} [text_color] - Text color hex/rgba (default: #212121)
 
   @example
@@ -59,6 +60,9 @@
         class: 'tw-w-full tw-h-full tw-object-cover',
         aspect_ratio: aspect_ratio
       -%}
+      {%- if background_gradient_color != blank -%}
+        <div class="tw-absolute tw-inset-0" style="background: {{ background_gradient_color }};"></div>
+      {%- endif -%}
     </div>
   </div>
 </div>

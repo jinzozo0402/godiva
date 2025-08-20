@@ -13,7 +13,11 @@
 -%}
 
 {%- if section.blocks.size > 0 -%}
-  <card-chocolate id="{{ section_id }}" class="card-chocolate tw-relative">
+  <card-chocolate
+    id="{{ section_id }}"
+    class="card-chocolate tw-relative"
+    style="--card-chocolate-hover-overlay: {{ section.settings.card_hover_overlay_color }}"
+  >
     <div class="card-chocolate__container tw-container tw-mx-auto">
       {%- if section.settings.title != blank -%}
         <h2 class="card-chocolate__title text-t2 tw-uppercase text-primary-velvet-black tw-mb-12">
@@ -65,6 +69,12 @@
       "type": "text",
       "id": "title",
       "label": "t:sections.card_chocolate.settings.title"
+    },
+    {
+      "type": "color_background",
+      "id": "card_hover_overlay_color",
+      "label": "t:sections.card_chocolate.settings.card_hover_overlay_color",
+      "default": "linear-gradient(180deg, rgba(250, 244, 235, 0.00) 0%, #FAF4EB 100%)"
     },
     {
       "type": "header",

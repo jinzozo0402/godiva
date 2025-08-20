@@ -1,0 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_post": {
+      "type": "hero-post",
+      "name": "t:sections.hero_post.name",
+      "settings": {
+        "title": "{{ article.title }}",
+        "description": "<p>{{ article.excerpt }}</p>",
+        "tag": "Stories",
+        "show_social_icons": true,
+        "show_date": true,
+        "background_color": "#FCFAF7",
+        "padding_top": 80,
+        "padding_top_mobile": 56,
+        "padding_bottom": 96,
+        "padding_bottom_mobile": 64
+      }
+    }
+  },
+  "order": ["hero_post"]
+}

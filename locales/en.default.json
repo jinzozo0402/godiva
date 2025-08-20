@@ -307,6 +307,13 @@
     },
     "press": {
       "tag": "Press Release"
+    },
+    "product_list": {
+      "title": "Shop Our Chocolate"
+    },
+    "contact": {
+      "inquiries": "Inquiries",
+      "media_relations": "Media Relations"
     }
   },
   "blog": {

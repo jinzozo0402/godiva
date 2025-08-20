@@ -39,6 +39,7 @@ export const RelatedNews = buildComponent({
             spaceBetween: 32
           },
           1700: {
+            slidesPerView: 3,
             cssMode: true
           }
         },

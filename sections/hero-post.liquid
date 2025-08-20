@@ -1,0 +1,200 @@
+{%- liquid
+  assign section_id = 'section-' | append: section.id
+  assign blog_handle = article.handle | split: '/' | first | prepend: '/blogs/'
+  assign container_class = 'tw-flex tw-flex-col tw-gap-12 lg:tw-items-center lg:tw-flex-row 2xl:tw-gap-[100px] lg:tw-justify-between'
+  assign content_class = 'tw-w-full lg:tw-max-w-[628px]'
+  if section.settings.image == blank
+    assign container_class = ''
+    assign content_class = 'tw-w-full tw-max-w-[1024px] tw-mx-auto'
+  endif
+-%}
+
+{%- render 'spacing',
+  id: section_id,
+  padding_top: section.settings.padding_top,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom: section.settings.padding_bottom,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile
+-%}
+<hero-post
+  id="{{ section_id }}"
+  class="hero-post spacing-block-general tw-relative tw-block"
+  style="background-color: {{ section.settings.background_color }};"
+>
+  <div class="tw-container tw-mx-auto">
+    {%- if blog_handle != blank -%}
+      <a
+        href="{{- blog_handle-}}"
+        class="text-link2 tw-flex tw-items-center tw-gap-1 tw-text-neutral-1 tw-uppercase tw-mb-12 lg:tw-mb-8"
+      >
+        {%- render 'icon', icon: 'nav-left', class: 'tw-w-4 tw-h-4 tw-p-0.5' -%}
+        {{- 'blog.hero_archive_media.title' | t -}}
+      </a>
+    {%- endif -%}
+    <div class="{{- container_class  -}}">
+      <div class="{{- content_class -}}">
+        {%- if section.settings.show_date and section.settings.tag != blank -%}
+          <div class="tw-flex tw-flex-row tw-gap-2 tw-items-center tw-justify-start">
+            <span class="text-overline tw-uppercase tw-text-neutral-6">
+              {{- section.settings.tag -}}
+            </span>
+            <span class="tw-text-neutral-8">|</span>
+            <span class="card-new__date text-subtitle3 tw-text-neutral-6">
+              {{- article.published_at | date: '%b %d, %Y' -}}
+            </span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h1 class="text-t1 tw-mt-4 tw-uppercase tw-text-neutral-4">
+            {{- section.settings.title -}}
+          </h1>
+        {%- endif -%}
+        {%- if section.settings.social_icon != blank and section.settings.social_user != blank -%}
+          <div class="tw-flex tw-flex-row tw-gap-2 tw-items-center tw-justify-start tw-mt-3 lg:tw-mt-6">
+            {{-
+              section.settings.social_icon
+              | image_url: width: 400
+              | image_tag: class: 'tw-size-6 tw-object-contain', alt: section.settings.social_user
+            -}}
+            <span class="tw-text-neutral-8">|</span>
+            <span class="text-title3 tw-text-primary-velvet-black">
+              {{- section.settings.social_user -}}
+            </span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="text-body1 tw-mt-4 lg:tw-mt-9">
+            {{- section.settings.description -}}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.show_social_icons -%}
+          {%- render 'social-list',
+            class: 'tw-text-primary-white tw-mt-4 lg:tw-mt-9',
+            class_item: 'tw-size-12 tw-p-2 tw-rounded-full tw-overflow-hidden',
+            title: article.title,
+            content: article.excerpt,
+            url: article.url,
+            image: article.image,
+            use_share_links: true
+          -%}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.image != blank -%}
+        <div class="tw-w-full tw-h-auto lg:tw-max-w-[400px] 2xl:tw-max-w-[628px]">
+          {%- render 'image-responsive',
+            image: section.settings.image,
+            class: 'tw-w-full tw-h-full tw-object-cover',
+            wrapper_class: 'tw-w-full tw-h-full',
+            aspect_ratio: 'tw-aspect-photo',
+            object_fit: 'cover'
+          -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</hero-post>
+
+{% schema %}
+{
+  "name": "t:sections.hero_post.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.hero_post.settings.title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.hero_post.settings.description"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:sections.hero_post.settings.tag"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.hero_post.settings.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "social_icon",
+      "label": "t:sections.hero_post.settings.social_icon"
+    },
+    {
+      "type": "text",
+      "id": "social_user",
+      "label": "t:sections.hero_post.settings.social_user"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "label": "t:sections.hero_post.settings.show_social_icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.hero_post.settings.show_date",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.hero_post.settings.background_color",
+      "default": "#FAF4EB"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spacing.name"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.spacing.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.spacing.settings.padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.spacing.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.spacing.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero_post.name"
+    }
+  ]
+}
+{% endschema %}

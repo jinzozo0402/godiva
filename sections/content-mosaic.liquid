@@ -24,6 +24,7 @@
             title: block.settings.title,
             description: block.settings.description,
             background_color: block.settings.background_color,
+            background_gradient_color: block.settings.background_gradient_color,
             text_color: block.settings.text_color
           -%}
         {%- endif -%}
@@ -125,6 +126,12 @@
         {
           "type": "header",
           "content": "t:sections.content_mosaic.blocks.content_block.settings.styling"
+        },
+        {
+          "type": "color_background",
+          "id": "background_gradient_color",
+          "label": "t:sections.content_mosaic.blocks.content_block.settings.background_gradient_color",
+          "default": "linear-gradient(90deg, rgba(31, 30, 28, 0.85) 25%, rgba(31, 30, 28, 0.00) 100%)"
         },
         {
           "type": "color",

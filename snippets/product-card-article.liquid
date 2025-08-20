@@ -1,0 +1,65 @@
+{% doc %}
+  Renders a product card with hover effect (image swap + Add to Cart button).
+
+  @param {object} product - The product object to render.
+  @param {string} [class] - Additional custom CSS classes to apply to the wrapper.
+
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign custom_title = product.metafields.custom.custom_title
+  assign subtitle = product.metafields.custom.subtitle
+%}
+
+<product-card-article
+  class="tw-relative tw-flex tw-flex-row tw-gap-4 tw-group lg:tw-gap-8 {{ class }}"
+>
+  <a
+    href="{{ product.url }}"
+    class="tw-absolute tw-inset-0 tw-z-10 tw-w-full tw-h-full"
+    aria-label="{{ product.title }}"
+  ></a>
+  {%- if product.featured_image != blank -%}
+    {%- render 'image-responsive',
+      image: product.featured_image,
+      wrapper_class: 'tw-relative tw-overflow-hidden tw-flex-shrink-0 tw-aspect-square tw-size-[96px] lg:tw-size-[100px]',
+      class: 'tw-w-full tw-h-full tw-object-cover group-hover:tw-scale-105 tw-transition-transform tw-duration-300',
+      object_fit: 'cover',
+      aspect_ratio: 'tw-aspect-square',
+      image_widths: '320,480,640',
+      sizes: '(max-width: 768px) 50vw, 25vw'
+    -%}
+  {%- else -%}
+    {{- 'product-1' | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover' -}}
+  {%- endif -%}
+  <!-- Product Info -->
+  <div class="tw-flex-grow tw-flex tw-flex-col tw-justify-between">
+    <div class="tw-relative">
+      <h3 class="text-title3 tw-text-primary-velvet-black tw-uppercase tw-transition-all tw-duration-300 group-hover:tw-underline group-hover:tw-decoration-neutral-6">
+        {{- custom_title | default: product.title -}}
+      </h3>
+      {%- if subtitle != blank -%}
+        <p class="text-subtitle3 tw-mt-1 tw-text-neutral-4 lg:tw-mt-2">{{- subtitle -}}</p>
+      {%- endif -%}
+    </div>
+
+    <div class=" tw-flex tw-justify-between tw-items-end tw-gap-4">
+      <div class="tw-flex tw-flex-row tw-items-center tw-gap-2 text-title3 tw-text-neutral-4">
+        <span class="">{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <span class="tw-line-through tw-text-neutral-6">
+            {{- product.compare_at_price | money -}}
+          </span>
+        {%- endif -%}
+      </div>
+
+      <div class="tw-flex tw-items-center">
+        <span class="text-subtitle3 tw-text-neutral-4 tw-bg-secondary-warm-gold-tint-3 tw-rounded-[12px] tw-px-2 tw-py-1 tw-flex tw-items-center">
+          <span class="tw-text-secondary-warm-gold-shade tw-pr-1">★</span> 4.8 | 2.4k
+        </span>
+      </div>
+    </div>
+  </div>
+</product-card-article>

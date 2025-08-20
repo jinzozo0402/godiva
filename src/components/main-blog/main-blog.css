@@ -28,7 +28,7 @@
 }
 
 .main-blog__filter-btn {
-  @apply tw-mb-12 tw-w-full;
+  @apply tw-mb-4 tw-w-full;
 
   @screen lg {
     @apply tw-hidden;

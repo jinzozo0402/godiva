@@ -29,6 +29,7 @@
           endif
         endfor
 
+        assign col_span = 4
         if link.title contains '[no-child-link]'
           assign no_child_link = true
         endif
@@ -38,6 +39,7 @@
       <li
         class="navigation__item {% if has_submenu %}has-submenu{% endif %}{% if no_child_link %} no-child-link{% endif %}"
         data-nav-item="{{ index_link }}"
+        style="--col-span: {{ col_span }};"
       >
         <h3 class="navigation__item-header">
           <a href="{{ link.url }}" class="navigation__item-link text-nav2 tw-uppercase">

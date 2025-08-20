@@ -708,7 +708,8 @@
             "image": "Image",
             "background_color": "Background Color",
             "text_color": "Text Color",
-            "styling": "Styling"
+            "styling": "Styling",
+            "background_gradient_color": "Background gradient color"
           }
         }
       }
@@ -716,7 +717,8 @@
     "card_chocolate": {
       "name": "Card Chocolate",
       "settings": {
-        "title": "Title"
+        "title": "Title",
+        "card_hover_overlay_color": "Card hover overlay color"
       },
       "blocks": {
         "chocolate": {
@@ -920,7 +922,8 @@
           "label": "Limit",
           "info": "Maximum number of articles to display"
         },
-        "blog": "Blog"
+        "blog": "Blog",
+        "position_card_large": "Position Card Large"
       },
       "blocks": {
         "article": {
@@ -1148,6 +1151,37 @@
             "description": {
               "label": "Description"
             }
+          }
+        }
+      }
+    },
+    "hero_post": {
+      "name": "Hero Post",
+      "settings": {
+        "title": "Title",
+        "description": "Description",
+        "image": "Image",
+        "social_icon": "Social Icon",
+        "social_user": "Social User",
+        "show_social_icons": "Show Social Icons",
+        "show_date": "Show Date",
+        "background_color": "Background Color",
+        "tag": "Tag"
+      }
+    },
+    "main_article": {
+      "name": "Main Article",
+      "blocks": {
+        "contact": {
+          "name": "Contact",
+          "settings": {
+            "title": "Title",
+            "media_relations": "Media Relations",
+            "media_relations_title": "Media Relations Title",
+            "media_relations_description": "Media Relations Description",
+            "inquiries": "Inquiries",
+            "inquiries_title": "Inquiries Title",
+            "inquiries_description": "Inquiries Description"
           }
         }
       }

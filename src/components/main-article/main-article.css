@@ -1,0 +1,109 @@
+.main-article {
+  @apply tw-relative tw-block tw-overflow-hidden;
+}
+
+.main-article__container {
+  @apply tw-mx-auto tw-max-w-[1064px] tw-px-5;
+
+  h6 {
+    @apply text-lead tw-mb-8;
+
+    @screen lg {
+      @apply tw-mb-12;
+    }
+  }
+
+  h2 {
+    @apply text-t2 tw-mb-4;
+
+    @screen lg {
+      @apply tw-mb-6;
+    }
+  }
+
+  h2 + p:not(:empty) {
+    @apply tw-mb-12;
+  }
+
+  h5 {
+    @apply text-title1 tw-mb-4;
+  }
+
+  p {
+    @apply text-body1 tw-text-neutral-4;
+
+    &:empty {
+      @apply tw-hidden;
+    }
+  }
+
+  blockquote {
+    @apply tw-relative tw-my-8 tw-pl-6;
+
+    @screen lg {
+      @apply tw-my-12 tw-pl-9;
+    }
+
+    &::after {
+      @apply tw-absolute tw-left-0 tw-top-0 tw-block tw-h-full tw-w-1 tw-bg-secondary-warm-gold-shade tw-content-[''];
+    }
+
+    > p:first-child {
+      @apply text-quote2 tw-text-primary-velvet-black;
+    }
+
+    > p:last-child {
+      @apply text-subtitle2 tw-mt-4;
+
+      @screen lg {
+        @apply tw-mt-6;
+      }
+    }
+  }
+
+  hr {
+    @apply tw-my-6 tw-text-neutral-8;
+
+    @screen lg {
+      @apply tw-my-16;
+    }
+  }
+
+  img {
+    @apply tw-relative tw-mb-12 tw-aspect-video tw-h-auto tw-w-full tw-object-cover;
+
+    @screen lg {
+      @apply tw-mb-16;
+    }
+  }
+}
+
+.main-article__image-slider.swiper {
+  @apply -tw-mx-5 tw-my-12;
+
+  @screen md {
+    @apply tw-mx-0;
+  }
+
+  @screen lg {
+    @apply tw-my-[72px];
+  }
+}
+
+.main-article__image-slider-navigation {
+  @apply tw-absolute tw-top-1/2 tw-z-10 tw-flex tw-w-full -tw-translate-y-1/2 tw-justify-between;
+}
+
+.main-article__product-list-container {
+  @apply tw-my-12;
+
+  @screen lg {
+    @apply tw-mb-16;
+  }
+}
+
+.main-article__contact-container {
+  h5 {
+    @apply tw-mb-0;
+  }
+}

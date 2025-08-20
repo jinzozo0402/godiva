@@ -71,7 +71,15 @@
 }
 
 .card-chocolate-item__content {
-  @apply tw-absolute tw-bottom-0 tw-w-full tw-bg-cream-fade-gradient tw-p-4 tw-text-center lg:tw-px-[52px] lg:tw-py-8 xl:tw-translate-y-[calc(var(--card-description-height)+4px)] xl:tw-transition-transform xl:tw-duration-500;
+  @apply tw-absolute tw-bottom-0 tw-flex tw-min-h-[188px] tw-w-full tw-flex-col tw-justify-end tw-p-4 tw-text-center max-xl:tw-bg-[image:var(--card-chocolate-hover-overlay)];
+
+  @screen lg {
+    @apply tw-px-[52px] tw-py-8;
+  }
+
+  @screen xl {
+    @apply tw-min-h-[220px] tw-translate-y-[calc(var(--card-description-height)+4px)] tw-transition-transform tw-duration-500;
+  }
 }
 
 .card-chocolate-item__description {
@@ -79,7 +87,9 @@
 }
 
 .card-chocolate-item:hover .card-chocolate-item__content {
-  @apply xl:tw-translate-y-0;
+  @screen xl {
+    @apply tw-translate-y-0 tw-bg-[image:var(--card-chocolate-hover-overlay)];
+  }
 }
 
 .card-chocolate-item:hover .card-chocolate-item__description {
