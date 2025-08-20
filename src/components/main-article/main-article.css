@@ -30,11 +30,7 @@
   }
 
   p {
-    @apply tw-font-secondary tw-text-body1 tw-font-normal tw-leading-body1 tw-text-neutral-4;
-
-    &:empty {
-      @apply tw-hidden;
-    }
+    @apply tw-my-2 tw-font-secondary tw-text-body1 tw-font-normal tw-leading-body1 tw-text-neutral-4;
   }
 
   blockquote {
