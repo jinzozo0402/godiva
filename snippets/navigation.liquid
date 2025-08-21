@@ -84,7 +84,9 @@
                       {% if is_disabled %}
                         <span class="navigation__item-submenu-link is-disabled">{{ child_link.title }}</span>
                       {% else %}
-                        <a href="{{ link_url }}" class="navigation__item-submenu-link">{{ child_link.title }}</a>
+                        <a href="{{ link_url }}" class="navigation__item-submenu-link link--hover-underline">
+                          {{- child_link.title -}}
+                        </a>
                       {% endif %}
                     </h5>
                     {%- if child_link.links.size > 0 -%}
