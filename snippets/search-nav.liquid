@@ -103,7 +103,9 @@
           {%- if search_suggestions_keyword != blank -%}
             {%- for keyword in search_suggestions_keyword -%}
               <li class="search-nav__suggestion">
-                <a href="/search?q={{ keyword }}">{{ keyword }}</a>
+                <a class="search-nav__suggestion-link text-subtitle2 tw-text-neutral-4" href="/search?q={{ keyword }}">
+                  {{- keyword -}}
+                </a>
               </li>
             {%- endfor -%}
           {%- endif -%}
