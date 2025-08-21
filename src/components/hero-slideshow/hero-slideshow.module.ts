@@ -31,6 +31,7 @@ export const HeroSlideshow = buildComponent({
     const options = {
       modules: [Pagination, Navigation, Autoplay, A11y],
       slidesPerView: 1,
+      loop: true,
       keyboard: {
         enabled: true,
         onlyInViewport: true,
