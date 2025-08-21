@@ -407,6 +407,10 @@
           "info": "Select the position of the image in the header on mobile devices",
           "option_1": "Top",
           "option_2": "Bottom"
+        },
+        "link_external": {
+          "label": "Link External",
+          "info": "Link is external & show external icon"
         }
       }
     },

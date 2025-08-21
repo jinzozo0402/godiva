@@ -67,12 +67,20 @@
           {{ section.settings.description | newline_to_br }}
         </div>
       {%- endif -%}
-      {%- if section.settings.cta_text != blank -%}
+      {%- if section.settings.cta_text != blank and section.settings.cta_url != blank -%}
+        {%- liquid
+          assign external_icon = false
+          if section.settings.link_external
+            assign external_icon = 'arrow-external'
+          endif
+        -%}
         {%- render 'button',
           button_style: 'secondary',
           content: section.settings.cta_text,
           href: section.settings.cta_url,
-          class: 'content-side-image__cta tw-w-fit lg:tw-ml-12 tw-mt-8'
+          class: 'content-side-image__cta tw-w-fit lg:tw-ml-12 tw-mt-8',
+          icon: external_icon,
+          external: section.settings.link_external
         -%}
       {%- endif -%}
     </div>
@@ -154,6 +162,13 @@
       "id": "description_color",
       "label": "t:sections.content_side_image.settings.description_color",
       "default": "#3D3D3D"
+    },
+    {
+      "type": "checkbox",
+      "id": "link_external",
+      "label": "t:sections.content_side_image.settings.link_external.label",
+      "default": false,
+      "info": "t:sections.content_side_image.settings.link_external.info"
     },
     {
       "type": "text",
