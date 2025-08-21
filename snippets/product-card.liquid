@@ -16,8 +16,9 @@
   assign custom_title = product.metafields.custom.custom_title
   assign subtitle = product.metafields.custom.subtitle
 
+  assign image_wrapper_class = 'tw-relative tw-z-[1] product-card__image-primary-wrapper'
   if product.images.size > 1
-    assign image_wrapper_class = 'tw-transition-opacity group-hover:md:tw-opacity-0 product-card__image-primary-wrapper'
+    assign image_wrapper_class = image_wrapper_class | append: ' tw-transition-opacity tw-duration-300 tw-ease-out group-hover:md:tw-opacity-0'
   endif
 
   assign sale_text = 'products.product.sale' | t
@@ -51,31 +52,46 @@
   data-product-available="{{ product.available | json }}"
 >
   <div class="tw-group tw-relative">
-    <div class="{% if show_badges != false and badge_available %}tw-pt-8{% endif %} md:tw-pt-0 tw-relative tw-bg-secondary-product-gradient">
+    <div class="{% if show_badges != false and badge_available %}tw-pt-8{% endif %} md:tw-pt-0 tw-relative">
       {% if show_badges != false and badge_available %}
         <!-- Badges -->
         <div class="tw-pointer-events-none">
           {% if product.tags contains 'Bestseller' %}
-            <span class="tw-absolute tw-top-2 md:tw-top-3 tw-left-2 md:tw-left-3 tw-flex tw-bg-primary-warm-gold tw-text-primary-velvet-black text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[1]">
+            <span class="tw-absolute tw-top-2 md:tw-top-3 tw-left-2 md:tw-left-3 tw-flex tw-bg-primary-warm-gold tw-text-primary-velvet-black text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[2]">
               {{- bestseller_text -}}
             </span>
           {% endif %}
           {% if product.compare_at_price > product.price %}
-            <span class="tw-absolute tw-top-2 md:tw-top-3 tw-right-2 md:tw-right-3 tw-flex tw-bg-primary-white tw-text-semantic-error text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[1]">
+            <span class="tw-absolute tw-top-2 md:tw-top-3 tw-right-2 md:tw-right-3 tw-flex tw-bg-primary-white tw-text-semantic-error text-overline tw-uppercase tw-px-1.5 tw-py-1 tw-z-[2]">
               {{- sale_text -}}
             </span>
           {% endif %}
         </div>
       {% endif %}
-      <a
-        href="{{ product.url }}"
+      <div
         class="tw-block tw-relative tw-overflow-hidden tw-aspect-square"
         data-product-card-image
       >
+        <a
+          href="{{ product.url }}"
+          class="tw-absolute tw-inset-0 tw-z-10 tw-w-full tw-h-full"
+          aria-label="{{- product.title -}}"
+        ></a>
+        <!-- Warm gold tint layer -->
+        <span
+          class="tw-absolute tw-inset-0 tw-bg-secondary-warm-gold-tint-3 tw-z-0 tw-opacity-100 group-hover:md:tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-out"
+          aria-hidden="true"
+        ></span>
+        <!-- Product gradient layer -->
+        <span
+          class="tw-absolute tw-inset-0 tw-bg-secondary-product-gradient tw-z-0 tw-opacity-100 group-hover:md:tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-out"
+          aria-hidden="true"
+        ></span>
+        {% comment %} Image itself (multiply blend) {% endcomment %}
         {%- if product.featured_image != blank -%}
           {%- render 'image-responsive',
             image: product.featured_image,
-            class: 'product-card__image-primary',
+            class: 'product-card__image-primary tw-mix-blend-multiply',
             wrapper_class: image_wrapper_class,
             object_fit: 'cover',
             aspect_ratio: 'tw-aspect-square',
@@ -83,7 +99,10 @@
             sizes: '(max-width: 768px) 50vw, 25vw'
           -%}
         {%- else -%}
-          {{- 'product-1' | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover' -}}
+          {{-
+            'product-1'
+            | placeholder_svg_tag: 'tw-w-full tw-h-full tw-object-cover tw-mix-blend-multiply tw-relative tw-z-[1]'
+          -}}
         {%- endif -%}
 
         {% if product.images.size > 1 %}
@@ -91,10 +110,10 @@
             product.images[1]
             | image_url: width: 600
             | image_tag:
-              class: 'tw-w-full tw-absolute tw-top-0 tw-left-0 tw-opacity-0 tw-h-full tw-object-cover group-hover:md:tw-opacity-100 tw-transition-opacity product-card__image-secondary'
+              class: 'tw-w-full tw-absolute tw-top-0 tw-left-0 tw-opacity-0 tw-h-full tw-object-cover group-hover:md:tw-opacity-100 tw-transition-opacity tw-duration-300 tw-ease-out product-card__image-secondary tw-mix-blend-multiply tw-z-[1]'
           -}}
         {% endif %}
-      </a>
+      </div>
     </div>
 
     <!-- Add to Cart Button (hover only) -->
@@ -102,7 +121,7 @@
       method="post"
       action="{{ routes.cart_add_url }}"
       data-theme="dark"
-      class="tw-hidden tw-absolute tw-w-full tw-bottom-0 tw-left-0 lg:tw-flex tw-items-end tw-justify-center tw-py-5 tw-px-4 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity product-card__form [.is-focus_&]:tw-opacity-100"
+      class="tw-hidden tw-absolute tw-w-full tw-bottom-0 tw-left-0 tw-z-20 lg:tw-flex tw-items-end tw-justify-center tw-py-5 tw-px-4 tw-opacity-0 group-hover:tw-opacity-100 tw-transition-opacity tw-duration-300 tw-ease-out product-card__form [.is-focus_&]:tw-opacity-100"
       data-product-card-form
     >
       <input type="hidden" name="id" value="{{ product.variants.first.id }}">
