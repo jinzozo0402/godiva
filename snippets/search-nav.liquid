@@ -1,7 +1,9 @@
 {% doc %}
   Predictive Search Nav Overlay
 
-  @param class - : string
+  @param {string} class - Additional custom CSS classes to apply to the wrapper.
+  @param {string} search_suggestions_keyword - The keyword to display in the search suggestions.
+  @param {object} search_suggestions_products - The products to display in the search suggestions.
 {% enddoc %}
 
 {%- render '_entry', path: 'sections/search-nav' -%}
@@ -13,6 +15,10 @@
   assign close_search = 'general.search_nav.close' | t
   assign loading_text = 'general.search_nav.loading' | t
   assign no_results = 'general.search_nav.no_results' | t
+
+  if search_suggestions_keyword != blank
+    assign search_suggestions_keyword = search_suggestions_keyword | split: '|'
+  endif
 -%}
 
 {%- capture input_search_attributes -%}
@@ -86,19 +92,41 @@
         <ul
           data-search-nav-suggestions
           class="search-nav__suggestions tw-text-neutral-4 tw-flex tw-flex-col tw-gap-2"
-          role="list"
         >
           <!-- JS render popular searches here -->
+        </ul>
+        <ul
+          data-search-nav-suggestions-default
+          class="search-nav__suggestions-default tw-text-neutral-4 tw-flex-col tw-gap-2 tw-hidden [&.is-open]:tw-flex"
+        >
+          {%- if search_suggestions_keyword != blank -%}
+            {%- for keyword in search_suggestions_keyword -%}
+              <li class="search-nav__suggestion">
+                <a href="/search?q={{ keyword }}">{{ keyword }}</a>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
         </ul>
       </div>
       <div class="search-nav__products tw-w-full xl:tw-grow xl:tw-overflow-hidden">
         <h3 class="search-nav__products-title text-overline tw-mb-4 tw-text-neutral-6">{{ products }}</h3>
-        <ul
+        <div
           data-search-nav-products
-          class="search-nav__products tw-flex tw-flex-col tw-gap-4 tw-h-[240px] tw-overflow-y-auto xl:tw-h-auto xl:tw-gap-6"
-          role="list"
+          class="search-nav__products"
         >
           <!-- JS render product results here -->
+        </div>
+        <ul
+          data-search-nav-products-default
+          class="search-nav__products-default tw-text-neutral-4 tw-hidden tw-flex-col tw-gap-4 tw-h-[240px] tw-overflow-y-auto xl:tw-h-auto xl:tw-gap-6 [&.is-open]:tw-flex"
+        >
+          {%- if search_suggestions_products != blank -%}
+            {%- for product in search_suggestions_products -%}
+              <li class="search-nav__product">
+                {% render 'product-card-search', product: product %}
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
         </ul>
       </div>
     </div>

@@ -42,3 +42,7 @@
 .search-nav__loading-spinner {
   @apply tw-h-6 tw-w-6 tw-animate-spin tw-rounded-full tw-border-2 tw-border-neutral-10 tw-border-t-primary-velvet-black;
 }
+
+.search-nav__products-list {
+  @apply tw-flex tw-h-[240px] tw-flex-col tw-gap-4 tw-overflow-y-auto xl:tw-h-[300px] xl:tw-gap-6;
+}

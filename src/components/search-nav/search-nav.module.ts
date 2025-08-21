@@ -78,6 +78,8 @@ function setupSearchNav(element: HTMLElement) {
   const recentlyViewedTitle = element.querySelector<HTMLElement>(SEARCH_NAV_SELECTORS.recentlyViewedTitle)
   const recentlyViewedItems = element.querySelector<HTMLElement>(SEARCH_NAV_SELECTORS.recentlyViewedItems)
   const resetButton = element.querySelector<HTMLElement>(SEARCH_NAV_SELECTORS.resetButton)
+  const suggestionsDefault = element.querySelector<HTMLElement>(SEARCH_NAV_SELECTORS.suggestionsDefault)
+  const productsDefault = element.querySelector<HTMLElement>(SEARCH_NAV_SELECTORS.productsDefault)
 
   const cleanupFunctions: Array<() => void> = []
   let activeFetch: AbortController | null = null
@@ -124,6 +126,8 @@ function setupSearchNav(element: HTMLElement) {
   function clearResults() {
     if (suggestions) suggestions.innerHTML = ''
     if (products) products.innerHTML = ''
+    if (suggestionsDefault) suggestionsDefault.classList.add(SEARCH_NAV_CLASSNAMES.isOpen)
+    if (productsDefault) productsDefault.classList.add(SEARCH_NAV_CLASSNAMES.isOpen)
     if (loading && empty) {
       setLoadingState(loading, empty, false)
       setEmptyState(empty, false)
@@ -311,6 +315,9 @@ function setupSearchNav(element: HTMLElement) {
 
         return
       }
+
+      if (suggestionsDefault) suggestionsDefault.classList.remove(SEARCH_NAV_CLASSNAMES.isOpen)
+      if (productsDefault) productsDefault.classList.remove(SEARCH_NAV_CLASSNAMES.isOpen)
 
       // Cancel previous fetch
       if (activeFetch) {

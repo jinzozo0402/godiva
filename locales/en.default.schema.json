@@ -77,7 +77,10 @@
         "enable_cart_drawer": {
           "label": "Enable Cart Drawer",
           "info": "Toggle to show or hide the cart drawer"
-        }
+        },
+        "search_settings": "Search Settings",
+        "search_suggestions_keyword": "Search Suggestions Keyword",
+        "search_suggestions_products": "Search Suggestions Products"
       },
       "blocks": {
         "mega_menu": {

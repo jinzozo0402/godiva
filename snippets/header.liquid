@@ -128,5 +128,8 @@
       %}
     </div>
   </div>
-  {% render 'search-nav' %}
+  {%- render 'search-nav',
+    search_suggestions_keyword: section.settings.search_suggestions_keyword,
+    search_suggestions_products: section.settings.search_suggestions_products
+  -%}
 </section-header>
