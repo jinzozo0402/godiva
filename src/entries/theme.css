@@ -10,6 +10,7 @@
 @import "#styles/grid.css";
 @import "#styles/button.css";
 @import "#styles/ratio.css";
+@import "#styles/wysiwyg.css";
 
 @tailwind base;
 @tailwind components;

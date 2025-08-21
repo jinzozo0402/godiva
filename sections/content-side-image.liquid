@@ -53,7 +53,7 @@
       {%- endif -%}
       {%- if section.settings.title != blank -%}
         <h2
-          class="content-side-image__title text-t2 tw-uppercase tw-mb-6 tw-text-primary-velvet-black lg:tw-mb-12"
+          class="content-side-image__title text-t2 tw-uppercase tw-mb-6 tw-text-primary-velvet-black lg:max-w-[496px] lg:tw-mb-12"
           style="color: {{ section.settings.title_color }};"
         >
           {{ section.settings.title }}
@@ -61,10 +61,10 @@
       {%- endif -%}
       {%- if section.settings.description != blank -%}
         <div
-          class="content-side-image__description text-body1 tw-text-neutral-4 lg:tw-ml-12"
+          class="content-side-image__description wysiwyg tw-text-neutral-4 lg:tw-ml-12"
           style="color: {{ section.settings.description_color }};"
         >
-          {{ section.settings.description }}
+          {{ section.settings.description | newline_to_br }}
         </div>
       {%- endif -%}
       {%- if section.settings.cta_text != blank -%}
