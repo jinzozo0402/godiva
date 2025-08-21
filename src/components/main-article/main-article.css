@@ -31,6 +31,14 @@
 
   p {
     @apply tw-my-2 tw-font-secondary tw-text-body1 tw-font-normal tw-leading-body1 tw-text-neutral-4;
+
+    &:empty {
+      @apply tw-h-2;
+
+      @screen lg {
+        @apply tw-h-4;
+      }
+    }
   }
 
   blockquote {
