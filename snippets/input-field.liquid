@@ -16,12 +16,16 @@
   @param {boolean} [has_icon] - (optional) Whether to add icon to the input, default `false`
   @param {string} [icon_name] - (optional) Icon name
   @param {boolean} [has_reset] - (optional) Whether to show the reset button to the input, default `false`
+  @param {string} [input_class] - (optional) Additional class for the input
 
   @example
   {% render 'input-field', name: 'name' %}
 {% enddoc %}
 
 {%- assign type = type | default: 'text' -%}
+{%- liquid
+  assign input_class = input_class | default: 'text-subtitle1'
+-%}
 
 {%- capture icon -%}
   {%- if icon_name != blank and has_icon -%}
@@ -80,12 +84,12 @@
 
       {%- case type -%}
         {%- when 'textarea' -%}
-          <textarea class="input-field__input text-subtitle1 input-field__input--textarea" {{ input_attributes }}>
+          <textarea class="input-field__input input-field__input--textarea {{ input_class }}" {{ input_attributes }}>
             {%- if value != blank -%}{{- value -}}{%- endif -%}
           </textarea>
         {%- else -%}
           <input
-            class="input-field__input text-subtitle1"
+            class="input-field__input {{ input_class }}"
             type="{{- type -}}"
             {% if value != blank %}
               value="{{- value -}}"
