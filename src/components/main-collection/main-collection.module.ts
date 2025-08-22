@@ -18,6 +18,9 @@ export const MainCollection = buildComponent({
     let lastPriceRangeValues: string[] = []
     let lastLuxuryGiftsValue: string | null = null
     let isUpdating = false // Prevent multiple simultaneous updates
+    let lastChangedInput: HTMLInputElement | null = null // Track last changed input
+    let lastChangeTime = 0 // Track last change time
+    const processingInputs = new Set<HTMLInputElement>() // Track currently processing inputs
 
     /**
      * Get storage key for price range values
@@ -584,7 +587,15 @@ export const MainCollection = buildComponent({
       return function executedFunction(...args: any[]) {
         const later = () => {
           clearTimeout(timeout)
-          func(...args)
+          // Add safety check to prevent calling function if already updating
+          if (!isUpdating) {
+            try {
+              func(...args)
+            } catch (error) {
+              console.error('Error in debounced function:', error)
+              isUpdating = false // Reset flag on error
+            }
+          }
         }
         clearTimeout(timeout)
         timeout = setTimeout(later, wait)
@@ -612,6 +623,10 @@ export const MainCollection = buildComponent({
 
       if (!isRegularFacet && !isPriceFacet) return
 
+      // Stop event propagation to prevent bubbling issues
+      e.stopPropagation()
+      e.stopImmediatePropagation()
+
       const form = target.closest('form') as HTMLFormElement
 
       if (!form) return
@@ -622,17 +637,52 @@ export const MainCollection = buildComponent({
         return
       }
 
-      // Create a synthetic submit event
-      const submitEvent = new Event('submit', { bubbles: true, cancelable: true })
+      // Prevent processing the same input multiple times
+      if (processingInputs.has(target)) {
+        console.warn('Facet change ignored - input already being processed')
+        return
+      }
+
+      // Prevent rapid successive changes on the same input
+      const currentTime = Date.now()
+      if (lastChangedInput === target && currentTime - lastChangeTime < 100) {
+        console.warn('Facet change ignored - too rapid successive changes')
+        return
+      }
+
+      // Update tracking variables
+      lastChangedInput = target
+      lastChangeTime = currentTime
+      processingInputs.add(target)
 
       // Use setTimeout to avoid blocking the UI and potential call stack issues
       setTimeout(() => {
-        debouncedFormSubmit(
-          Object.assign(submitEvent, {
-            currentTarget: form,
-            target: form
+        // Double-check that we're still not updating (in case state changed during timeout)
+        if (isUpdating) {
+          console.warn('Facet change ignored - update started during timeout')
+          processingInputs.delete(target)
+          return
+        }
+
+        try {
+          // Create a proper form submit event directly on the form
+          const submitEvent = new Event('submit', { bubbles: true, cancelable: true })
+          // Set the form as both target and currentTarget for the event
+          Object.defineProperty(submitEvent, 'currentTarget', { 
+            value: form, 
+            writable: false, 
+            configurable: true 
           })
-        )
+          Object.defineProperty(submitEvent, 'target', { 
+            value: form, 
+            writable: false, 
+            configurable: true 
+          })
+          debouncedFormSubmit(submitEvent)
+        } finally {
+          // Always remove from processing set
+          processingInputs.delete(target)
+        }
       }, 0)
     }
 
@@ -1121,6 +1171,9 @@ export const MainCollection = buildComponent({
      */
     function attachEvents() {
       try {
+        // Clean up existing tracked event listeners first to prevent accumulation
+        removeAllEventListeners()
+
         // Global popup close handler
         document.removeEventListener('click', handleGlobalPopupClose)
         document.addEventListener('click', handleGlobalPopupClose)
@@ -1134,8 +1187,19 @@ export const MainCollection = buildComponent({
           safeAddEventListener(facetsForm, 'submit', handleFormSubmit)
           safeAddEventListener(facetsForm, 'click', handleModalBackdropClick)
 
+          // Attach individual event listeners to facet inputs for better control
           if (window.innerWidth >= 990) {
-            safeAddEventListener(facetsForm, 'change', handleFacetChange)
+            // Regular facet inputs
+            const facetInputs = facetsForm.querySelectorAll<HTMLInputElement>(COLLECTION_SELECTORS.facetInput)
+            facetInputs.forEach((input) => {
+              safeAddEventListener(input, 'change', handleFacetChange)
+            })
+
+            // Price facet inputs
+            const priceFacetInputs = facetsForm.querySelectorAll<HTMLInputElement>(COLLECTION_SELECTORS.facetInputPrice)
+            priceFacetInputs.forEach((input) => {
+              safeAddEventListener(input, 'change', handleFacetChange)
+            })
           }
         }
 
@@ -1219,6 +1283,9 @@ export const MainCollection = buildComponent({
 
     // Store cleanup function for tracked event listeners
     cleanupFunctions.push(() => removeAllEventListeners())
+
+    // Store cleanup function for processing inputs set
+    cleanupFunctions.push(() => processingInputs.clear())
 
     // Store cleanup functions on element
     ;(element as MainCollectionElement)._mainCollectionCleanup = cleanupFunctions

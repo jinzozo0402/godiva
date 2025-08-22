@@ -399,6 +399,15 @@
       "__asset-sections_hero-archive-media.css"
     ]
   },
+  "src/entries/sections/hero-recipe.ts": {
+    "file": "__entry-sections_hero-recipe.js",
+    "name": "sections_hero-recipe",
+    "src": "src/entries/sections/hero-recipe.ts",
+    "isEntry": true,
+    "css": [
+      "__asset-sections_hero-recipe.css"
+    ]
+  },
   "src/entries/sections/hero-slideshow.ts": {
     "file": "__entry-sections_hero-slideshow.js",
     "name": "sections_hero-slideshow",
