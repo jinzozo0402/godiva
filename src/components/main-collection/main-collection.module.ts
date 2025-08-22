@@ -17,6 +17,7 @@ export const MainCollection = buildComponent({
     // Store last selected price range values
     let lastPriceRangeValues: string[] = []
     let lastLuxuryGiftsValue: string | null = null
+    let isUpdating = false // Prevent multiple simultaneous updates
 
     /**
      * Get storage key for price range values
@@ -345,7 +346,14 @@ export const MainCollection = buildComponent({
      * @param isFilter - Whether this update is from filtering (affects modal behavior)
      */
     async function updateCollection(url: string, isFilter: boolean = false) {
+      // Prevent multiple simultaneous updates
+      if (isUpdating) {
+        console.warn('Collection update already in progress, skipping...')
+        return
+      }
+
       try {
+        isUpdating = true
         element.classList.add(COLLECTION_CLASSNAMES.loading)
 
         const cleanUrl = cleanCollectionUrl(url)
@@ -443,6 +451,7 @@ export const MainCollection = buildComponent({
           facetsSubmit.innerHTML = doc.querySelector(COLLECTION_SELECTORS.facetsSubmit)?.innerHTML || ''
         }
 
+        // Re-attach events after DOM updates
         attachEvents()
 
         window.history.replaceState({}, '', cleanUrl)
@@ -461,6 +470,7 @@ export const MainCollection = buildComponent({
           })
         )
       } catch (error) {
+        console.error('Collection update error:', error)
         if (isFilter && grid) {
           grid.innerHTML =
             '<div class="tw-text-center tw-py-8 text-t1">No products found. Please try different filters.</div>'
@@ -469,6 +479,7 @@ export const MainCollection = buildComponent({
           throw error
         }
       } finally {
+        isUpdating = false
         element.classList.remove(COLLECTION_CLASSNAMES.loading)
       }
     }
@@ -479,6 +490,13 @@ export const MainCollection = buildComponent({
      */
     function handleFormSubmit(e: Event) {
       e.preventDefault()
+
+      // Prevent multiple rapid submissions
+      if (isUpdating) {
+        console.warn('Update in progress, preventing duplicate submission')
+        return
+      }
+
       const form = e.currentTarget as HTMLFormElement
 
       if (!form) {
@@ -560,12 +578,33 @@ export const MainCollection = buildComponent({
       updateCollection(url, true)
     }
 
+    // Debounce function to prevent rapid-fire events
+    function debounce(func: Function, wait: number) {
+      let timeout: NodeJS.Timeout
+      return function executedFunction(...args: any[]) {
+        const later = () => {
+          clearTimeout(timeout)
+          func(...args)
+        }
+        clearTimeout(timeout)
+        timeout = setTimeout(later, wait)
+      }
+    }
+
+    // Debounced version of handleFormSubmit for facet changes
+    const debouncedFormSubmit = debounce(handleFormSubmit, 300)
+
     /**
      * Handle facet input changes (desktop auto-filter)
      * @param e - Input change event
      */
     function handleFacetChange(e: Event) {
       const target = e.target as HTMLInputElement
+
+      // Validate target element
+      if (!target || !target.matches) {
+        return
+      }
 
       // Handle both regular facet inputs and price range inputs
       const isRegularFacet = target.matches(COLLECTION_SELECTORS.facetInput)
@@ -577,11 +616,24 @@ export const MainCollection = buildComponent({
 
       if (!form) return
 
+      // Prevent recursive calls by checking if we're already updating
+      if (isUpdating) {
+        console.warn('Facet change ignored - update already in progress')
+        return
+      }
+
+      // Create a synthetic submit event
       const submitEvent = new Event('submit', { bubbles: true, cancelable: true })
 
-      Object.defineProperty(submitEvent, 'currentTarget', { value: form })
-      Object.defineProperty(submitEvent, 'target', { value: form })
-      handleFormSubmit(submitEvent)
+      // Use setTimeout to avoid blocking the UI and potential call stack issues
+      setTimeout(() => {
+        debouncedFormSubmit(
+          Object.assign(submitEvent, {
+            currentTarget: form,
+            target: form
+          })
+        )
+      }, 0)
     }
 
     /**
@@ -590,6 +642,12 @@ export const MainCollection = buildComponent({
      */
     function onPaginationClick(e: Event) {
       e.preventDefault()
+
+      if (isUpdating) {
+        console.warn('Pagination ignored - update already in progress')
+        return
+      }
+
       const target = (e.target as HTMLElement)?.closest(COLLECTION_SELECTORS.paginationLink) as HTMLAnchorElement
 
       if (!target?.href) return
@@ -603,6 +661,11 @@ export const MainCollection = buildComponent({
      */
     function handleActiveFilterRemove(e: Event) {
       e.preventDefault()
+
+      if (isUpdating) {
+        console.warn('Filter removal ignored - update already in progress')
+        return
+      }
 
       // Handle clicks on remove button
       // New structure: <div data-active-filters-item><a data-active-filters-item-remove></a></div>
@@ -620,6 +683,12 @@ export const MainCollection = buildComponent({
      */
     function handleActivePriceFilterRemove(e: Event) {
       e.preventDefault()
+
+      if (isUpdating) {
+        console.warn('Price filter removal ignored - update already in progress')
+        return
+      }
+
       const removeButton = e.currentTarget as HTMLAnchorElement
       const href = removeButton.getAttribute('href')
 
@@ -698,6 +767,11 @@ export const MainCollection = buildComponent({
      */
     function handleClearAllFilters(e: Event) {
       e.preventDefault()
+
+      if (isUpdating) {
+        console.warn('Clear all ignored - update already in progress')
+        return
+      }
 
       // Handle clear all button clicks
       const clearAllButton = e.currentTarget as HTMLButtonElement | HTMLAnchorElement
@@ -849,6 +923,11 @@ export const MainCollection = buildComponent({
 
       if (!target.matches(COLLECTION_SELECTORS.facetSortByInput)) return
 
+      if (isUpdating) {
+        console.warn('Sort change ignored - update already in progress')
+        return
+      }
+
       const sortValue = target.value
 
       if (!sortValue) return
@@ -885,6 +964,12 @@ export const MainCollection = buildComponent({
      */
     function handleMobileSubmit(e: Event) {
       e.preventDefault()
+
+      if (isUpdating) {
+        console.warn('Mobile submit ignored - update already in progress')
+        return
+      }
+
       const submitBtn = e.currentTarget as HTMLButtonElement
       const form = submitBtn.closest('form') as HTMLFormElement
 
@@ -996,173 +1081,174 @@ export const MainCollection = buildComponent({
       })
     }
 
+    // Store attached event listeners to prevent memory leaks
+    const eventListeners = new Map<Element, Map<string, EventListener>>()
+
+    /**
+     * Safe event listener attachment with cleanup tracking
+     */
+    function safeAddEventListener(element: Element, event: string, handler: EventListener) {
+      // Remove existing listener if present
+      if (eventListeners.has(element)) {
+        const elementListeners = eventListeners.get(element)!
+        if (elementListeners.has(event)) {
+          element.removeEventListener(event, elementListeners.get(event)!)
+        }
+      } else {
+        eventListeners.set(element, new Map())
+      }
+
+      // Add new listener
+      element.addEventListener(event, handler)
+      eventListeners.get(element)!.set(event, handler)
+    }
+
+    /**
+     * Remove all tracked event listeners
+     */
+    function removeAllEventListeners() {
+      eventListeners.forEach((elementListeners, element) => {
+        elementListeners.forEach((handler, event) => {
+          element.removeEventListener(event, handler)
+        })
+      })
+      eventListeners.clear()
+    }
+
     /**
      * Attach all event listeners to DOM elements
      * Called after DOM updates to ensure events work on new content
      */
     function attachEvents() {
-      // Global popup close handler
-      document.removeEventListener('click', handleGlobalPopupClose)
-      document.addEventListener('click', handleGlobalPopupClose)
+      try {
+        // Global popup close handler
+        document.removeEventListener('click', handleGlobalPopupClose)
+        document.addEventListener('click', handleGlobalPopupClose)
 
-      // Focus (Tab key) events
-      document.removeEventListener('focusin', handleFocusIn)
-      document.addEventListener('focusin', handleFocusIn)
+        // Focus (Tab key) events
+        document.removeEventListener('focusin', handleFocusIn)
+        document.addEventListener('focusin', handleFocusIn)
 
-      // Facets form events
-      if (facetsForm) {
-        facetsForm.addEventListener('submit', handleFormSubmit)
-        facetsForm.addEventListener('click', handleModalBackdropClick)
+        // Facets form events
+        if (facetsForm) {
+          safeAddEventListener(facetsForm, 'submit', handleFormSubmit)
+          safeAddEventListener(facetsForm, 'click', handleModalBackdropClick)
 
-        if (window.innerWidth >= 990) {
-          facetsForm.addEventListener('change', handleFacetChange)
+          if (window.innerWidth >= 990) {
+            safeAddEventListener(facetsForm, 'change', handleFacetChange)
+          }
         }
-      }
 
-      // Filter modal controls
-      if (filterOpenBtn) {
-        filterOpenBtn.removeEventListener('click', openModal)
-        filterOpenBtn.addEventListener('click', openModal)
-      }
+        // Filter modal controls
+        if (filterOpenBtn) {
+          safeAddEventListener(filterOpenBtn, 'click', openModal)
+        }
 
-      if (filterCloseBtn) {
-        filterCloseBtn.removeEventListener('click', closeModal)
-        filterCloseBtn.addEventListener('click', closeModal)
-      }
+        if (filterCloseBtn) {
+          safeAddEventListener(filterCloseBtn, 'click', closeModal)
+        }
 
-      // Mobile filter submit button - refresh selection each time
-      const currentFacetsSubmit = element.querySelector<HTMLButtonElement>(COLLECTION_SELECTORS.facetsSubmit)
+        // Mobile filter submit button - refresh selection each time
+        const currentFacetsSubmit = element.querySelector<HTMLButtonElement>(COLLECTION_SELECTORS.facetsSubmit)
 
-      if (currentFacetsSubmit) {
-        currentFacetsSubmit.removeEventListener('click', handleMobileSubmit)
-        currentFacetsSubmit.addEventListener('click', handleMobileSubmit)
-      }
+        if (currentFacetsSubmit) {
+          safeAddEventListener(currentFacetsSubmit, 'click', handleMobileSubmit)
+        }
 
-      // Sort by dropdown trigger
-      if (sortByTrigger && sortByListContainer) {
-        sortByTrigger.removeEventListener('click', handleSortByTriggerClick)
-        sortByTrigger.addEventListener('click', handleSortByTriggerClick)
-      }
+        // Sort by dropdown trigger
+        if (sortByTrigger && sortByListContainer) {
+          safeAddEventListener(sortByTrigger, 'click', handleSortByTriggerClick)
+        }
 
-      // Sort by inputs - refresh selections each time
-      const currentSortByInputs = element.querySelectorAll<HTMLInputElement>(COLLECTION_SELECTORS.facetSortByInput)
+        // Sort by inputs - refresh selections each time
+        const currentSortByInputs = element.querySelectorAll<HTMLInputElement>(COLLECTION_SELECTORS.facetSortByInput)
 
-      if (currentSortByInputs.length > 0) {
-        currentSortByInputs.forEach((el) => {
-          el.removeEventListener('change', handleSortByChange)
-          el.addEventListener('change', handleSortByChange)
+        currentSortByInputs.forEach((input) => {
+          safeAddEventListener(input, 'change', handleSortByChange)
         })
+
+        // Pagination
+        paginationLinks().forEach((link) => {
+          safeAddEventListener(link, 'click', onPaginationClick)
+        })
+
+        // Active filters - refresh selections each time
+        const activeFilterRemoveButtons = element.querySelectorAll<HTMLAnchorElement>(
+          COLLECTION_SELECTORS.activeFiltersItemRemove
+        )
+        const activePriceFilterRemoveButtons = element.querySelectorAll<HTMLAnchorElement>(
+          COLLECTION_SELECTORS.activeFiltersItemRemovePrice
+        )
+        const clearAllButton = element.querySelector<HTMLButtonElement | HTMLAnchorElement>(
+          COLLECTION_SELECTORS.activeFiltersClearAll
+        )
+
+        activeFilterRemoveButtons.forEach((button) => {
+          safeAddEventListener(button, 'click', handleActiveFilterRemove)
+        })
+
+        activePriceFilterRemoveButtons.forEach((button) => {
+          safeAddEventListener(button, 'click', handleActivePriceFilterRemove)
+        })
+
+        if (clearAllButton) {
+          safeAddEventListener(clearAllButton, 'click', handleClearAllFilters)
+        }
+
+        // Active filters show more/less toggle
+        const showMoreButtons = element.querySelectorAll<HTMLButtonElement>(COLLECTION_SELECTORS.activeFiltersShowMore)
+        const showLessButtons = element.querySelectorAll<HTMLButtonElement>(COLLECTION_SELECTORS.activeFiltersShowLess)
+
+        showMoreButtons.forEach((button) => {
+          safeAddEventListener(button, 'click', handleActiveFiltersToggle)
+        })
+
+        showLessButtons.forEach((button) => {
+          safeAddEventListener(button, 'click', handleActiveFiltersToggle)
+        })
+      } catch (error) {
+        console.error('Error attaching events:', error)
       }
-
-      // Pagination
-      paginationLinks().forEach((link) => {
-        link.removeEventListener('click', onPaginationClick)
-        link.addEventListener('click', onPaginationClick)
-      })
-
-      // Active filters - refresh selections each time
-      const activeFilterRemoveButtons = element.querySelectorAll<HTMLAnchorElement>(
-        COLLECTION_SELECTORS.activeFiltersItemRemove
-      )
-      const activePriceFilterRemoveButtons = element.querySelectorAll<HTMLAnchorElement>(
-        COLLECTION_SELECTORS.activeFiltersItemRemovePrice
-      )
-      const clearAllButton = element.querySelector<HTMLButtonElement | HTMLAnchorElement>(
-        COLLECTION_SELECTORS.activeFiltersClearAll
-      )
-
-      activeFilterRemoveButtons.forEach((button) => {
-        button.removeEventListener('click', handleActiveFilterRemove)
-        button.addEventListener('click', handleActiveFilterRemove)
-      })
-
-      activePriceFilterRemoveButtons.forEach((button) => {
-        button.removeEventListener('click', handleActivePriceFilterRemove)
-        button.addEventListener('click', handleActivePriceFilterRemove)
-      })
-
-      if (clearAllButton) {
-        clearAllButton.removeEventListener('click', handleClearAllFilters)
-        clearAllButton.addEventListener('click', handleClearAllFilters)
-      }
-
-      // Active filters show more/less toggle
-      const showMoreButtons = element.querySelectorAll<HTMLButtonElement>(COLLECTION_SELECTORS.activeFiltersShowMore)
-      const showLessButtons = element.querySelectorAll<HTMLButtonElement>(COLLECTION_SELECTORS.activeFiltersShowLess)
-
-      showMoreButtons.forEach((button) => {
-        button.removeEventListener('click', handleActiveFiltersToggle)
-        button.addEventListener('click', handleActiveFiltersToggle)
-      })
-
-      showLessButtons.forEach((button) => {
-        button.removeEventListener('click', handleActiveFiltersToggle)
-        button.addEventListener('click', handleActiveFiltersToggle)
-      })
     }
 
     const cleanupFunctions: Array<() => void> = []
 
     // Global popup close handler cleanup
     cleanupFunctions.push(() => document.removeEventListener('click', handleGlobalPopupClose))
+    cleanupFunctions.push(() => document.removeEventListener('focusin', handleFocusIn))
 
-    if (sortByTrigger && sortByListContainer) {
-      cleanupFunctions.push(() => sortByTrigger.removeEventListener('click', handleSortByTriggerClick))
-    }
+    // Store cleanup function for tracked event listeners
+    cleanupFunctions.push(() => removeAllEventListeners())
 
-    if (facetsForm) {
-      cleanupFunctions.push(() => facetsForm.removeEventListener('submit', handleFormSubmit))
-      cleanupFunctions.push(() => facetsForm.removeEventListener('change', handleFacetChange))
-      cleanupFunctions.push(() => facetsForm.removeEventListener('click', handleModalBackdropClick))
-    }
-
-    if (filterOpenBtn) {
-      cleanupFunctions.push(() => filterOpenBtn.removeEventListener('click', openModal))
-    }
-
-    if (filterCloseBtn) {
-      cleanupFunctions.push(() => filterCloseBtn.removeEventListener('click', closeModal))
-    }
-
-    if (facetsSubmit) {
-      cleanupFunctions.push(() => facetsSubmit.removeEventListener('click', handleMobileSubmit))
-    }
-
-    // Active filters show more/less toggle cleanup
-    const showMoreButtons = element.querySelectorAll<HTMLButtonElement>(COLLECTION_SELECTORS.activeFiltersShowMore)
-    const showLessButtons = element.querySelectorAll<HTMLButtonElement>(COLLECTION_SELECTORS.activeFiltersShowLess)
-
-    showMoreButtons.forEach((button) => {
-      cleanupFunctions.push(() => button.removeEventListener('click', handleActiveFiltersToggle))
-    })
-
-    showLessButtons.forEach((button) => {
-      cleanupFunctions.push(() => button.removeEventListener('click', handleActiveFiltersToggle))
-    })
-
-    paginationLinks().forEach((link) => {
-      cleanupFunctions.push(() => link.removeEventListener('click', onPaginationClick))
-    })
+    // Store cleanup functions on element
     ;(element as MainCollectionElement)._mainCollectionCleanup = cleanupFunctions
 
+    // Initialize component
     attachEvents()
     handleFirstLoad()
 
     // Re-attach events for dynamically created price filter remove buttons
-    const dynamicPriceFilterRemoveButtons = element.querySelectorAll<HTMLAnchorElement>(
-      COLLECTION_SELECTORS.activeFiltersItemRemovePrice
-    )
+    setTimeout(() => {
+      const dynamicPriceFilterRemoveButtons = element.querySelectorAll<HTMLAnchorElement>(
+        COLLECTION_SELECTORS.activeFiltersItemRemovePrice
+      )
 
-    dynamicPriceFilterRemoveButtons.forEach((button) => {
-      button.removeEventListener('click', handleActivePriceFilterRemove)
-      button.addEventListener('click', handleActivePriceFilterRemove)
-    })
+      dynamicPriceFilterRemoveButtons.forEach((button) => {
+        safeAddEventListener(button, 'click', handleActivePriceFilterRemove)
+      })
+    }, 100)
   },
   onDisconnected(element) {
     const cleanup = (element as MainCollectionElement)._mainCollectionCleanup
 
     if (cleanup) {
-      cleanup.forEach((fn: () => void) => fn())
+      cleanup.forEach((fn: () => void) => {
+        try {
+          fn()
+        } catch (error) {
+          console.error('Error during cleanup:', error)
+        }
+      })
       delete (element as MainCollectionElement)._mainCollectionCleanup
     }
 

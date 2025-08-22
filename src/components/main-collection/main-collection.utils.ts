@@ -110,7 +110,7 @@ export async function fetchPageSection(url: string): Promise<string> {
  */
 export function cleanCollectionUrl(url: string): string {
   const urlObj = new URL(url, window.location.origin)
-  const allowedParams = ['page', 'sort_by', 'q', 'view', 'constraint', 'filter.v.price', 'filter.v.price.lte']
+  const allowedParams = ['page', 'sort_by', 'q', 'view', 'constraint']
   const newParams = new URLSearchParams()
 
   for (const [key, value] of urlObj.searchParams) {

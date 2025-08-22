@@ -163,7 +163,7 @@
 }
 
 .facets__sort-by-list-container {
-  @apply tw-invisible tw-absolute tw-right-0 tw-top-[28px] tw-z-10 tw-cursor-pointer tw-bg-white tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
+  @apply tw-invisible tw-absolute tw-right-0 tw-top-[28px] tw-z-20 tw-cursor-pointer tw-bg-white tw-opacity-0 tw-transition-opacity tw-duration-300 tw-ease-in-out;
 
   &.is-open {
     @apply tw-visible tw-opacity-100;
